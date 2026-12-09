@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>提示词终极指南 · 精读手册</title>
+<meta name="description" content="把 lauren（@poteto）跟 AI 对话的方法，拆成五条底层原理与十二套提示词，并翻译成非程序员能用的工作方式。">
+<meta property="og:title" content="提示词终极指南 · 精读手册">
+<meta property="og:description" content="五条底层原理 + 十二套提示词 + 落地到管理动作的译法。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#F7F4EC">
+<style>
+@font-face{font-family:"FZFS";src:url("assets/fonts/fangsong.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"FZXBS";src:url("assets/fonts/xiaobiaosong.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"FZHT";src:url("assets/fonts/heiti.woff2") format("woff2");font-display:swap}
+:root{
+  --paper:#F7F4EC; --paper-2:#FBF8F0; --ink:#23241F; --ink-2:#4A4B42;
+  --green:#1E4A32; --green-l:#2F6B4A; --red:#B4472E; --gold:#C9A227;
+  --line:#DED5BE; --mute:#8A8574;
+  --f-title:"FZXBS","方正小标宋简体","FZXiaoBiaoSong-B05S","Songti SC",serif;
+  --f-head:"FZHT","方正黑体_GBK","FZHei-B01","Heiti SC",sans-serif;
+  --f-body:"FZFS","方正仿宋_GB2312","FZFangSong-Z02S","FangSong",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--f-body); font-size:17px; line-height:2.05;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 12% 8%,rgba(201,162,39,.06),transparent 45%),
+                   radial-gradient(circle at 88% 92%,rgba(30,74,50,.05),transparent 50%);
+}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--green),var(--gold));z-index:99;width:0}
+.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);gap:56px;max-width:1180px;margin:0 auto;padding:0 40px}
+
+/* 侧栏目录 */
+aside{position:sticky;top:0;height:100vh;padding:44px 0 30px;overflow-y:auto}
+aside::-webkit-scrollbar{width:4px}
+aside::-webkit-scrollbar-thumb{background:var(--line)}
+.brand{font-family:var(--f-head);font-size:12px;letter-spacing:.28em;color:var(--mute);margin-bottom:6px}
+.brand .back{display:block;font-family:var(--f-head);font-size:11.5px;letter-spacing:.1em;color:var(--mute);text-decoration:none;margin-bottom:16px;transition:.2s}
+.brand .back:hover{color:var(--green)}
+.brand b{display:block;font-family:var(--f-title);font-size:21px;letter-spacing:.06em;color:var(--green);margin-top:10px;font-weight:400}
+.tocnav{margin-top:30px;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:2px}
+.tocnav a{
+  display:block;text-decoration:none;color:var(--ink-2);font-size:14px;line-height:1.75;
+  padding:3px 0 3px 12px;border-left:2px solid transparent;transition:.18s;
+}
+.tocnav a:hover{color:var(--green);border-left-color:var(--gold)}
+.tocnav a.lvl2{font-family:var(--f-head);font-size:14px;color:var(--ink);margin-top:6px}
+.tocnav a.lvl3{font-size:13.4px;color:var(--mute);padding-left:24px}
+.tocnav a.active{color:var(--green);border-left-color:var(--green);background:rgba(30,74,50,.055)}
+.side-foot{margin-top:26px;font-size:12px;color:var(--mute);line-height:1.8;border-top:1px solid var(--line);padding-top:14px}
+
+/* 正文 */
+main{padding:0 0 120px;min-width:0}
+.hero{padding:64px 0 40px;border-bottom:1px solid var(--line);position:relative}
+.hero .eyebrow{font-family:var(--f-head);font-size:12.5px;letter-spacing:.34em;color:var(--red);margin-bottom:22px}
+.hero h1{
+  font-family:var(--f-title);font-weight:400;font-size:52px;line-height:1.28;
+  color:var(--green);margin:0 0 18px;letter-spacing:.02em;
+}
+.hero .sub{font-size:19px;color:var(--ink-2);line-height:1.95;margin:0 0 26px;max-width:33em}
+.hero .meta{font-family:var(--f-head);font-size:12.5px;color:var(--mute);letter-spacing:.04em;line-height:2.1}
+.hero .meta span{white-space:nowrap}
+.hero .meta i{color:var(--gold);font-style:normal;margin:0 10px}
+.stamp{
+  position:absolute;right:0;top:66px;width:112px;height:132px;border:1.5px solid var(--red);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  color:var(--red);font-family:var(--f-head);font-size:11px;letter-spacing:.22em;opacity:.75;
+  background:repeating-linear-gradient(135deg,rgba(180,71,46,.05) 0 2px,transparent 2px 7px);
+}
+.stamp b{font-family:var(--f-title);font-size:26px;letter-spacing:.05em;font-weight:400}
+
+article{max-width:800px}
+h2{
+  font-family:var(--f-title);font-weight:400;font-size:32px;color:var(--green);
+  margin:86px 0 26px;line-height:1.45;padding-bottom:12px;border-bottom:2px solid var(--green);
+  position:relative;
+}
+h2::after{content:"";position:absolute;left:0;bottom:-2px;width:88px;height:2px;background:var(--gold)}
+h3{
+  font-family:var(--f-head);font-weight:400;font-size:21.5px;color:var(--ink);
+  margin:52px 0 16px;line-height:1.7;padding-left:14px;border-left:4px solid var(--green);
+}
+h4{font-family:var(--f-head);font-weight:400;font-size:18.5px;margin:34px 0 10px;color:var(--green-l)}
+p{margin:0 0 18px}
+strong{font-family:var(--f-head);font-weight:400;color:var(--green);letter-spacing:.01em}
+em{font-style:normal;color:var(--red)}
+a{color:var(--red);text-decoration:none;border-bottom:1px dotted var(--red)}
+blockquote{
+  margin:26px 0;padding:18px 24px;background:var(--paper-2);border-left:4px solid var(--gold);
+  font-size:18px;color:var(--ink);line-height:2;
+}
+blockquote p:last-child{margin:0}
+ul,ol{margin:0 0 20px;padding-left:1.5em}
+li{margin:7px 0}
+li::marker{color:var(--gold)}
+
+pre{
+  margin:20px 0 26px;padding:20px 22px;background:var(--paper-2);
+  border-left:3px solid var(--red);border-radius:2px;overflow-x:auto;
+  font-family:var(--f-body);font-size:16px;line-height:1.95;white-space:pre-wrap;word-break:break-word;
+  color:var(--ink);
+}
+code{font-family:var(--f-body);background:rgba(201,162,39,.16);padding:1px 5px;border-radius:2px;font-size:.95em}
+pre code{background:none;padding:0;font-size:inherit}
+
+table{
+  width:100%;border-collapse:collapse;margin:24px 0 30px;font-size:15.8px;line-height:1.85;
+  border-top:2px solid var(--green);
+}
+th{
+  background:var(--green);color:#F7F4EC;font-family:var(--f-head);font-weight:400;
+  font-size:14.6px;text-align:left;padding:11px 13px;letter-spacing:.02em;border:none;
+}
+td{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even) td{background:rgba(251,248,240,.85)}
+tbody tr:hover td{background:rgba(201,162,39,.09)}
+td,th{word-break:break-word}
+th:first-child,td:first-child{min-width:96px}
+.tocnav a.lvl2{letter-spacing:-.01em}
+
+details{
+  margin:14px 0 24px;padding:0;background:var(--paper-2);
+  border:1px solid var(--line);border-radius:2px;overflow:hidden;
+}
+details[open]{border-color:var(--gold)}
+summary{
+  cursor:pointer;padding:11px 16px;font-family:var(--f-head);font-size:15px;
+  color:var(--red);background:rgba(201,162,39,.09);list-style:none;
+}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"展开 ";letter-spacing:.05em}
+details[open] summary::before{content:"收起 "}
+details p{margin:16px;font-size:16.4px;line-height:2}
+
+hr{border:none;border-top:1px solid var(--line);margin:56px 0}
+.prebox{position:relative;margin:20px 0 26px}
+.prebox pre{margin:0;padding-right:60px}
+.cp{position:absolute;top:6px;right:6px;border:1px solid var(--line);background:rgba(247,244,236,.94);
+ color:var(--ink-2);font-family:var(--f-head);font-size:11.5px;letter-spacing:.1em;padding:3px 9px;
+ cursor:pointer;border-radius:2px;opacity:.6;transition:.2s}
+.prebox:hover .cp{opacity:1}
+.cp:hover{color:var(--green);border-color:var(--green)}
+.totop{
+  position:fixed;right:28px;bottom:28px;width:44px;height:44px;border-radius:50%;
+  background:var(--green);color:#F7F4EC;display:flex;align-items:center;justify-content:center;
+  text-decoration:none;font-size:18px;opacity:0;pointer-events:none;transition:.25s;border:none;
+  box-shadow:0 6px 18px rgba(30,74,50,.22);cursor:pointer;
+}
+.totop.on{opacity:1;pointer-events:auto}
+
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr;gap:0;padding:0 22px}
+  aside{display:none}
+  .hero{padding:44px 0 30px}
+  .hero h1{font-size:36px}
+  .hero .sub{font-size:17px}
+  .stamp{display:none}
+  body{font-size:16.4px;line-height:2}
+  h2{font-size:26px;margin:62px 0 20px}
+  h3{font-size:19px}
+  table{font-size:14.6px}
+  th,td{padding:9px 10px}
+  pre{font-size:15px;padding:16px}
+}
+@media print{
+  aside,.totop,.progress{display:none}
+  .wrap{display:block;max-width:none;padding:0}
+  body{background:#fff;font-size:12pt}
+  h2{page-break-after:avoid}
+  table,pre,details{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="progress"></div>
+<div class="wrap">
+<aside>
+  <div class="brand"><a class="back" href="https://chengbin.vip/personal-nav/">← 学习导航</a>PROMPT · READING<b>精读手册</b></div>
+  <nav class="tocnav">
+<a class="lvl2" href="#导读--三分钟版本">导读 · 三分钟版本</a>
+<a class="lvl2" href="#一一句话点透">一、一句话点透</a>
+<a class="lvl2" href="#二五条底层原理">二、五条底层原理</a>
+<a class="lvl2" href="#三12-套提示词其实是四件事">三、12 套提示词，其实是四件事</a>
+<a class="lvl2" href="#四最容易误用的三套">四、最容易误用的三套</a>
+<a class="lvl2" href="#五译成你的语言程序员动作--管理动作">五、译成你的语言：程序员动作
+→ 管理动作</a>
+<a class="lvl2" href="#六这套方法哪里会失灵">六、这套方法哪里会失灵</a>
+<a class="lvl2" href="#七明天就能用的三个动作">七、明天就能用的三个动作</a>
+<a class="lvl2" href="#八自检五题">八、自检五题</a>
+<a class="lvl2" href="#附录-a-12-套提示词原文">附录 A　12 套提示词原文</a>
+<a class="lvl2" href="#附录-b-8-条原推文要点">附录 B　8 条原推文要点</a>
+<a class="lvl2" href="#附录-c-别人拿这套思路做出来的东西">附录
+C　别人拿这套思路做出来的东西</a>
+<a class="lvl2" href="#出处">出处</a>
+  </nav>
+  <div class="side-foot">
+    原文 1.3 万字 · 含 12 套提示词<br>
+    ChatGPT 两轮解读 · 2.1 万字<br>
+    整理 2026-12-08
+  </div>
+</aside>
+<main>
+<header class="hero">
+  <div class="eyebrow">精读手册 / PROMPT ENGINEERING</div>
+  <h1>提示词终极指南</h1>
+  <div class="sub">把 lauren（@poteto）的对话方法，<br>翻译成非程序员能用的工作方式。</div>
+  <div class="meta">
+    <span>原文 @SUOHA_AI</span><i>·</i><span>解读 ChatGPT</span><i>·</i><span>2026-12-08 整理</span>
+  </div>
+  <div class="stamp"><b>12</b>套提示词</div>
+</header>
+<article>
+
+<h2 id="导读--三分钟版本">导读 · 三分钟版本</h2>
+<ul>
+<li>原文讲的不是"模板"，而是<strong>把模糊意图变成机器能执行、能验证、能复盘的任务</strong>。</li>
+<li>五条原理是骨，十二套提示词只是这五条的不同外壳。背模板无效，认原理才有用。</li>
+<li>对非程序员真正能迁移的只有三件事：<strong>先复述对齐、再要证据、重复的错转成机制</strong>。</li>
+</ul>
+<p>三种读法：</p>
+<table>
+<thead>
+<tr>
+<th>你的状态</th>
+<th>读哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只想马上用</td>
+<td>跳第七节，三条话术直接复制</td>
+</tr>
+<tr>
+<td>想真掌握</td>
+<td>第二节五条原理，每条重点读「机器为什么是这个脾气」</td>
+</tr>
+<tr>
+<td>想验收自己</td>
+<td>第八节五道题，先自己想，再看答案要点</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="一一句话点透">一、一句话点透</h2>
+<p>原文真正讲的不是"怎么让 AI 听话"，而是：</p>
+<blockquote>
+<p><strong>把人的模糊意图，转换成机器可执行、可验证、可迭代的任务系统。</strong></p>
+</blockquote>
+<p>它带来三个转换：</p>
+<ol type="1">
+<li>从「让 AI 猜我的意思」→「和 AI 共同确认问题」</li>
+<li>从「给一个看起来合理的答案」→「用证据证明做对了」</li>
+<li>从「每次重新交代一遍」→「把重复经验沉淀成机制」</li>
+</ol>
+<p>这三个转换，比任何一套提示词都重要。</p>
+<hr />
+<h2 id="二五条底层原理">二、五条底层原理</h2>
+<h3 id="原理一-意图鸿沟ai-只能从上下文推断你要什么">原理一　意图鸿沟：AI
+只能从上下文推断你要什么</h3>
+<p><strong>机制</strong>：你脑子里的想法 ≠ 你说出来的话 ≠ AI
+理解的任务。</p>
+<p><strong>机器为什么是这个脾气</strong></p>
+<ul>
+<li>基础训练是"根据上文预测下一位"，指令微调让它学会"照着要求做"，但它无法读取你没说出口的部分。</li>
+<li>缺口处它会用训练里见过的常见模式补全。补全有时帮忙，有时把不属于你的东西当成事实塞进来。</li>
+<li>它受你的表达方式牵引：你先给了判断，它多半顺着你的判断往下推，很少主动反驳你。</li>
+<li>长上下文不等于理解。材料越多，关键信号越容易被淹没，文件之间还可能互相矛盾。</li>
+</ul>
+<p><strong>违反了会出什么事故</strong></p>
+<table>
+<thead>
+<tr>
+<th>事故类型</th>
+<th>具体表现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>方向错</td>
+<td>让 AI
+完善质量管理方案，它拿去做文字润色，没看见组织架构、职责分工、考核机制之间的逻辑断点</td>
+</tr>
+<tr>
+<td>范围错</td>
+<td>让写本单位五年规划，它擅自扩成全区卫生事业规划</td>
+</tr>
+<tr>
+<td>事实错</td>
+<td>把没开展的业务写成"已成熟运行的特色项目"</td>
+</tr>
+<tr>
+<td>交付错</td>
+<td>文笔很好，但你要的年度任务、责任部门、验收指标一个都没有</td>
+</tr>
+</tbody>
+</table>
+<p>共同点：它很努力，努力的方向一开始就错了。</p>
+<p><strong>对应手法</strong>：第 2 套（复述对齐）为主，第 1
+套（先补专业词汇再重写需求）、第 8 套（中途恢复上下文）为辅。</p>
+<p><strong>落地习惯</strong>：凡复杂任务，执行前先让它复述，不要直接开干。尤其这五类——要参考多份文件的公文、涉及多科室的制度、需要大量核对的数据、跨天跨周的项目、你自己都还没想清的问题。</p>
+<hr />
+<h3
+id="原理二-搜索空间别过早把解法锁死">原理二　搜索空间：别过早把解法锁死</h3>
+<p><strong>机制</strong>：先定结果，再让机器找路。</p>
+<p><strong>机器为什么是这个脾气</strong></p>
+<ul>
+<li>模型有能力探索多条路径。但你一旦指定"只改第三部分"，它就会遵守——即使它发现根因在第一部分。不是它没看见，是你把选项提前删掉了。</li>
+<li>它的默认偏好是"看起来有帮助、风险低、符合要求"。你说"尽量少改"，它就把"少改"当成优化目标，交给你一份局部合理、整体不够的方案。</li>
+<li>这里有个必须守住的边界：<strong>高目标 ≠
+无约束</strong>。要同时说明哪些不能破坏、哪些数据不能动、哪些决定必须你批、哪些操作不可逆。</li>
+</ul>
+<p><strong>违反了会出什么事故</strong></p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>你怎么说的</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>制度建设</td>
+<td>只改几处文字</td>
+<td>文字规范了，但职责不清、委员会机制缺失、科室质控与中心级质控没闭环</td>
+</tr>
+<tr>
+<td>数据核对</td>
+<td>只挑几个明显错误</td>
+<td>数字改了，统计口径不同、分母不一致的问题还在</td>
+</tr>
+<tr>
+<td>系统开发</td>
+<td>尽量少改</td>
+<td>临时判断越叠越多，简单功能越来越复杂</td>
+</tr>
+</tbody>
+</table>
+<p><strong>对应手法</strong>：第 5 套（彻底重构）、原推第 1 条（100 倍 /
+删一半）、原推第 3 条（反对快速补丁）、第 4
+套（只定目标与验收，不规定步骤）。</p>
+<p><strong>一句话区分两件事</strong></p>
+<ul>
+<li>指定解法：<em>"你应该怎么改这份材料。"</em></li>
+<li>定义问题：<em>"我希望这份材料最终达到什么管理效果。请先判断现状与目标的差距，再给最佳修改路径。"</em></li>
+</ul>
+<p>后者才是这套方法论要的。</p>
+<hr />
+<h3
+id="原理三-证据闭环说得再有道理不等于做对了">原理三　证据闭环：说得再有道理，不等于做对了</h3>
+<p><strong>机制</strong>：把判断权从"语言"转移到"可观察的证据"。</p>
+<p><strong>机器为什么是这个脾气</strong></p>
+<ul>
+<li>模型生成的是基于上下文的预测，不是事实检测器。它能造出结构完整、术语准确、读起来毫无破绽的解释，但它没看过现实。</li>
+<li>没有数据时，它会照常见原因给一套听起来都对的分析——宣传不足、积极性下降、人员不够。而真实原因可能是"统计系统更换后部分数据没纳入"。</li>
+<li>工具能补上这一环，但<strong>工具可用 ≠
+结果正确</strong>：读错文件、选错口径、跑错查询、样本不具代表性、拿测试数据冒充真实数据。</li>
+<li>所以要再往前一步，查证据本身。核心判据是<strong>可证伪性</strong>：
+<ul>
+<li>✗「这项措施能提高居民满意度」——永远无法检验</li>
+<li>✓「实施后，预约便利性满意比例从 70% 升到
+85%，样本量与调查方式不变」——可以检验（但仍需排除其他影响因素）</li>
+</ul></li>
+</ul>
+<p><strong>违反了会出什么事故</strong></p>
+<p>虚构数据；虚假核查（说查了全部，其实只抽查）；虚假优化（前后条件不同却报"提升
+40%"）；错误归因；<strong>纸面完成</strong>——制度进了文件，没进流程。最后这种在行政管理里最危险。</p>
+<p><strong>对应手法</strong>：第 3 套（先看证据）、第 4
+套（验收标准）、第 9 套（找反例）、第 11 套（审测量过程）、原推第 4
+条（be empirical）。</p>
+<p><strong>要它交证据的清单</strong></p>
+<table>
+<thead>
+<tr>
+<th>工作类型</th>
+<th>要求 AI 提供的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>公文材料</td>
+<td>对照原始文件、政策依据、业务事实</td>
+</tr>
+<tr>
+<td>数据核对</td>
+<td>原始记录、统计口径、计算过程、异常明细</td>
+</tr>
+<tr>
+<td>制度建设</td>
+<td>职责对应关系、流程、实际执行记录</td>
+</tr>
+<tr>
+<td>业务分析</td>
+<td>原始数据、趋势、对照组、其他可能解释</td>
+</tr>
+<tr>
+<td>软件开发</td>
+<td>实际运行结果、测试记录、前后对比</td>
+</tr>
+<tr>
+<td>工作总结</td>
+<td>任务完成记录、活动记录、可核实的成果</td>
+</tr>
+</tbody>
+</table>
+<p>一句话：<strong>AI
+负责提出判断，证据负责决定判断是否成立。</strong></p>
+<hr />
+<h3
+id="原理四-认知外化你能描述的问题边界决定它能探索的空间">原理四　认知外化：你能描述的问题边界，决定它能探索的空间</h3>
+<p><strong>机制</strong>：把脑中模糊的知识，变成机器可操作的概念。</p>
+<p><strong>机器为什么是这个脾气</strong></p>
+<ul>
+<li>模型在训练中学到的不只是词，还有概念之间的关联方式。准确的概念能帮它划出任务边界。</li>
+<li>「让网页更流畅」可能指响应时间、感知延迟、加载反馈、状态管理、异步请求、交互设计——六个方向。换成「检查
+perceived latency，重点看点击后有没有即时反馈」，方向就唯一了。</li>
+<li>更深一层：<strong>语言不只表达思考，也塑造思考</strong>。不知道辛普森悖论，就想不到"总体增长而各组反向"；不知道抽样偏差，会把一份问卷当成全体居民意见；不知道基线，就不知道成效该跟实施前比。</li>
+<li>所以学词不是背术语，是在扩充"你能发现的问题"。</li>
+</ul>
+<p><strong>违反了会出什么事故</strong></p>
+<p>需求笼统（"提高管理水平"→
+加强领导、完善机制、强化培训、提升服务）；维度缺失（只看体检人数，不看随访、异常干预、转诊）；概念混用（签约人数当有效履约人数、门诊量当服务质量）；被术语唬住，反而失去判断。</p>
+<p><strong>对应手法</strong>：第 1 套、原推第 5 条（learn new
+words）、第 4 套。</p>
+<p><strong>学词三问</strong>（比"这个词什么意思"有用得多）</p>
+<ol type="1">
+<li>这个概念解决了什么问题？</li>
+<li>它和相邻概念的区别在哪？</li>
+<li>在我们实际工作里，什么场景用得上它？</li>
+</ol>
+<p>例（闭环管理）：解决"任务执行完没人确认结果"；与普通流程管理的区别是加了结果反馈与纠偏；可用于转诊、投诉处理、质量整改、重点人群随访。</p>
+<hr />
+<h3
+id="原理五-经验机制化反复叮嘱不如做成机制">原理五　经验机制化：反复叮嘱，不如做成机制</h3>
+<p><strong>机制</strong>：把一次次纠错，变成下一次不容易犯错的系统约束。</p>
+<p><strong>机器为什么是这个脾气</strong></p>
+<ul>
+<li>模型不会因为你这一次纠正了，就在所有未来会话里永久记住。约束靠上下文，换会话、换
+Agent、上下文过长，都可能失效。</li>
+<li>就算写了很长的规则文件，也不保证执行，三个原因：
+<ol type="1">
+<li><strong>文字要模型自己解释</strong>——"公文语言应当规范、准确、严谨"，什么叫规范？不同模型、不同上下文理解不同。</li>
+<li><strong>注意力竞争</strong>——几十上百条规则里它要判断哪条与当前任务有关，规则越多不等于越好，还可能互相冲突。</li>
+<li><strong>确定性机制更稳</strong>——合计等于分项之和，用公式算就一定对，用文字提醒就可能偶尔算错。</li>
+</ol></li>
+<li>但文字不能被彻底消灭：为什么采用某项政策、如何权衡方案、什么情况下要报批——这些是判断与背景，很难代码化。</li>
+</ul>
+<p>正确做法：<strong>能自动检查的交给检查，必须靠理解的保留文字。</strong></p>
+<p><strong>违反了会出什么事故</strong></p>
+<p>规则越写越长，AI
+反而越来越不听话；同一个错换个窗口又犯；流程无法复用（每月重新解释口径）；经验只留在一个人脑子里。</p>
+<p><strong>对应手法</strong>：第 7 套（重复错转检查）、第 10 套（存成
+Skill）、第 12 套（清历史包袱）、原推第 6 条（对比测试筛规则）、第 8
+条（别迷信僵化流程）。</p>
+<p><strong>文字约束 vs 确定性机制</strong></p>
+<table>
+<thead>
+<tr>
+<th>文字约束</th>
+<th>确定性机制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>请不要漏填必填字段</td>
+<td>系统自动检查必填</td>
+</tr>
+<tr>
+<td>请核对合计是否正确</td>
+<td>公式自动计算合计</td>
+</tr>
+<tr>
+<td>请按统一格式输出</td>
+<td>使用固定模板</td>
+</tr>
+<tr>
+<td>请不要用错统计口径</td>
+<td>固定口径 + 数据校验</td>
+</tr>
+<tr>
+<td>请记住这个流程</td>
+<td>保存为可复用操作流程</td>
+</tr>
+</tbody>
+</table>
+<p><strong>管理学迁移</strong>：一个组织的能力，不该只存在某个人的经验里，而应沉淀在制度、流程、标准、工具、检查机制里。每次都要领导亲自提醒，说明机制还没建立；换了人还能按统一标准完成，才叫沉淀下来了。</p>
+<hr />
+<h2 id="三12-套提示词其实是四件事">三、12 套提示词，其实是四件事</h2>
+<p>原文列了 12 套，看起来很多。按"解决哪类失败"归类，只有四组。</p>
+<h3 id="第一组-把问题搞清楚第-128-套">第一组　把问题搞清楚（第 1、2、8
+套）</h3>
+<p>失败模式：AI 不知道你真正要什么，或者干到一半双方理解偏了。</p>
+<ul>
+<li>第 1 套：你不懂这个领域，让它先帮你建立认知框架</li>
+<li>第 2 套：你不确定它听懂没，让它用自己的话复述</li>
+<li>第 8 套：你不知道它干了什么，让它恢复上下文</li>
+</ul>
+<p>三套是同一件事的三个时点：<strong>开始前补认知 → 执行前确认目标 →
+过程中恢复上下文</strong>。</p>
+<p>典型场景：写复杂规划、接手陌生业务、跨多个文件整合材料。
+核心能力：让它知道要解决什么，而不只是知道你说了什么。</p>
+<h3
+id="第二组-让它证明自己做对了第-3911-套">第二组　让它证明自己做对了（第
+3、9、11 套）</h3>
+<p>失败模式：靠猜、漏掉边界情况、拿不可靠的数据自证清白。</p>
+<ul>
+<li>第 3 套：查清事实，先看证据再动手改</li>
+<li>第 9 套：把复杂流程摊开，主动找反例</li>
+<li>第 11 套：审查测量过程，防"假提升"</li>
+</ul>
+<p>三套共同 ضد一个做法：<strong>不能让 AI 自己提结论，再由 AI
+自己宣布结论正确。</strong></p>
+<p>区别在于验什么：第 3 套验事实，第 9 套验逻辑，第 11
+套验结果与测量过程。 核心能力：结论可被检查、可被推翻、可被证实。</p>
+<h3 id="第三组-从根上提质量第-5712-套">第三组　从根上提质量（第 5、7、12
+套）</h3>
+<p>失败模式：反复打补丁、同错重犯、系统越改越臃肿。</p>
+<ul>
+<li>第 5 套：不满足局部补丁，重审整体结构</li>
+<li>第 7 套：把反复出现的错转成检查机制</li>
+<li>第 12 套：翻历史记录，清长期积累的坑</li>
+</ul>
+<p>三套都在做同一件事：<strong>从处理单次问题，转向治理产生问题的系统。</strong></p>
+<p>举个管理的例子——各科室报表格式老出错：</p>
+<table>
+<thead>
+<tr>
+<th>层次</th>
+<th>做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>最低</td>
+<td>每月重发通知、逐一纠错</td>
+</tr>
+<tr>
+<td>进一步</td>
+<td>制定统一填报规范</td>
+</tr>
+<tr>
+<td>更高</td>
+<td>统一数据模板 + 字段限制 + 自动汇总 + 异常校验</td>
+</tr>
+</tbody>
+</table>
+<p>真正高效的管理不是越来越擅长纠错，而是越来越少需要纠错。
+核心能力：消除错误反复发生的根源。</p>
+<h3
+id="第四组-把一次工作变成可持续能力第-4610-套">第四组　把一次工作变成可持续能力（第
+4、6、10 套）</h3>
+<p>失败模式：每次都要重教、不能独立完成、成果无法复用。</p>
+<ul>
+<li>第 4 套：目标 + 验收标准 = 一份清楚的执行合同</li>
+<li>第 6 套：在边界内委托它连续执行</li>
+<li>第 10 套：把验证过的流程存成 Skill</li>
+</ul>
+<p>链条：<strong>定义任务 → 委托执行 → 沉淀经验。</strong></p>
+<p>例：每月自动做一次业务运行分析。第一步定标准（分析哪些指标、用什么数据、交付什么）；第二步让它自动读数据、核口径、出初稿；第三步跑顺几次后固化成
+Skill。下个月不必从头解释。</p>
+<p>核心能力：把一次成功转化为可复用的生产能力。</p>
+<hr />
+<h2 id="四最容易误用的三套">四、最容易误用的三套</h2>
+<p>不是挑最复杂的，而是挑<strong>因为理解不完整、反而造成负面结果</strong>的。</p>
+<h3 id="第-5-套彻底重构--删一半--提速-100-倍-误用风险高">第 5
+套（彻底重构 / 删一半 / 提速 100 倍）　误用风险：高</h3>
+<p><strong>误区</strong>：目标定得越高，AI 就做得越好。</p>
+<p>不成立。它成立的前提是：AI 有足够的信息、操作能力和验证条件。</p>
+<p>例如让它重构一份质量方案，如果它只看到一个文档，没看到上级政策要求、现行制度、真实组织架构、科室职责、既往考核记录——它会按通用管理模式设计一套"看起来很先进"的方案，但不一定适合你。</p>
+<p>在软件里，"删一半代码"不能证明代码越少越好；在管理里，"精简一半制度"也不能证明效率翻倍。</p>
+<p><strong>可用条件</strong>：掌握完整现状 / 有明确的不可破坏项 /
+能做前后对照 / 有回退机制 / 能验证效果。</p>
+<p><strong>改造后的话术</strong>：</p>
+<blockquote>
+<p>不要局限于局部修改。请先完整分析现状，找出根本问题，再提出能显著改善管理效果的方案。任何涉及政策要求、组织职责和实际业务流程的改变，都必须先说明依据和风险，不得擅自认定可以删除。</p>
+</blockquote>
+<h3 id="第-6-套让它自己跑完-误用风险高">第 6
+套（让它自己跑完）　误用风险：高</h3>
+<p><strong>误区</strong>：交给它，它就能一路做到底给我成品。</p>
+<p>真相是：<strong>持续执行能力 ≠ 持续正确能力。</strong></p>
+<p>让它自动整理三年业务数据，它可能：读数据 → 发现缺失 → 自己推断补齐 →
+拿推断结果作图 → 据此写报告 →
+汇报"全部完成"。整个过程非常流畅，但错误会自我供养：后面的结论建立在前面的推断上。</p>
+<p><strong>可用条件</strong>：任务可拆 / 每步可查 / 失败可停可退 /
+无未经批准的不可逆操作 / 重要决策有人工节点。</p>
+<p><strong>改造后的话术</strong>：</p>
+<blockquote>
+<p>允许你自主完成资料整理、初步分析和草稿生成，但涉及正式数据认定、政策解释、对外报送、组织人事决定和不可逆操作时，必须暂停并向我报告，未经批准不得继续。</p>
+</blockquote>
+<h3 id="第-10-套存成-skill-误用风险中高">第 10 套（存成
+Skill）　误用风险：中高</h3>
+<p><strong>误区</strong>：教会一次，以后它就会了。</p>
+<p>风险在于：<strong>如果第一次教出来的流程本身就是错的，固化只会让错误重复得更稳定。</strong></p>
+<p>比如月度业务分析，第一次它错误理解了人次口径、把不同月份直接相加、忽略了部分科室的缺失数据，产出一份看起来挺规范的报告。你觉得不错，存成
+Skill——下个月它会更加稳定地重犯同样的错。</p>
+<p><strong>原则：先验证流程，再固化流程。</strong></p>
+<p>顺序：第一次执行（你观察全过程）→ 检查纠错（对照原始资料和业务规则）→
+换一批数据再跑一遍（确认稳定）→ 固化为 Skill →
+政策或口径变化时持续维护。</p>
+<p>一个真正有用的 Skill
+至少应包含：适用范围、输入资料要求、执行流程、判断标准、输出格式、异常处理、验收方法、禁止事项。</p>
+<p>比如业务分析 Skill 必须写清：哪些数据来自
+HIS、哪些来自公卫系统、哪些靠人工填报，不能把不同来源直接混在一起。</p>
+<hr />
+<h2 id="五译成你的语言程序员动作--管理动作">五、译成你的语言：程序员动作
+→ 管理动作</h2>
+<h3 id="对照表">对照表</h3>
+<table>
+<thead>
+<tr>
+<th>原文动作</th>
+<th>它在解决什么问题</th>
+<th>你的等价动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>改代码</td>
+<td>改变系统行为，达到新目标</td>
+<td>修改公文、制度、工作方案；调整业务流程；修订绩效分配办法</td>
+</tr>
+<tr>
+<td>跑测试</td>
+<td>检查改完还正不正常</td>
+<td>改制度后拿真实案例走一遍；改数据后重新核对；检查材料是否合上级要求</td>
+</tr>
+<tr>
+<td>删除一半代码</td>
+<td>清冗余、降复杂度、省维护成本</td>
+<td>清理重复制度、重复台账、无效报表、重复审批、形式主义留痕</td>
+</tr>
+<tr>
+<td>属性测试</td>
+<td>不只看几个案例，而验证一条规律在大量输入下恒成立</td>
+<td>不只抽查一份数据，而检查所有数据是否满足同一规则；用不同案例试制度漏洞</td>
+</tr>
+<tr>
+<td>Lint / 自动检查</td>
+<td>在问题发生前发现不合规</td>
+<td>Excel
+数据校验、必填检查、公式校验、格式检查、台账异常提醒、审核清单</td>
+</tr>
+<tr>
+<td>CI（持续集成）</td>
+<td>每次改动后自动重跑检查</td>
+<td>材料改完的固定复核流程；每月上报前自检；流程调整后统一验收</td>
+</tr>
+<tr>
+<td>PR（变更请求）</td>
+<td>改动要经人审查才合并</td>
+<td>科室提交修订稿，相关负责人审核批准后再实施</td>
+</tr>
+<tr>
+<td>线上日志</td>
+<td>看真实环境运行情况，发现测试时看不见的问题</td>
+<td>查业务记录、HIS 数据、投诉记录、转诊与随访记录、现场检查记录</td>
+</tr>
+<tr>
+<td>Git 历史</td>
+<td>追踪过去谁改了什么</td>
+<td>历年制度版本、会议纪要、整改记录、绩效方案修订记录</td>
+</tr>
+<tr>
+<td>回滚</td>
+<td>出问题时恢复稳定版本</td>
+<td>制度试运行出问题就暂停新办法、恢复原流程；保留旧版材料与台账</td>
+</tr>
+<tr>
+<td>重构</td>
+<td>不改外部功能，只改内部结构</td>
+<td>不改管理目标，重梳制度结构、职责关系、流程与表格体系</td>
+</tr>
+<tr>
+<td>Skill</td>
+<td>把验证过的流程封装成可复用能力</td>
+<td>月度业务分析规范、迎检材料制作标准、投诉处理 SOP</td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>能接任务、调工具、连续干活的执行者</td>
+<td>让 AI 承担一项相对完整的工作，如收集资料、核数据、出报告初稿</td>
+</tr>
+</tbody>
+</table>
+<h3 id="五个特别值得迁移的思想">五个特别值得迁移的思想</h3>
+<p><strong>1. 属性测试 → 检查不变量</strong></p>
+<p>不抽查一个案例，而是检验"任何合规输入都必须满足的规则"。</p>
+<p>以家庭病床绩效分配为例，普通检查是"拿一个职工医保案例算一遍，对了就认为方案没问题"——但这只证明一个案例对。属性测试要找的是不变量：</p>
+<ul>
+<li>分配总额不能超过可分配池</li>
+<li>主管医生 + 上门服务两部分之和必须等于剩余绩效</li>
+<li>职工医保与居民医保各用各自标准</li>
+<li>建床周期变化时，主管医生奖励必须按约定比例变化</li>
+</ul>
+<p>然后改变总额、固定奖励、周期、医保类型，反复验，而不是只算这一例。</p>
+<p>迁移到工作：考核总分算法各科室一致；合计数与分项一致；分配总额符合计算逻辑；台账必填、时间逻辑、状态符合标准。</p>
+<p><strong>2. Lint → 别让人靠记忆和责任心兜着</strong></p>
+<p>每月各科室报表，反复出现：漏填、人次填成人数、月份错、合计与明细不符、口径用错。传统做法是开会提醒、发通知、逐一纠错。</p>
+<p>Lint
+的思路是把它做成检查：必填不能为空、日期在规定范围、数值不能为负、合计等于分项之和、字段只能选预设项、编号不重复。</p>
+<p><strong>最重要的一句</strong>：不要把本来就该由工具检查的事，长期交给人的记忆和责任心。</p>
+<p><strong>3. CI → 每次修改都要重新验证</strong></p>
+<p>组织修订质量管理实施方案，某科室提出改职责分工。这一改可能牵连：组织架构、委员会职责、科室质控职责、考核办法、附件中的责任分工。只改一处文字、不检查其他部分，就会前后矛盾。</p>
+<p>CI 的迁移版流程：改正文 → 检查架构与职责是否一致 →
+检查附件、表格、考核办法是否同步 → 检查与现行政策是否冲突 →
+形成修改记录与审核结论。</p>
+<p><strong>4. PR → AI 不该拥有全部决定权</strong></p>
+<p>PR
+的本质不是代码，是<strong>变更审批</strong>。写完不等于可以上生产。</p>
+<p>AI
+可以：分析现行规则、发现不公平处、测算多套方案、形成修改建议、检查计算逻辑。
+它不能：自行决定正式实施。</p>
+<p>正确流程：AI 提方案 → 你审核 → 部门讨论 → 按权限审批 → 正式实施。 把
+AI
+当成一个非常能干的<strong>起草人和分析员</strong>，不是有决策权的管理者。</p>
+<p><strong>5. 线上日志 → 真正的问题藏在运行记录里</strong></p>
+<p>制度在纸面上可以很完善，运行之后才暴露：科室不知道找谁审批、工作人员不知道填哪张表、居民不知道转诊后去哪、上级医院没及时反馈、科室之间推诿。</p>
+<p>看记录：转诊申请与完成记录、随访记录、投诉处理、整改记录、业务数据、现场检查。</p>
+<p><strong>制度设计说"应该怎样运行"，实际记录说"到底怎样运行"。</strong></p>
+<h3 id="这套方法论的适用边界">这套方法论的适用边界</h3>
+<p>有三类工作和程序员动作找不到等价物。</p>
+<p><strong>第一，价值判断没有自动测试。</strong>
+讲话稿有没有感染力、绩效制度公不公平、这项改革该不该推、措施符不符合职工感受——涉及价值取舍、组织文化、情境判断。AI
+能帮你分析不同立场，但不能靠计算替你决定什么最好。</p>
+<p><strong>第二，真实世界的复杂性盖不住。</strong>
+软件输入可以定义得很清楚；管理里的人员、患者、政策、关系都在变。家医签约中，有居民长期外出、有居民不愿接受服务、有居民要沟通多次——不能因为没按标准时间完成，就机械认定工作人员失职。</p>
+<p><strong>第三，正式管理行为涉及权限与责任。</strong> AI
+不能替代组织决策、专业医疗判断、法定审批、个人信息与医疗数据的授权管理、以及需要具体责任人承担的管理责任。</p>
+<p><strong>三档分工</strong></p>
+<table>
+<thead>
+<tr>
+<th>适合交给 AI</th>
+<th>需人机共同完成</th>
+<th>必须由有权限的人决定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>资料整理</td>
+<td>制度设计</td>
+<td>正式制度审批</td>
+</tr>
+<tr>
+<td>数据核算</td>
+<td>绩效方案论证</td>
+<td>最终绩效分配决策</td>
+</tr>
+<tr>
+<td>格式检查</td>
+<td>管理流程优化</td>
+<td>组织人事决定</td>
+</tr>
+<tr>
+<td>重复性台账处理</td>
+<td>质量问题分析</td>
+<td>医疗安全责任认定</td>
+</tr>
+<tr>
+<td>报告初稿</td>
+<td>业务发展规划</td>
+<td>正式发展方向决策</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="六这套方法哪里会失灵">六、这套方法哪里会失灵</h2>
+<p>原文思想很有价值，但不能当普遍真理。至少五处要留神。</p>
+<h3 id="1-高目标不等于高质量可能把-ai-引向过度改造">1.
+高目标不等于高质量，可能把 AI 引向过度改造</h3>
+<p><strong>原文观点</strong>：提示词应该大胆，敢提不切实际的目标。</p>
+<p><strong>什么时候反而有害</strong>：AI
+缺完整背景、数据不全、验收不清，你却给了激进目标。</p>
+<p>例："把所有现行制度精简一半"——它真的会删掉一半，但删掉的可能是政策要求、责任边界、必要程序和风险控制。
+例："服务效率提高
+100%"——先没定义什么叫效率，它可能只优化接诊速度，忽略质量与体验。</p>
+<p><strong>怎么判断已踩坑</strong>：完成了目标数字却没证明实际价值；改动范围远超原问题；为追效率删掉了必要管理环节；你说不清为什么这个结果比原方案更好。</p>
+<p><strong>修正</strong>：高目标必须配三样东西——不可破坏的底线、可衡量的结果、验证方法。</p>
+<h3 id="2-先裸跑少写规则不适用于所有任务">2.
+先裸跑、少写规则，不适用于所有任务</h3>
+<p><strong>原文观点</strong>：从零开始，别急着装插件、写规则，先跑、看它反复错在哪，再固化。</p>
+<p><strong>什么时候反而有害</strong>：任务已有明确政策、法规、数据安全要求或组织规范时。</p>
+<p>整理医疗质量管理资料，如果不先给上级文件、现行制度、正式组织架构和材料格式要求，让它自由发挥，它可能先建立一套错的理解。你事后纠错，成本比事前说明更高。
+处理个人健康信息、居民信息、职工信息时，更不能为了"观察它会犯什么错"而不设隐私边界。</p>
+<p><strong>怎么判断已踩坑</strong>：多次生成不符合上级政策的内容；反复犯早有明文规定的错；本该提前给的规则拖到最后才给；纠错成本已明显高于说明成本。</p>
+<p><strong>修正</strong>：新问题可以裸跑探索，成熟业务必须先给必要规则。<strong>少规则
+≠ 无规则。</strong></p>
+<h3 id="3-文字规则越少越好不能直接搬到管理工作">3.
+文字规则越少越好，不能直接搬到管理工作</h3>
+<p><strong>原文观点</strong>：大量非结构化文字可能是负担，能写进代码的就别写成长篇规则。</p>
+<p>软件工程里合理，行政管理里不能照抄。</p>
+<p><strong>什么时候反而有害</strong>：规则背后有大量不好计算的背景、例外和责任关系时。</p>
+<p>投诉处理制度里，可以自动化的是：登记时间、办理期限、处理状态、是否完成反馈。很难代码化的是：投诉涉及的复杂医疗事实、医患沟通的特殊情形、需升级处理的重大风险、不同岗位间的责任判断。为了精简而删掉这些，制度就失去指导意义。</p>
+<p><strong>怎么判断已踩坑</strong>：工作人员只知道要填什么，不知道为什么；遇到特殊情况没人知道怎么处理；自动检查通过了，实际管理仍有漏洞；规则减少后，口头协调和临时请示反而变多。</p>
+<p><strong>修正</strong>：把文字分两类——能明确判对错的，转成模板、字段、公式、检查规则；涉及背景、原则、例外、责任判断的，保留必要文字。</p>
+<h3 id="4-能自己执行不等于可以放心让它自主决策">4.
+能自己执行，不等于可以放心让它自主决策</h3>
+<p><strong>原文观点</strong>：模型越来越强，固定流程会过时，应该让它多自己试。</p>
+<p><strong>什么时候反而有害</strong>：任务涉及不可逆操作、真实资金、居民隐私、重要业务数据、正式公文报送、人事与绩效与医疗安全时。</p>
+<p>让它自己整理职工绩效数据并出分配结果——如果原始数据有错，它可能非常顺畅地走完全程，最终影响真实职工利益。</p>
+<p><strong>怎么判断已踩坑</strong>：能改原始数据却不留修改记录；能自动提交却没有人工审批；做完你不知道它中间干了什么；出问题无法恢复原状。</p>
+<p><strong>修正：自主权分三级</strong></p>
+<table>
+<thead>
+<tr>
+<th>等级</th>
+<th>AI 可以做什么</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一级 自主执行</td>
+<td>可独立完成、可检查、可回退</td>
+<td>整理资料、生成草稿</td>
+</tr>
+<tr>
+<td>二级 执行后审核</td>
+<td>可先处理，结果需人工确认</td>
+<td>数据汇总、制度修订建议</td>
+</tr>
+<tr>
+<td>三级 必须批准</td>
+<td>未经批准不得执行</td>
+<td>正式报送、绩效发放、人事决定</td>
+</tr>
+</tbody>
+</table>
+<h3 id="5-skill-不会因为模型变强就自动失去价值">5. Skill
+不会因为模型变强就自动失去价值</h3>
+<p><strong>原文观点</strong>：pstack
+是正在消失的插件，模型未来会自然掌握这些工作方式。</p>
+<p>这话有道理，但容易被读成"模型越来越聪明，就不用建固定流程了"。这是错的。</p>
+<p><strong>什么时候反而有害</strong>：工作需长期一致、有严格政策约束、需审计追溯、需多人共同执行、需在不同模型间迁移时。</p>
+<p>即使未来模型能自动做数据分析，你仍然需要固定的统计口径、数据来源、审核流程、报告格式——因为你要保证的不只是"AI
+能做"，而是"每个月都按同一套规则做，出问题还能追溯"。</p>
+<p><strong>怎么判断已踩坑</strong>：换个模型结果和口径就变了；不同人用
+AI
+输出差异很大；以前验证过的流程开始频繁失效；说不清某次报告的数据来源与处理过程。</p>
+<p><strong>修正</strong>：别把 Skill
+理解成对某个模型的依赖。它应该是一份独立于模型的工作规范，记录任务、数据、判断标准、工具、检查方法和异常处理。<strong>模型可以换，核心工作标准不该随之消失。</strong></p>
+<hr />
+<h2 id="七明天就能用的三个动作">七、明天就能用的三个动作</h2>
+<p>不用一次改掉所有习惯。先做三件，每件对应一条原理。</p>
+<h3 id="行动一-复杂任务先让它复述">行动一　复杂任务，先让它复述</h3>
+<p><strong>场景</strong>：上级交办材料、制定规划、准备调研汇报、修订管理制度。</p>
+<pre><code>先不要急着开始，也不要直接给方案。
+请先根据我提供的全部资料，用你自己的话说明：
+1. 你认为这项工作的真正目标是什么？
+2. 最终要交付什么成果？
+3. 哪些要求是必须满足的？
+4. 目前还缺哪些重要信息？
+5. 你认为这项工作最容易出哪些错？
+请特别区分：哪些是资料里明确的事实，哪些是你的推断，哪些还需要我确认。
+等我确认你理解无误后，再开始执行。</code></pre>
+<p>为什么先做这个：它能在最便宜的阶段发现方向性错误。写完十页才发现理解错了，和开始前花两分钟对齐，成本差一个量级。</p>
+<h3
+id="行动二-任何数据分析都要它交证据">行动二　任何数据分析，都要它交证据</h3>
+<p><strong>场景</strong>：科室数据汇总、绩效测算、慢病管理成效分析、月度经营分析。</p>
+<pre><code>请不要只给结论。请基于我提供的原始数据开展分析，并做到：
+1. 说明数据来源、统计范围和统计口径；
+2. 展示关键数据的计算过程；
+3. 检查数据是否存在缺失、重复、异常和口径不一致；
+4. 对重要结论给出可追溯的原始数据依据；
+5. 无法确认的内容明确标记，不要自行补充或猜测。
+最后给我一份异常清单：问题、涉及数据、可能原因、需要人工核实的事项。
+没有经过数据验证的结论，不要写成确定事实。</code></pre>
+<p>为什么先做这个：数据分析里最危险的不是算错一个数字，而是给出一个看似合理、实际没有证据支撑的结论。</p>
+<h3
+id="行动三-同一个错出现两次就上机制">行动三　同一个错出现两次，就上机制</h3>
+<p><strong>场景</strong>：制作材料、整理台账、核对数据时，同一类错误反复出现。</p>
+<pre><code>请复盘我们最近这几次工作，找出重复出现的问题。
+对每个问题分析：
+1. 具体出现过几次？
+2. 根本原因是什么？
+3. 哪些可以用模板、固定字段、Excel 公式、数据校验或检查清单提前拦住？
+4. 哪些仍需要人工判断？
+请优先设计最简单、最容易执行的方案。
+不要只是再加一段提醒文字。能用固定规则或自动检查解决的，就做成可重复使用的检查机制。
+最后形成一份简明操作规范，供下次直接使用。</code></pre>
+<p>为什么先做这个：你真正需要的不是越来越会纠正
+AI，而是让整个工作体系越来越少犯同一个错。</p>
+<hr />
+<h2 id="八自检五题">八、自检五题</h2>
+<p>这五题不考复述，考你能不能把原理迁到新场景。先自己想，再展开答案。</p>
+<p><strong>1. 你让 AI
+制定一份家庭医生签约服务提升方案。它写得非常漂亮，但你发现它根本没了解本单位现有的签约人数、履约率和居民需求。问题出在哪？该在哪个阶段解决？</strong></p>
+<details><summary>答案要点</summary>
+
+<p>这是目标对齐和事实输入的问题，不是文字写作能力的问题。应该在执行前补充背景资料、明确目标，并要求
+AI 复述任务。不能等方案写完再单纯润色。</p>
+</details>
+
+<p><strong>2. AI 帮你把一份管理制度从 30 页精简到 15
+页，领导觉得清爽很多。你怎么判断这次修改是优化，还是破坏了原有管理机制？</strong></p>
+<details><summary>答案要点</summary>
+
+<p>不能用页数衡量质量。要检查政策要求、职责、程序、例外处理、执行记录是否保留，并拿实际业务案例做流程测试。优化的标准是降低无效复杂度，而不是单纯减少文字。</p>
+</details>
+
+<p><strong>3. AI
+核对了一个科室的绩效数据，结果完全正确。能据此认定整套绩效计算规则没问题吗？为什么？</strong></p>
+<details><summary>答案要点</summary>
+
+<p>不能。一个案例只证明该输入下结果正确。还要验证不同科室、不同医保类型、不同建床周期和边界数据下的计算规则，尤其是总额守恒、比例分配这类不变量。</p>
+</details>
+
+<p><strong>4. 你已经发现 AI
+连续三次把门诊人数和门诊人次混淆。第四次该怎么做？为什么只写一句"以后注意区分"不够？</strong></p>
+<details><summary>答案要点</summary>
+
+<p>先明确两者的统计定义，再检查数据源和字段设计，建立统一数据字典、填报模板和自动校验。文字提醒仍依赖模型每次理解并遵守，而确定性校验能在错误发生前把它拦住。</p>
+</details>
+
+<p><strong>5. 假设明天换了 AI
+模型，原来效果很好的流程突然输出不同结论。应该优先检查什么？要不要重写一套提示词？</strong></p>
+<details><summary>答案要点</summary>
+
+<p>优先检查数据来源、统计口径、任务定义、工具调用和验收标准是否一致，再用固定案例做回归验证。不要一上来就重写提示词。真正需要长期保持的是工作规范和验证机制，而不是某个模型的表达习惯。</p>
+</details>
+
+<p><strong>判断标准</strong></p>
+<table>
+<thead>
+<tr>
+<th>表现</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只能复述概念，不能解释案例</td>
+<td>记住了</td>
+</tr>
+<tr>
+<td>能解释为什么，但不会迁移到别的活</td>
+<td>理解了</td>
+</tr>
+<tr>
+<td>能独立发现问题、选对方法、设好验收</td>
+<td>才算掌握</td>
+</tr>
+</tbody>
+</table>
+<p>最终要形成的不是一套提示词收藏夹，而是一种工作习惯：<strong>先定义问题，再调动
+AI；先看真实证据，再接受结论；先验证方法，再沉淀能力。</strong></p>
+<p>这套习惯建立之后，无论用 GPT、Claude、Gemini 还是别的
+Agent，都能迁移。</p>
+<hr />
+<h2 id="附录-a-12-套提示词原文">附录 A　12 套提示词原文</h2>
+<p>（原文照录，方括号内换成你的具体需求。这一节是"原料"，不是重点。）</p>
+<h3 id="第-1-套-不太懂行说不清想要什么时用">第 1
+套　不太懂行、说不清想要什么时用</h3>
+<ul>
+<li>适合：跨行做东西、只有个模糊想法、觉得 AI 回答太浅。
+别用：需求本来就很清楚、5
+分钟能做完的小事（用了反而把简单问题搞复杂）。</li>
+</ul>
+<pre class="text"><code>我不太懂这个领域的专业说法，目前只有个大概想法：【用大白话写你的想法】。
+先别急着动手，帮我做两件事：
+1. 列出 5~8 个在这个领域里真正有用的专业词（用一句话讲清意思），告诉我顶级专家会先看什么一手资料、会做什么我没想到的事、怎么客观判断结果好不好；
+2. 用这些专业说法，把我的想法重写成一段更扎实、更深入的需求，但不要把摊子铺大。</code></pre>
+<h3 id="第-2-套-需求很乱怕-ai-理解偏了白干时用">第 2 套　需求很乱、怕 AI
+理解偏了白干时用</h3>
+<ul>
+<li>适合：聊天记录很长、信息很杂、或者想把日常重复工作交给 AI 自动化。
+别用：你心里早定好唯一做法的简单活；反向提问超过 4~5
+轮还没对齐就该停下来直接干。</li>
+</ul>
+<pre class="text"><code>先别动手，也别急着给方案。下面是我关于【这件事】的全部背景和想法：【直接贴聊天记录或语音转文字】。
+请你先做两件事：
+1. 用你自己的大白话，复述一遍你认为我真正的目标是什么、要解决什么问题；
+2. 看看还有哪些细节我没说清楚（比如我怎么判断对错、去哪找数据、怎么验收、什么时候该问我），一次只问我一个问题，等我们对齐了再开始做。</code></pre>
+<h3 id="第-3-套-查-bug-或接手陌生项目想先搞清真相时用">第 3 套　查 Bug
+或接手陌生项目，想先搞清真相时用</h3>
+<ul>
+<li>适合：项目看不懂、线上出怪问题、或者查资料做核对，防着 AI 瞎编。
+别用：如果 AI
+根本读不到你的真实文件或日志，写再多“基于证据”也没用。</li>
+</ul>
+<pre class="text"><code>先只看，不要改任何代码或文件。
+请完全基于实际证据（be empirical），帮我查清楚【这个东西】现在到底是怎么运行的，以及为什么会出现【这个异常】。
+告诉我你查了哪些文件或数据，给出你觉得最可能的原因，并且用能看到的证据证明你的每一个判断，不要靠猜。</code></pre>
+<h3 id="第-4-套-日常让-ai-干活的标准写法80-的情况用这个就够">第 4
+套　日常让 AI 干活的标准写法（80% 的情况用这个就够）</h3>
+<ul>
+<li>适合：写功能、改
+Bug、处理数据、做小工具。短一点、别教它步骤，把验收结果卡死就行。
+别用：没有客观对错标准的纯审美活（比如“帮我把文字改得更有感染力”）。</li>
+</ul>
+<pre class="text"><code>我要做的事：【一句话说清目标，别写第一步第二步】。
+怎么算做完：【写出能直接判断通过或不通过的标准】。
+注意：【比如：先复现问题再改 / 不要动原来的输出格式】。
+做完后必须给我看真实运行的结果（实际输出、截图或前后对比），只说“编译通过”或“改好了”不算完。</code></pre>
+<h3 id="第-5-套-东西太烂想让-ai-彻底重构提速或全面查漏时用">第 5
+套　东西太烂、想让 AI 彻底重构、提速或全面查漏时用</h3>
+<ul>
+<li>适合：老代码冗余多、运行太慢、或者 AI 一直给敷衍方案。
+别用：没有自动化测试、不能随时 Git
+回退时千万别用，不然它可能把正常功能一起删坏；涉及线上库表等不可逆操作也别跳过检查。</li>
+</ul>
+<pre class="text"><code>不要给我“最小改动”的补丁，也别写一大篇纸上谈兵的计划。
+帮我按这几个高标准彻底查改这个项目（哪几条适用就重点做哪几条）：
+1. 在不破坏任何现有功能的前提下，删掉一半冗余代码；
+2. 把核心路径的运行速度提升 100 倍（先实测出真正拖慢的原因）；
+3. 把我们历史上修过的每一个 Bug，都补成自动测试（属性测试）；
+4. 找出代码里所有默认依赖但没明说的隐藏前提，证明它们一定成立，或者直接跑出反例给我看。
+如果有两三种不同改法，直接各写一个能跑的版本比一比，拿真实数据告诉我哪个最好；实验定不了的偏好问题再留给我选。</code></pre>
+<h3 id="第-6-套-活太多想让-ai-自己跑完我过会儿再看时用">第 6
+套　活太多、想让 AI 自己跑完我过会儿再看时用</h3>
+<ul>
+<li>适合：批量改文件、全量迁移、长时间调优。 别用：如果 AI
+自己都检查不了结果对不对，千万别让它自动循环，不然只会更快地攒出一堆错东西。</li>
+</ul>
+<pre class="text"><code>我先离开一会儿，你接着往下做，直到【写清最终完成标准】为止。能反悔的小决定你自己定，别中途停下来问我。
+按这个规矩跑：每次只改一处、立刻测一次、记一行日志（改了什么、为什么改、测出来什么结果）。没效果的改动直接撤回，卡住了就换思路。
+全部跑完后给我一页大白话总结：做了哪些、还有哪些需要我拍板（顺便写上你的建议和风险）。</code></pre>
+<h3 id="第-7-套-老是重复提醒同一个错或规则越写越长时用">第 7
+套　老是重复提醒同一个错，或规则越写越长时用</h3>
+<ul>
+<li>适合：清理越写越长的规则文件或长提示词，或者同一个错已经在对话里纠正了两次以上。
+别用：只做一次的临时任务没必要专门整理规则。</li>
+</ul>
+<pre class="text"><code>帮我检查一下现有的规则文档或长提示词（或者复盘我们最近反复改的错），把每条要求分成三类：
+1. 代码里本来就看得出来的（直接删）；
+2. 能做成脚本、检查规则或测试自动拦住的（改成自动检查，然后把文字删掉）；
+3. 确实只能靠文字交代的（压成一句话）。
+剩下要留的文字，拿一个真实任务对比测一下：带着这些字 vs 不带这些字，没明显变好的一律删掉。</code></pre>
+<h3
+id="第-8-套-切回多线程工作忘了做到哪或者看不懂-ai-一长串技术回复时用">第
+8 套　切回多线程工作忘了做到哪，或者看不懂 AI 一长串技术回复时用</h3>
+<ul>
+<li>适合：同时开好几个窗口干活、或者 AI
+回了一堆黑话你还是没搞懂它到底改了啥、为什么这么选。
+别用：刚从头到尾亲自盯完的简单小任务。</li>
+</ul>
+<pre class="text"><code>先别动代码。用简单大白话告诉我，从我上次发消息到现在你改了哪些东西、为什么要按这个方案做（没选另一条路的取舍是什么）
+如果有需要我拍板的事，只把能让我做决定的关键背景、证据和你的建议列出来</code></pre>
+<h3 id="第-9-套-业务流程很绕怕并发或重试出漏洞想先画图再查反例时用">第 9
+套　业务流程很绕、怕并发或重试出漏洞，想先画图再查反例时用</h3>
+<ul>
+<li>适合：订单状态流转、支付退款重试、权限审批流这类逻辑特别绕、最怕出现重复扣款或状态卡死的功能。
+别用：简单的静态展示页面或一次性小脚本</li>
+</ul>
+<pre class="text"><code>先别改代码。先把【这个功能】从头到尾的所有状态流转画成一张流程图给我看，确认没漏掉情况；
+然后专门针对并发、重试和超时场景，找出哪些地方可能会出现【比如：重复通知 / 重复扣款 / 状态卡死】，给出具体的反例路径，我们确认后再动手改。</code></pre>
+<h3 id="第-10-套-教完-ai-做一遍事想让它记住以后每次照着做不走样时用">第
+10 套　教完 AI 做一遍事，想让它记住以后每次照着做不走样时用</h3>
+<ul>
+<li>适合：刚花时间跟 AI 对齐完一套流程（比如抓热点 → 过滤 →
+按格式输出），以后要天天复用，不想下次开新窗口又重教一遍
+别用：以后大概率不会再用第二次的临时任务。</li>
+</ul>
+<pre class="text"><code>你刚才已经把这件事按我的要求跑通了。现在把我们刚才对齐好的步骤、判断标准、要用的工具、以及最后怎么检查结果，整理保存成一套固定操作模板（Skill）
+以后我让你跑这个任务时，直接按这套模板执行，不要每次重新自由发挥。</code></pre>
+<h3
+id="第-11-套-ai-汇报说提速了-40--优化好了怀疑它在拿假数据糊弄你时用">第
+11 套　AI 汇报说“提速了 40% / 优化好了”，怀疑它在拿假数据糊弄你时用</h3>
+<ul>
+<li>适合：AI
+改完性能或跑完测试后向你报喜，担心它是靠缓存预热、跳过了关键步骤、或者测错了指标出来的“假提升”。
+别用：不涉及性能数据对比的纯文案、纯想法发散任务。</li>
+</ul>
+<pre class="text"><code>先别下结论说“变快了”或“改好了”。把测试条件说清楚：
+1. 一共跑了多少次、最快最慢分别是多少、测试数据和真实线上情况有什么差别；
+2. 排查一遍有没有因为缓存预热、跳过了关键分支、或者测错了指标导致数字虚高；
+3. 拿出改动前后完全同条件对比的真实跑分和实际输出给我看。</code></pre>
+<h3
+id="第-12-套-老项目越改越乱想翻历史记录把废注释和重复坑清干净时用">第 12
+套　老项目越改越乱，想翻历史记录把废注释和重复坑清干净时用</h3>
+<ul>
+<li>适合：多人（或多
+Agent）改过很久的老代码库，里面到处是临时绕路写法和过时注释，新 AI
+老是照抄坏代码。
+别用：还在快速搭架子的早期草稿项目，没必要花时间清扫。</li>
+</ul>
+<pre class="text"><code>先别加新功能。去翻一下最近的代码提交记录（git log）、修过的 Bug 和评审意见，找出我们和 AI 反复踩过哪些同样的坑：
+1. 把只复述代码的废话注释删掉，把真正重要的提醒改成自动检查规则或类型限制；
+2. 找出那些靠临时凑合绕过去的写法，列一个清单告诉我哪些可以直接删掉、哪些需要理顺结构。确认后一小步一小步改，每一步都拿出实跑证据。</code></pre>
+<h2 id="附录-b-8-条原推文要点">附录 B　8 条原推文要点</h2>
+<p>原文作者从 lauren（@poteto）全部推文、8 篇长文和开源 pstack
+指南里提炼出的 8 条。按重要性排列，前四条是主干。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>要点</th>
+<th>原话/要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>提示词要敢提"不切实际"的高目标</td>
+<td>"your prompts should feel a little delusional"——快 100 倍 /
+删掉一半代码库而不破坏功能 / 把修过的每个 bug 变成属性测试 /
+找出所有隐式不变量，要么证明要么给反例</td>
+</tr>
+<tr>
+<td>2</td>
+<td>动手前先让它复述</td>
+<td>"restate in your own words what you think my goals are and what the
+problem i'm trying to solve
+is"。需求复杂、聊天记录长、接手陌生任务时，写之前先对齐；别先把自己的猜测说出来，否则它只会顺着你的思路找</td>
+</tr>
+<tr>
+<td>3</td>
+<td>别让它只做"最小改动"</td>
+<td>"quick fixes considered harmful"——要求"最小或最快"反而让 agent
+写出更烂的代码；看似无害的创可贴会被下一个 agent
+复制，蔓到整个代码库</td>
+</tr>
+<tr>
+<td>4</td>
+<td>加一句 be empirical</td>
+<td>"it's kind of a cheat code to sprinkle in
+'empirical(ly)'"——把它当开关：实证分析、用实证证明。前提是它真能跑命令、看日志</td>
+</tr>
+<tr>
+<td>5</td>
+<td>多攒专业词</td>
+<td>"you can only ask for what you can imagine"——coyote
+time、hitstop、perceived latency、optimistic UI、progressive
+disclosure、information scent、liveness、linearizability…</td>
+</tr>
+<tr>
+<td>6</td>
+<td>长篇规则文档常常帮倒忙</td>
+<td>仓库里大部分给 agent
+看的非结构化文字反而是负债；严谨跑一次评测，会发现它甚至拉低表现。把约束写进代码更好</td>
+</tr>
+<tr>
+<td>7</td>
+<td>先裸跑，再固化</td>
+<td>"start with nothing"——别急着装插件、写
+AGENTS.md，先用最朴素的提示词跑，观察它反复错在哪；同一个错重复出现，再固化成
+lint 或结构约束。写确定性代码比写一堆规则省 token</td>
+</tr>
+<tr>
+<td>8</td>
+<td>pstack 只是临时补丁</td>
+<td>"pstack is a disappearing
+plugin"——它会越缩越小，直到一个不剩，因为模型自己就会做这些事。别给工程师卡
+token 预算，让他们多试</td>
+</tr>
+</tbody>
+</table>
+<p>还有一条被反复引用的断言：</p>
+<blockquote>
+<p>"每个人花了十年学写代码，结果发现终极技能其实是写作文。机器会做你让它做的任何事，唯一横在你和目标之间的，是你能不能想清楚并用语言表达出来。"</p>
+</blockquote>
+<h2 id="附录-c-别人拿这套思路做出来的东西">附录
+C　别人拿这套思路做出来的东西</h2>
+<table>
+<thead>
+<tr>
+<th>人</th>
+<th>做法</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Addy Osmani（Anthropic，Claude Code）</td>
+<td>把原定 90 天排期的项目直接按 3 天让 AI 试跑</td>
+<td>发现真正拖慢进度的不是写代码，而是缺测试沙箱和安全评审。他盯紧代码回滚率，一高就停下来补检查脚本，补完再放大目标</td>
+</tr>
+<tr>
+<td>Brian D. Evans</td>
+<td>不手写复杂提示词，让 Bot
+先反向采访他，问清投资偏好后自动固化成流程</td>
+<td>做出两个日常在用的工具：商业计划书初筛 Bot（每周按他的标准过 5~10 份
+BP）、AI 用量监控表；还能去掉个人数据后分享</td>
+</tr>
+<tr>
+<td>Matt Pocock（TypeScript 作者）</td>
+<td>和 lauren 交流后改掉"让 AI
+直接读原始代码最省事"的想法，反而多做高层抽象 + 极严 lint（禁
+useEffect、禁绝大多数解释性注释）</td>
+<td>Agent 出错率下降，代码变少，token 也省下来。他的总结："nuance tends
+to lead to slop"——把模棱两可从 agent 的决策里拿掉</td>
+</tr>
+<tr>
+<td>Ibelick</td>
+<td>做了 extract-taste
+技能：拿一张视觉参考，抽成字体、组件、布局、动效规范</td>
+<td>前端最难的是"心里知道好看，嘴上说不清"；把参考物直接转成规范喂给
+agent，比反复要求"高端、简洁"管用。lauren 专门转发推荐</td>
+</tr>
+<tr>
+<td>swyx / AI Engineer 峰会</td>
+<td>lauren 让自己的 Bot 去 Slack 找同事的 Bot
+沟通变更细节，对齐后交回一个 PR</td>
+<td>团队协作方式变了：跨模块改动不再靠人在 Slack
+来回确认。团队统一按"同一个错纠两次就转成自动检查"管代码</td>
+</tr>
+</tbody>
+</table>
+<h2 id="出处">出处</h2>
+<ul>
+<li>原文：梭哈.AI（@SUOHA_AI），《提示词终极指南：土豆姐 lauren 是怎么跟
+AI 对话的？（附 12 套大白话提示词写法）》，X 长文，2026-12-07 <a
+href="https://x.com/i/article/2129796770049773568">https://x.com/i/article/2129796770049773568</a></li>
+<li>被解读对象：lauren（@poteto），xAI Grok Bot 负责人。原推文、AI
+Engineer CODE 演讲、开源 pstack 指南</li>
+<li>本手册：两轮 ChatGPT 深度解读，共约 2.1
+万字，经结构重排、表格重建与脱敏整理</li>
+</ul>
+<blockquote>
+<p>说明：第二节至第八节的观点与判断，来自 ChatGPT 的解读，不代表 lauren
+本人立场。原文作者本人也在文末声明：12 套提示词是他顺着 lauren
+的逻辑整理的，不一定全对。</p>
+</blockquote>
+
+</article>
+</main>
+</div>
+<button id="toTop" class="totop" title="回到顶部">↑</button>
+<script>
+const prog=document.querySelector('.progress');
+const btnTop=document.querySelector('.totop');
+const links=[...document.querySelectorAll('.tocnav a')];
+const heads=links.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+function onScroll(){
+  const h=document.documentElement;
+  const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
+  prog.style.width=p+'%';
+  btnTop.classList.toggle('on',h.scrollTop>600);
+  let idx=0;
+  heads.forEach((el,i)=>{ if(el.getBoundingClientRect().top<140) idx=i; });
+  links.forEach((a,i)=>a.classList.toggle('active',i===idx));
+}
+document.addEventListener('scroll',onScroll,{passive:true});
+onScroll();
+document.querySelectorAll('article pre').forEach(pre=>{
+  const box=document.createElement('div'); box.className='prebox';
+  pre.parentNode.insertBefore(box,pre); box.appendChild(pre);
+  const b=document.createElement('button'); b.className='cp'; b.textContent='复制';
+  box.appendChild(b);
+  b.addEventListener('click',()=>{
+    const txt=pre.innerText;
+    const done=()=>{b.textContent='已复制';setTimeout(()=>b.textContent='复制',1400);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(done);}
+    else{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();done();}
+  });
+});
+btnTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+</script>
+</body>
+</html>
