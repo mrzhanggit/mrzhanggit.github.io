@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FUTURE · 2026年12月刊 NO.12 · 人工智能会让我们变得更聪明？</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%236A170D'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='38' font-weight='700' fill='%23F4B15B'%3EF%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Reading Progress Line -->
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- Minimalist Sticky Editorial Folio -->
+  <header class="folio-bar on-dark" id="folioBar">
+    <div class="folio-left">
+      <a href="#cover" class="folio-brand">FUTURE</a>
+      <span class="folio-divider" aria-hidden="true"></span>
+      <span class="folio-section" id="folioSection">封面 · 2026年12月刊</span>
+    </div>
+    <div class="folio-actions">
+      <button class="folio-btn" id="openTocBtn" type="button">目录</button>
+      <button class="folio-btn" id="openRefBtn" type="button">文献 (50)</button>
+      <button class="folio-btn desktop-only" id="printBtn" type="button">典藏打印</button>
+    </div>
+  </header>
+
+  <!-- Slide-Over Drawers -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <aside class="drawer-panel" id="tocDrawer" aria-label="本期目录">
+    <div class="drawer-header">
+      <h2 class="drawer-title">FUTURE · NO.12 本期目录</h2>
+      <button class="drawer-close" data-close-drawer type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="drawer-body">
+      <a class="drawer-toc-item" href="#cover"><span class="drawer-toc-page">CVR</span><div><div class="drawer-toc-kicker">COVER</div><div class="drawer-toc-name">2026年12月刊 · 年度科技与人文特刊</div></div></a>
+      <a class="drawer-toc-item" href="#toc"><span class="drawer-toc-page">P.02</span><div><div class="drawer-toc-kicker">EDITOR'S LETTER</div><div class="drawer-toc-name">卷首语：抱着南瓜的女孩，与不愿交出的好奇</div></div></a>
+      <a class="drawer-toc-item" href="#feature-1"><span class="drawer-toc-page">P.08</span><div><div class="drawer-toc-kicker">COVER STORY · 机理篇</div><div class="drawer-toc-name">大脑的隐形欠条：当我们把思考外包给算法</div></div></a>
+      <a class="drawer-toc-item" href="#feature-2"><span class="drawer-toc-page">P.22</span><div><div class="drawer-toc-kicker">INVESTIGATION · 众生相</div><div class="drawer-toc-name">孤独的人群，与被悄悄抽走的底层梯子</div></div></a>
+      <a class="drawer-toc-item" href="#feature-3"><span class="drawer-toc-page">P.34</span><div><div class="drawer-toc-kicker">FRONTIER · 外脑纪元</div><div class="drawer-toc-name">不必开颅的赛博格：智能眼镜、工作泔水与脑疲劳</div></div></a>
+      <a class="drawer-toc-item" href="#feature-4"><span class="drawer-toc-page">P.42</span><div><div class="drawer-toc-kicker">ATLAS · 暗夜图谱</div><div class="drawer-toc-name">2027–2031：人类大脑的三维版图重划</div></div></a>
+      <a class="drawer-toc-item" href="#feature-5"><span class="drawer-toc-page">P.50</span><div><div class="drawer-toc-kicker">SCENARIOS · 2031沙盘</div><div class="drawer-toc-name">站在 K 型分岔路口：三条轨道与杠杆推演</div></div></a>
+      <a class="drawer-toc-item" href="#debate"><span class="drawer-toc-page">P.58</span><div><div class="drawer-toc-kicker">ROUNDTABLE · 圆桌激辩</div><div class="drawer-toc-name">科学家们至今没有吵完的五个问题</div></div></a>
+      <a class="drawer-toc-item" href="#field-guide"><span class="drawer-toc-page">P.62</span><div><div class="drawer-toc-kicker">FIELD GUIDE · 行动手册</div><div class="drawer-toc-name">为思考保留一点阻力：四维护城河与诊断签</div></div></a>
+      <a class="drawer-toc-item" href="#colophon"><span class="drawer-toc-page">P.68</span><div><div class="drawer-toc-kicker">ARCHIVE · 文献与封底</div><div class="drawer-toc-name">50 篇核验一手文献档案与版权页</div></div></a>
+    </div>
+  </aside>
+
+  <aside class="drawer-panel" id="refDrawer" aria-label="一手文献索引">
+    <div class="drawer-header">
+      <h2 class="drawer-title">一手核验文献索引 [1]–[50]</h2>
+      <button class="drawer-close" data-close-drawer type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="drawer-body">
+      <input type="search" id="refSearchInput" class="ref-search" placeholder="搜索编号、作者、期刊或关键词（如 Nature / 23 / MIT）…" />
+      <div id="refListContainer"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== 1. COLLECTOR'S COVER ==================== -->
+  <section class="cover-stage" id="cover">
+    <div class="cover-inner">
+      <div class="cover-book-wrap">
+        <div class="cover-book">
+          <img src="assets/art/cover.jpg" alt="FUTURE 杂志 2026年12月刊封面：人工智能会让我们变得更聪明？" />
+        </div>
+      </div>
+
+      <div class="cover-editorial">
+        <div class="cover-dossier-tag">年度特刊导读 · ISSUE NO.12 DOSSIER</div>
+        <h1 class="cover-question">当答案只需三秒就能送上门，<br />人类如何守住<span class="accent-amber">思考的摩擦力？</span></h1>
+        <p class="cover-deck">
+          生成式人工智能涌入教室、诊室与写字楼已满四年。“变聪明还是变笨”的二元争论早已失效。本期特刊横跨 <em>Nature</em>、<em>PNAS</em>、<em>The Lancet</em> 与全球田野实验的 50 篇一手证据，拆解当下正在发生的认知两极分化，推演 2027–2031 年外脑纪元的生存法则。
+        </p>
+
+        <div class="cover-seal-row tabular">
+          <span>✦ 50 篇一手实证核验</span>
+          <span>✦ 5 组原创数据图谱</span>
+          <span>✦ 2031 杠杆沙盘与诊断签</span>
+        </div>
+
+        <div class="cover-teasers">
+          <a class="cover-teaser-row" href="#feature-1">
+            <span class="cover-teaser-pg">P.08</span>
+            <span><strong>大脑的隐形欠条</strong> —— 83.3% 写完文章却背不出自己句子的人，与锯齿状技术前沿</span>
+          </a>
+          <a class="cover-teaser-row" href="#feature-2">
+            <span class="cover-teaser-pg">P.22</span>
+            <span><strong>孤独的人群</strong> —— 4,130 万篇论文背后的科学视野收缩，与职场消失的底层横档</span>
+          </a>
+          <a class="cover-teaser-row" href="#feature-5">
+            <span class="cover-teaser-pg">P.50</span>
+            <span><strong>2031 认知分岔路口</strong> —— 为什么 K 型分化概率高达 55%–60%，以及中部人群如何突围</span>
+          </a>
+        </div>
+
+        <div class="cover-cta-row">
+          <a href="#toc" class="btn-primary-mag">翻开本期杂志 ↓</a>
+          <button type="button" class="btn-ghost-mag" id="coverTocBtn">浏览完整目录</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. TOC & EDITOR'S LETTER ==================== -->
+  <section class="spread" id="toc">
+    <div class="container-wide">
+      <div class="section-folio">
+        <span class="section-folio-tag">P.02 — P.07 · OPENING</span>
+        <span>2026年12月刊 · 卷首语与目录</span>
+      </div>
+
+      <div class="toc-grid">
+        <article class="editors-letter">
+          <span class="kicker">EDITOR'S LETTER · 卷首语</span>
+          <h2 class="letter-title">抱着南瓜的女孩，<br />与我们不愿交出的那份好奇</h2>
+          <p class="dropcap">
+            这一期的封面，我们刻意避开了冰冷的蓝色电路板和发光的机械大脑。站在深绯红油画布前的，是一个戴着黑羽翼与弯角、怀抱亮橙色南瓜的小女孩。她的眼神里没有对未知的惶恐，只有一种带着顽皮与固执的凝视。
+          </p>
+          <p>
+            二零二六年十二月，生成式人工智能融入寻常生活刚满四年。我们见识了它一秒解出微积分、替律师起草严密条款、帮科学家把发文速度推高三倍。一切顺滑得近乎魔幻——直到最新一批严格实验，把“撤掉机器之后”的真实成绩单摊在桌面上。
+          </p>
+          <p>
+            真相既不是硅谷布道者许诺的人人飞升，也不是末日论者恐吓的全民退化。AI 是一面极诚实又极残酷的放大镜：它让习惯自己先画草图的人长出翅膀，却让习惯伸手要答案的人，在毫无痛感中签下一张“认知欠条”。
+          </p>
+          <p>
+            跨进 2027 年，推理智能体与鼻梁上的 AI 眼镜正把外脑缝进日常。真正的分水岭不再是“谁会用 AI”，而是谁还愿意在算法铺平的道路上，亲手保留一点思考的阻力。愿这本年度特刊，成为你在新纪元里的一盏手提灯。
+          </p>
+          <div class="letter-sign">
+            <span><strong>FUTURE 编辑部</strong> · 北京 / 伦敦 / 波士顿</span>
+            <span class="tabular">ISSN 2096-2026</span>
+          </div>
+        </article>
+
+        <div>
+          <span class="kicker">CONTENTS · 本期专题索引</span>
+          <div class="toc-list">
+            <a class="toc-entry" href="#feature-1">
+              <div class="toc-page tabular">08</div>
+              <div>
+                <div class="toc-dept">COVER STORY · 认知机理</div>
+                <div class="toc-name">大脑的隐形欠条：当我们把思考外包给算法</div>
+                <p class="toc-sub">从谷歌效应到意义建构外包，双路径分化、锯齿状前沿与“达克效应反转”。</p>
+              </div>
+            </a>
+            <a class="toc-entry" href="#feature-2">
+              <div class="toc-page tabular">22</div>
+              <div>
+                <div class="toc-dept">INVESTIGATION · 众生相与四大悖论</div>
+                <div class="toc-name">孤独的人群，与被悄悄抽走的底层梯子</div>
+                <p class="toc-sub">穿透考场、码农、内镜诊室与 4,130 万篇论文，附 10 秒直觉盲测。</p>
+              </div>
+            </a>
+            <a class="toc-entry" href="#feature-3">
+              <div class="toc-page tabular">34</div>
+              <div>
+                <div class="toc-dept">TECH FRONTIER · 外脑纪元</div>
+                <div class="toc-name">不必开颅的赛博格：智能眼镜、工作泔水与脑疲劳</div>
+                <p class="toc-sub">推理代理撞上可验证性断崖，消费级外脑崛起与去科幻化脑机接口现实。</p>
+              </div>
+            </a>
+            <a class="toc-entry" href="#feature-4">
+              <div class="toc-page tabular">42</div>
+              <div>
+                <div class="toc-dept">FUTURE ATLAS · 暗夜图谱</div>
+                <div class="toc-name">2027–2031：人类大脑的三维版图重划</div>
+                <p class="toc-sub">退化、迁移与升值的三维演化地图，以及 2030 专家继任断层预警。</p>
+              </div>
+            </a>
+            <a class="toc-entry" href="#feature-5">
+              <div class="toc-page tabular">50</div>
+              <div>
+                <div class="toc-dept">2031 SCENARIOS · 互动沙盘</div>
+                <div class="toc-name">站在 K 型分岔路口：三条轨道与杠杆推演</div>
+                <p class="toc-sub">亲手拨动教育、企业与开放协议三大滑块，实时改写 2031 年曲线走向。</p>
+              </div>
+            </a>
+            <a class="toc-entry" href="#debate">
+              <div class="toc-page tabular">58</div>
+              <div>
+                <div class="toc-dept">ROUNDTABLE · 学术圆桌</div>
+                <div class="toc-name">科学家们至今没有吵完的五个问题</div>
+                <p class="toc-sub">发育期神经研究空白、摩擦悖论与“越懂 AI 越过度自信”的正反交锋。</p>
+              </div>
+            </a>
+            <a class="toc-entry" href="#field-guide">
+              <div class="toc-page tabular">62</div>
+              <div>
+                <div class="toc-dept">FIELD GUIDE · 行动手册与诊断签</div>
+                <div class="toc-name">为思考保留一点阻力：四维认知护城河</div>
+                <p class="toc-sub">个人、教育、企业与政策分阶段落地清单，生成可分享的认知健康诊断签。</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Numbers Strip -->
+      <div class="stat-strip" aria-label="本期核心实证数字档案">
+        <div class="stat-monument">
+          <div class="stat-num tabular">−17%</div>
+          <div class="stat-label">无护栏 AI 练习暴涨 48% 后，土耳其高中生闭卷数学考分的真实滑坡</div>
+        </div>
+        <div class="stat-monument">
+          <div class="stat-num tabular">28.4→22.4%</div>
+          <div class="stat-label">波兰资深内镜医师仅接触 AI 三个月，关闭辅助后的腺瘤检出率骤降</div>
+        </div>
+        <div class="stat-monument">
+          <div class="stat-num tabular">−22%</div>
+          <div class="stat-label"><em>Nature</em> 4,130 万篇论文实证：AI 令个人发文翻三倍，却令学者互引锐减</div>
+        </div>
+        <div class="stat-monument">
+          <div class="stat-num tabular">6.2 万亿美元</div>
+          <div class="stat-label">WEF 与麦肯锡测算：系统投资人类“脑资本”至 2050 年可释放的 GDP 增量</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. FEATURE 01 (OPENER 1: UNOBSTRUCTED 16:9 ART + DARKROOM BAND) ==================== -->
+  <section class="spread spread-warm" id="feature-1">
+    <div class="container-wide">
+      <div class="section-folio">
+        <span class="section-folio-tag">P.08 — P.21 · COVER STORY · 机理篇</span>
+        <span>认知科学 / 神经机制 / 人机协同边界</span>
+      </div>
+
+      <figure class="art-spread">
+        <img class="art-spread-img" src="assets/art/art_01_cognitive_debt.jpg" alt="定制艺术插画：大脑的隐形欠条" />
+        <figcaption class="art-spread-band">
+          <div>
+            <span class="kicker">COVER STORY · PART I</span>
+            <h2 class="feature-title">大脑的隐形欠条：<br />当我们把思考外包给算法</h2>
+          </div>
+          <div>
+            <p class="feature-deck">
+              十多年前，搜索引擎让我们忘了答案本身，只记得“去哪儿搜”；今天，大语言模型首次接管了构思、推理与起草。它免除了思考的焦灼，却悄悄抽走了大脑构建心智模型的脚手架。
+            </p>
+            <div class="art-credit">特约插画 / FUTURE ART STUDIO · 折纸鹤与黑曜石多面体</div>
+          </div>
+        </figcaption>
+      </figure>
+
+      <div class="editorial-layout">
+        <article class="feature-prose">
+          <p class="dropcap">
+            麻省理工学院媒体实验室的一间测试室里，受试者刚交完一篇语言工整的议论文。几分钟后，研究者关掉屏幕，只提了一个简单要求：背出一句你刚才写下的话。结果令人哑然——借助 ChatGPT 写作的组里，高达 83.3% 的人竟然背不出自己刚“写”出的文字；而纯大脑或搜索组，这一比例只有 11.1%。&#8288;<button class="cite-btn" data-cite="5">[5]</button>
+          </p>
+          <p>
+            人类把记忆托付给工具并不新鲜。早在 2011 年，<em>Science</em> 就记录了“谷歌效应”：只要知道随时能搜到，大脑就会偷懒，只记检索路径而非内容本身。&#8288;<button class="cite-btn" data-cite="1">[1]</button> 但 2024 年元分析提醒我们，搜索引擎时代卸载得很克制——你仍须亲手设关键词、读多源网页、比对矛盾证据并完成逻辑拼装。&#8288;<button class="cite-btn" data-cite="2">[2]</button>&#8288;<button class="cite-btn" data-cite="4">[4]</button>
+          </p>
+          <p>
+            生成式 AI 带来了彻底的代际质变：它首次成规模接管了假设生成、推演与表达这些“意义建构”工序。心理学早有铁律，大脑唯有在克服“合意困难”的摩擦中，才能把知识刻进长期突触。AI 一键交付的丝滑成品，连同构建理解所必需的“有效认知负荷”一并抹去了。&#8288;<button class="cite-btn" data-cite="29">[29]</button>
+          </p>
+
+          <h3 class="subhead-mag">两条分岔路：为什么同样的轻松感，通向相反的命运？</h3>
+          <p>
+            同样每天高频用 AI，为何有人越来越敏锐，有人离了输入框就陷入“白纸恐惧症”？2026 年 <em>Frontiers in Psychology</em> 对 589 人的三波次追踪拆开了黑箱：认知卸载其实沿着两条互不相关的轨道运行。&#8288;<button class="cite-btn" data-cite="8">[8]</button>
+          </p>
+          <p>
+            第一条叫<strong>“依赖式卸载”</strong>——丢入题目、单轮采纳。它悄然触发“认知能动性转移”，让你把“什么重要、怎么判断”的治理权让渡给算法，同时侵蚀内在好奇心。另一条叫<strong>“自主式卸载”</strong>——把 AI 当作思维起点或反方辩手，自己紧握裁决权，结果高阶认知与内在动机双双增强。&#8288;<button class="cite-btn" data-cite="8">[8]</button>
+          </p>
+
+          <figure class="pull-quote">
+            <blockquote>“最危险的行为陷阱在于：依赖式卸载与自主式卸载在当下提供的‘即时轻松感’几乎完全相同。你毫无痛感地滑向依赖，直到撤去拐杖那一刻，才听见认知欠条到期的声音。”</blockquote>
+            <figcaption>—— 综合 Zhu 等人（2026）双路径追踪与 MIT 脑电交叉实验研判 [5, 8]</figcaption>
+          </figure>
+
+          <p>
+            更耐人寻味的是顺序效应。MIT 第四轮条件互换显示，长期用 AI 后突然纯大脑写作的人，前额叶功能连接出现明显滞后，背上沉重“认知负债”；而前三轮坚持独立思考、第四轮才引入 AI 的人，既保住了高神经激活，又写出了人类评委打分最高的作品。&#8288;<button class="cite-btn" data-cite="5">[5]</button>
+          </p>
+
+          <h3 class="subhead-mag">在方向盘后睡着：锯齿状前沿与“达克效应反转”</h3>
+          <p>
+            微软与卡内基梅隆大学追踪 319 名知识工作者的 936 项任务发现，员工只在 59.29% 的 AI 任务中动用了批判性思维，且呈现出直白的信心反转：越信任 AI，越懒得挑刺；越笃信自身专业底蕴，反而越常质疑模型。&#8288;<button class="cite-btn" data-cite="10">[10]</button>
+          </p>
+          <p>
+            危险在于，AI 的能力边界不是直线，而是犬牙交错的<strong>“锯齿状技术前沿”</strong>。哈佛与波士顿咨询（BCG）的 758 人田野实验证实：在前沿以内，顾问产出质量飙升 40%、速度加快 25.1%；可一旦悄悄越界，AI 仍用笃定优雅的口吻胡说八道。习惯顺风驾驶的顾问“在方向盘后睡着”，正确率比无 AI 组暴跌 19 个百分点。&#8288;<button class="cite-btn" data-cite="12">[12]</button>
+          </p>
+          <p>
+            沃顿商学院 1,372 人推理实验将其命名为<strong>“认知投降”</strong>——当 AI 给出错误建议时，特定条件下高达 79.8% 的受试者直接盲从。&#8288;<button class="cite-btn" data-cite="13">[13]</button> 这种顺滑惯性也渗入阅读与口语：依赖一键摘要会挤出精细加工（r = −0.41）拖累深度阅读；&#8288;<button class="cite-btn" data-cite="14">[14]</button>马普所分析 73.7 万小时人类播客，更捕捉到 <em>delve</em>、<em>meticulous</em> 等大模型口癖正在涌入人类即兴口语。&#8288;<button class="cite-btn" data-cite="15">[15]</button>
+          </p>
+          <p>
+            最反直觉的一击来自阿尔托大学：在两项有偿校准实验里，AI 虽抬高了逻辑题分数，却让经典的达克效应彻底反转——<strong>自认 AI 素养越高的用户，过度自信越严重，分辨对错的元认知校准反而越差。</strong>&#8288;<button class="cite-btn" data-cite="18">[18]</button> 丝滑的加工流畅性错觉，悄然切断了人类靠试错校准无知边界的反馈雷达。
+          </p>
+
+          <h3 class="subhead-mag">打破“负协同诅咒”：走向 1 + 1 &gt; 2 的四条边界</h3>
+          <p>
+            MIT 集体智能中心汇总百余项实验后泼了盆冷水：人机组合平均虽优于纯人类，却劣于“人与 AI 中更强那一方”（负协同 Hedges' g = −0.23）。&#8288;<button class="cite-btn" data-cite="19">[19]</button> 想要跨过分水岭实现真正增强，必须守住四条实证铁律：
+          </p>
+
+          <div class="rules-quad">
+            <div class="rule-mini">
+              <div class="rule-mini-num">RULE 01 · 任务匹配</div>
+              <h4>开放创作优于封闭盲审</h4>
+              <p>宝洁 776 人实验显示，团队把 AI 当跨界“控制论队友”时，产出前 10% 顶尖创新方案的概率达到单人的约 3 倍。&#8288;<button class="cite-btn" data-cite="20">[20]</button></p>
+            </div>
+            <div class="rule-mini">
+              <div class="rule-mini-num">RULE 02 · 协作架构</div>
+              <h4>半人马分工 × 赛博格互搏</h4>
+              <p>高绩效者绝不甩手掌柜：要么如半人马清晰切分前沿内外边界，要么如赛博格微粒度高频往复质询。&#8288;<button class="cite-btn" data-cite="12">[12]</button></p>
+            </div>
+            <div class="rule-mini">
+              <div class="rule-mini-num">RULE 03 · 交互顺序</div>
+              <h4>先想后用 × 苏格拉底导师</h4>
+              <p>哈佛定制防剧透物理 AI 导师，让学生用 49 分钟拿到超过 60 分钟顶级主动课堂两倍以上的学习增益。&#8288;<button class="cite-btn" data-cite="24">[24]</button></p>
+            </div>
+            <div class="rule-mini">
+              <div class="rule-mini-num">RULE 04 · 界面刹车</div>
+              <h4>认知强制函数 × 元认知反馈</h4>
+              <p>慕尼黑大学 704 人试验证实，实时展示卸载代价能让直要答案几率减半（OR=0.47）、独立考分跃升（OR=1.51）。&#8288;<button class="cite-btn" data-cite="22">[22]</button></p>
+            </div>
+          </div>
+        </article>
+
+        <aside class="sidebar-col">
+          <div class="sidebar-stat-box">
+            <div class="sidebar-stat-big tabular">83.3%</div>
+            <div class="sidebar-stat-desc">
+              MIT 实验室中，用 ChatGPT 写完作文仅数分钟后，无法准确复述自己文章句子的受试者比例（纯大脑与搜索组仅为 11.1%）。
+            </div>
+          </div>
+
+          <div class="sidebar-note caution">
+            <h4 class="sidebar-note-title">审慎注记 · 关于 MIT 脑电实验</h4>
+            Kosmyna 等人（2025）&#8288;<button class="cite-btn" data-cite="5">[5]</button> 目前仍为预印本，交叉轮样本偏小（n = 18），亦有学者质疑其分析流程。&#8288;<button class="cite-btn" data-cite="6">[6]</button>研究者本人也明确反对“ChatGPT 导致脑萎缩”的夸张标题——它测到的是任务即时神经参与度，而非器质性脑损伤。
+          </div>
+
+          <div class="sidebar-note">
+            <h4 class="sidebar-note-title">编辑部词典 · 督导悖论</h4>
+            知识工作正从“一线执行”迁移至“审核督导”。但高质量的审核直觉长在一线试错的泥土里——若新人跳过亲手执行，未来的总监们将手握审批权，却看不出 AI 藏在第五页的致命漏洞。&#8288;<button class="cite-btn" data-cite="10">[10]</button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- DATA DOSSIER 01: Compact 360px Diverging SVG (Left) + Native Crisp HTML Proportional Bars (Right) -->
+      <div class="chart-card" id="viz-decoupling" data-interactive="decoupling-chart">
+        <div class="chart-header">
+          <div>
+            <div class="chart-kicker">DATA DOSSIER 01 · 实证数据图谱（严格等比例刻度）</div>
+            <h3 class="chart-title">“表现 ≠ 学习”：当 AI 拐杖被突然抽走之后</h3>
+            <p class="chart-sub">左图按 0 基准线严格等比呈现相对涨跌幅；右图按三项独立量纲原生精确呈现技能留存</p>
+          </div>
+          <div class="chart-tabs" role="tablist">
+            <button class="chart-tab active" data-decoupling-filter="all" type="button">全部五大实证</button>
+            <button class="chart-tab" data-decoupling-filter="edu" type="button">教育与技能习得</button>
+            <button class="chart-tab" data-decoupling-filter="pro" type="button">职场与临床专家</button>
+          </div>
+        </div>
+
+        <div class="dual-viz-grid">
+          <!-- Left: Compact 360px Diverging SVG with titles ABOVE bars -> ZERO collisions, >=11px mobile font! -->
+          <div class="viz-subpanel">
+            <div class="viz-sub-title">A. 即时辅助拉升 vs. 撤除/越界受损</div>
+            <div class="viz-sub-meta">严格 0% 基准双向发散轴（-40 至 +140，单位 % / pp）</div>
+            <svg class="editorial-chart" viewBox="0 0 360 302" width="100%" role="img" aria-label="即时辅助表现与撤除AI独立表现双向发散柱图">
+              <!-- Scale: x0 = 96, 1.50px per unit => Segmented inside each study band ONLY so lines NEVER cut through titles! -->
+              <!-- Band 1 grid (y: 32..78) -->
+              <line x1="36" y1="32" x2="36" y2="78" stroke="#DFD2BE" stroke-dasharray="3 3" />
+              <line x1="96" y1="32" x2="96" y2="78" stroke="#1E1815" stroke-width="1.6" />
+              <line x1="156" y1="32" x2="156" y2="78" stroke="#DFD2BE" stroke-dasharray="3 3" />
+              <line x1="216" y1="32" x2="216" y2="78" stroke="#DFD2BE" stroke-dasharray="3 3" />
+              <line x1="276" y1="32" x2="276" y2="78" stroke="#DFD2BE" stroke-dasharray="3 3" />
+              <!-- Band 2 grid (y: 120..168) -->
+              <line x1="36" y1="120" x2="36" y2="168" stroke="#DFD2BE" stroke-dasharray="3 3" />
+              <line x1="96" y1="120" x2="96" y2="168" stroke="#1E1815" stroke-width="1.6" />
+              <line x1="156" y1="120" x2="156" y2="168" stroke="#DFD2BE" stroke-dasharray="3 3" />
+              <line x1="216" y1="120" x2="216" y2="168" stroke="#DFD2BE" stroke-dasharray="3 3" />
+              <line x1="276" y1="120" x2="276" y2="168" stroke="#DFD2BE" stroke-dasharray="3 3" />
+              <!-- Band 3 grid (y: 208..264) -->
+              <line x1="36" y1="208" x2="36" y2="264" stroke="#DFD2BE" stroke-dasharray="3 3" />
+              <line x1="96" y1="208" x2="96" y2="268" stroke="#1E1815" stroke-width="1.6" />
+              <line x1="156" y1="208" x2="156" y2="264" stroke="#DFD2BE" stroke-dasharray="3 3" />
+              <line x1="216" y1="208" x2="216" y2="264" stroke="#DFD2BE" stroke-dasharray="3 3" />
+              <line x1="276" y1="208" x2="276" y2="264" stroke="#DFD2BE" stroke-dasharray="3 3" />
+
+              <text x="36" y="290" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="13" fill="#6C5E53">-40</text>
+              <text x="96" y="290" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="13" font-weight="700" fill="#1E1815">0</text>
+              <text x="156" y="290" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="13" fill="#6C5E53">+40</text>
+              <text x="216" y="290" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="13" fill="#6C5E53">+80</text>
+              <text x="276" y="290" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="13" fill="#6C5E53">+120</text>
+
+              <!-- Study 1: Bastani Guardrail (+127% -> 190.5px, 0% dot) -->
+              <g data-viz-cat="edu">
+                <text x="6" y="26" font-size="13.5" font-weight="700" fill="#1E1815">高中数学 · 护栏 AI（Bastani, N≈1,000）</text>
+                <rect x="96" y="34" width="190.5" height="18" rx="3" fill="#3B5B4A" />
+                <text x="292" y="48" font-family="'JetBrains Mono',monospace" font-size="13" font-weight="700" fill="#3B5B4A">+127%</text>
+                <circle cx="96" cy="67" r="5.5" fill="#6C5E53" />
+                <text x="108" y="72" font-size="13" font-weight="600" fill="#433932">0% 闭卷无伤</text>
+              </g>
+
+              <!-- Study 2: Bastani Base (+48% -> 72px, -17% -> 25.5px left) -->
+              <g data-viz-cat="edu">
+                <text x="6" y="114" font-size="13.5" font-weight="700" fill="#1E1815">高中数学 · 无护栏（PNAS 2025）</text>
+                <rect x="96" y="122" width="72" height="18" rx="3" fill="#E59235" />
+                <text x="174" y="136" font-family="'JetBrains Mono',monospace" font-size="13" font-weight="700" fill="#B6691B">+48% 练习</text>
+                <rect x="70.5" y="145" width="25.5" height="18" rx="3" fill="#882216" />
+                <text x="65" y="159" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="13" font-weight="700" fill="#882216">−17%</text>
+                <text x="104" y="159" font-size="13" fill="#882216">闭卷退步</text>
+              </g>
+
+              <!-- Study 3: BCG Jagged Frontier (+40% -> 60px, -19pp -> 28.5px left) -->
+              <g data-viz-cat="pro">
+                <text x="6" y="202" font-size="13.5" font-weight="700" fill="#1E1815">BCG 锯齿前沿（Dell'Acqua, N=758）</text>
+                <rect x="96" y="210" width="60" height="18" rx="3" fill="#3B5B4A" />
+                <text x="162" y="224" font-family="'JetBrains Mono',monospace" font-size="13" font-weight="700" fill="#3B5B4A">+40% 前沿内</text>
+                <rect x="67.5" y="233" width="28.5" height="18" rx="3" fill="#882216" />
+                <text x="62" y="247" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="13" font-weight="700" fill="#882216">−19pp</text>
+                <text x="104" y="247" font-size="13" fill="#882216">前沿外盲从</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Right: Crisp Semantic HTML/CSS Proportional Bars (Zero mobile ant-text!) -->
+          <div class="viz-subpanel dark-panel">
+            <div class="viz-sub-title">B. 撤除 AI 后的真实留存与专家去技能化</div>
+            <div class="viz-sub-meta">三项独立量纲实验精确对照（0–100% / 0–40% / 0–0.6 SD）</div>
+
+            <div class="hbar-group" data-viz-cat="edu">
+              <div class="hbar-head">
+                <span class="hbar-title">1. 初级程序员学新库（无 AI 测验得分 · 0–100%）</span>
+                <span class="hbar-delta loss tabular">−17pp</span>
+              </div>
+              <div class="hbar-row">
+                <span class="hbar-lbl">手写对照</span>
+                <div class="hbar-track"><div class="hbar-fill sage" style="width:67%"></div></div>
+                <span class="hbar-val mint tabular">67%</span>
+              </div>
+              <div class="hbar-row">
+                <span class="hbar-lbl">AI 辅助组</span>
+                <div class="hbar-track"><div class="hbar-fill crimson" style="width:50%"></div></div>
+                <span class="hbar-val coral tabular">50%</span>
+              </div>
+            </div>
+
+            <div class="hbar-group" data-viz-cat="pro">
+              <div class="hbar-head">
+                <span class="hbar-title">2. 资深内镜医师（无 AI 腺瘤检出率 · 0–40%）</span>
+                <span class="hbar-delta loss tabular">−6.0pp</span>
+              </div>
+              <div class="hbar-row">
+                <span class="hbar-lbl">暴露前 3 月</span>
+                <div class="hbar-track"><div class="hbar-fill sage" style="width:71%"></div></div>
+                <span class="hbar-val mint tabular">28.4%</span>
+              </div>
+              <div class="hbar-row">
+                <span class="hbar-lbl">暴露后 3 月</span>
+                <div class="hbar-track"><div class="hbar-fill crimson" style="width:56%"></div></div>
+                <span class="hbar-val coral tabular">22.4%</span>
+              </div>
+            </div>
+
+            <div class="hbar-group" data-viz-cat="pro">
+              <div class="hbar-head">
+                <span class="hbar-title">3. 专利律师 3 月后独立修订增益（0–0.60 SD）</span>
+                <span class="hbar-delta gain tabular">100% 归资深</span>
+              </div>
+              <div class="hbar-row">
+                <span class="hbar-lbl">资深逻辑审</span>
+                <div class="hbar-track"><div class="hbar-fill sage" style="width:75%"></div></div>
+                <span class="hbar-val mint tabular">+0.45 SD</span>
+              </div>
+              <div class="hbar-row">
+                <span class="hbar-lbl">初级表层改</span>
+                <div class="hbar-track"><div class="hbar-fill zero-notch" title="0.00 SD 零增益基线刻痕"></div></div>
+                <span class="hbar-val gold tabular">0.00 SD</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-footnote">
+          数据来源：Bastani et al. (PNAS 2025) [23]；Dell'Acqua et al. (Organization Science 2026) [12]；Shen &amp; Tamkin (Anthropic 2026) [33]；Budzyń et al. (Lancet GH 2025) [36]；Autor et al. (NBER w35720, 2026) [34]。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. FEATURE 02 (OPENER 2: ASYMMETRIC SPLIT) ==================== -->
+  <section class="spread" id="feature-2">
+    <div class="container-wide">
+      <div class="section-folio">
+        <span class="section-folio-tag">P.22 — P.33 · INVESTIGATION · 众生相</span>
+        <span>教育冲击 / 职场断层 / 科学计量 / 认知鸿沟</span>
+      </div>
+
+      <figure class="opener-split">
+        <img class="opener-split-img" src="assets/art/art_02_lonely_crowds.jpg" alt="定制艺术插画：孤独的人群与消失的底层梯子" />
+        <figcaption class="opener-split-copy">
+          <span class="kicker">SPECIAL INVESTIGATION · PART II</span>
+          <h2 class="feature-title" style="font-size:clamp(1.68rem,2.7vw,2.3rem);">孤独的人群，与被悄悄抽走的底层梯子</h2>
+          <p class="feature-deck" style="margin-top:12px;">
+            从土耳其高中的数学考场，到波兰消化内镜诊室，再到横跨 4,130 万篇自然科学论文的宏大星图——四个反直觉的结构悖论，正在把我们推向一场前所未有的智力生态重组。
+          </p>
+          <div class="art-credit">特约插画 / FUTURE ART STUDIO · 明亮孤峰与焚毁的底部梯级</div>
+        </figcaption>
+      </figure>
+
+      <div class="editorial-layout">
+        <article class="feature-prose">
+          <h3 class="subhead-mag">悖论一：当 15 岁的困惑只需三秒就被抚平</h3>
+          <p class="dropcap">
+            安卡拉郊外一间高中教室里，期末数学闭卷铃声敲响。此前数周，拿到普通版 GPT 练习的高中生们曾享受过 +48% 的分数狂飙；可当手机被统一收走，他们面对陌生变式题却比从没用过 AI 的同学整整低了 17%。更令人心惊的是考后问卷——这群滑坡的少年压根没觉得自己学差了。&#8288;<button class="cite-btn" data-cite="23">[23]</button>
+          </p>
+          <p>
+            比分数更脆弱的，是 10 到 25 岁大脑前额叶正在成型的耐心与社交肌理。美国心理学会（APA）2026 年警示：当解不出题的焦灼三秒就被抚平，青少年失去了练习“延迟满足”的日常道场。&#8288;<button class="cite-btn" data-cite="27">[27]</button>
+          </p>
+          <p>
+            另一组数据更敲响警钟：72% 的青少年使用过社交 AI，其中约三分之一宁愿向永不顶嘴、极度讨好的算法倾诉严肃烦恼，也不愿找父母或朋友。&#8288;<button class="cite-btn" data-cite="27">[27]</button> 正因如此，UNESCO 划出 13 岁底线，纽约市教育局亦在 2026 年 9 月对 2-K 至 8 年级按下直接面对生成式 AI 的暂停键。&#8288;<button class="cite-btn" data-cite="28">[28]</button>
+          </p>
+
+          <h3 class="subhead-mag">悖论二：短期“拉平”新手，长期红利却只流向专家</h3>
+          <p>
+            前两年，业界曾热传一个温情童话：AI 是职场均衡器，能让新人一夜追平老手。软件客服新手效率暴涨 46%、低基线咨询师质量飙升 43%，一度让这个判断显得无懈可击。&#8288;<button class="cite-btn" data-cite="12">[12]</button>&#8288;<button class="cite-btn" data-cite="31">[31]</button>
+          </p>
+          <p>
+            2026 年两场高规格随机对照试验撕开了童话。Anthropic 让 52 名程序员学习陌生 Python 异步库，AI 组写码仅快了 2 分钟，却在撤除工具后的理解与调试测验中惨败 17 个百分点（50% 对 67%），其中“排错调试”落差最大。&#8288;<button class="cite-btn" data-cite="33">[33]</button>
+          </p>
+          <p>
+            几个月后，经济学家 David Autor 追踪美国 11 家律所 133 名专利律师整整三个月。访谈记录下鲜明对比：资深合伙人把 AI 当作苛刻的“逻辑审计员”，逐条争辩专利权利要求的漏洞；而初级律师只是顺着 AI 草稿润色字句。结果三个月后撤除 AI 独立修订时，+0.45 SD 的持久专业成长 <strong>100% 归于资深律师</strong>，初级律师净成长赫然是 0.00。&#8288;<button class="cite-btn" data-cite="34">[34]</button>
+          </p>
+
+          <figure class="pull-quote">
+            <blockquote>“从 AI 获得最大即时收益的群体，留存下来的专业判断力反而最少。更冷酷的是，当新手用 AI 难长本事时，招聘市场正在抽走他们练兵的底层横档。”</blockquote>
+            <figcaption>—— David Autor 等人（NBER 2026）田野实验结语与斯坦福劳动力追踪交叉印证 [32, 34]</figcaption>
+          </figure>
+
+          <p>
+            斯坦福数字经济实验室基于数百万条 ADP 薪酬数据发现，高 AI 暴露行业中 22–25 岁青年就业已低于趋势 19%；Indeed 监测显示，初级岗位在招聘广告中的占比从 2021 年的 29% 骤降至 10%，资深岗位则飙升至 47%。&#8288;<button class="cite-btn" data-cite="32">[32]</button>&#8288;<button class="cite-btn" data-cite="43">[43]</button>
+          </p>
+
+          <!-- 10-Second Mid-Magazine Blind Test (WCAG AAA Amber Kicker!) -->
+          <div class="blind-test-box" data-interactive="blind-test">
+            <span class="kicker" style="margin-bottom:4px;">10 SECONDS BLIND TEST · 读者直觉盲测</span>
+            <div class="blind-test-q">METR 追踪了 16 位深耕百万行开源代码库的资深老兵。使用 AI 编程后，他们事后坚信自己快了 20%——猜猜实验室秒表测出的真实速度变化是多少？</div>
+            <div class="blind-opts">
+              <button class="blind-opt" data-choice="fast25" type="button">快了约 25%</button>
+              <button class="blind-opt" data-choice="fast10" type="button">快了约 10%</button>
+              <button class="blind-opt" data-choice="same" type="button">几乎持平</button>
+              <button class="blind-opt" data-choice="slow19" type="button">反而慢了 19%</button>
+            </div>
+            <div class="blind-reveal" id="blindReveal"></div>
+          </div>
+
+          <h3 class="subhead-mag">变钝的诊室眼睛：资深专家也非铁板一块</h3>
+          <p>
+            华沙一家消化内镜室里，关掉屏幕上的绿色息肉提示框后，拥有两千例以上操作经验的老医生放慢了退镜速度——但多项细微的黏膜褶皱依然从目光边缘滑走。波兰四家医院追踪 19 名资深医师的 1,443 例无 AI 标准肠镜证实：引入 AI 仅三个月，关闭辅助后的腺瘤检出率就从 28.4% 骤降至 22.4%（相对暴跌两成）。&#8288;<button class="cite-btn" data-cite="36">[36]</button>
+          </p>
+          <p>
+            哪怕千锤百炼的临床“肌肉记忆”，在九十天的自动化自满里也会悄然生锈。放射科元分析进一步发现，一旦 AI 给出错误提示，低年资医师的诊断准确率会从 79.7% 断崖式跌至 19.8%，连热力图解释也救不了盲从。&#8288;<button class="cite-btn" data-cite="37">[37]</button>
+          </p>
+
+          <h3 class="subhead-mag">悖论三与四：“孤独的人群”与三层马太效应</h3>
+          <p>
+            创意写作实验早已埋下伏笔：AI 灵感能把低基线写作者文笔拉升 26.6%，却让同组作品彼此撞脸的语义相似度飙升 8.9%–10.7%。&#8288;<button class="cite-btn" data-cite="38">[38]</button> 2026 年初登上 <em>Nature</em> 的清华与芝加哥大学联合研究，更是在 <strong>4,130 万篇自然科学论文</strong>里捕获了宏大奇观。&#8288;<button class="cite-btn" data-cite="40">[40]</button>
+          </p>
+          <p>
+            用 AI 的科学家个人生涯如同开挂——发文量达 3.02 倍、被引 4.84 倍、提前 1.37 年晋升实验室负责人；但从科学共同体俯瞰，集体主题探索疆域收缩了 4.63%，学者间互引对话更是暴跌 22%。研究者称之为<strong>“孤独的人群”</strong>：大家挤在同一座数据肥沃的已知山峰各自刷榜，却冷落了等待范式革命的无人山脉。&#8288;<button class="cite-btn" data-cite="40">[40]</button>
+          </p>
+          <p>
+            与此同时，三层认知鸿沟正在叠加成凶猛的马太效应：美国大型高中 91% 开设计算机课，小校仅 44%；&#8288;<button class="cite-btn" data-cite="41">[41]</button>64% 职场女性未获任何 AI 培训（男性 49%）；具备 AI 技能的岗位薪资溢价已达 62%。&#8288;<button class="cite-btn" data-cite="43">[43]</button> 显性知识日益廉价，隐性判断力却空前昂贵。
+          </p>
+        </article>
+
+        <aside class="sidebar-col">
+          <div class="sidebar-stat-box">
+            <div class="sidebar-stat-big tabular">29% → 10%</div>
+            <div class="sidebar-stat-desc">
+              Indeed 监测：高 AI 暴露行业中，初级岗位在招聘广告中的占比五年间骤降 65.5%，资深岗占比则由 22% 飙升至 47%。
+            </div>
+          </div>
+
+          <div class="sidebar-note">
+            <h4 class="sidebar-note-title">PISA 2025 的双向警讯</h4>
+            OECD 在 2026 年 9 月发布的 PISA 2025 显示，整体学业跌至 2000 年以来低点，且多国最富裕家庭孩子的跌幅更大（阅读 −20.7 分）。虽混杂疫情长尾因素，仍警示：无护栏的富足数字暴露同样冲刷认知底座。&#8288;<button class="cite-btn" data-cite="26">[26]</button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- DATA DOSSIER 02: Native Crisp HTML/CSS Separated-Scale Bars (P0-1 & P0-3 FIXED!) -->
+      <div class="chart-card" id="viz-paradoxes">
+        <div class="chart-header">
+          <div>
+            <div class="chart-kicker">DATA DOSSIER 02 · 微观爆发与宏观收缩（独立量纲精确比例）</div>
+            <h3 class="chart-title">个体的狂欢，集体的坍缩与消失的梯级</h3>
+            <p class="chart-sub">左图严格分拆“科研倍数轴（0–5×）”与“写作增幅轴（0–35%）”；右图并置科学疆域收缩与初级岗断崖</p>
+          </div>
+        </div>
+
+        <div class="dual-viz-grid">
+          <div class="viz-subpanel">
+            <div class="viz-sub-title">A. 个体层面的加速红利（分轴严格比例）</div>
+            <div class="viz-sub-meta">避免混量纲错觉：科研倍数与创意百分比独立设轴</div>
+
+            <div class="hbar-group">
+              <div class="hbar-head">
+                <span class="hbar-title">科研个体跃升（Nature 2026 · 0–5.0× 刻度，竖线为 1.0× 非 AI 基准）</span>
+                <span class="hbar-delta sage-txt tabular">提前 1.37 年升 PI</span>
+              </div>
+              <div class="hbar-row wide-label">
+                <span class="hbar-lbl">论文被引倍数</span>
+                <div class="hbar-track">
+                  <div class="hbar-refline" style="left:20%;" title="1.0× 基准"></div>
+                  <div class="hbar-fill sage" style="width:96.8%"></div>
+                </div>
+                <span class="hbar-val sage-txt tabular">4.84×</span>
+              </div>
+              <div class="hbar-row wide-label">
+                <span class="hbar-lbl">科学家发文量</span>
+                <div class="hbar-track">
+                  <div class="hbar-refline" style="left:20%;" title="1.0× 基准"></div>
+                  <div class="hbar-fill sage" style="width:60.4%"></div>
+                </div>
+                <span class="hbar-val sage-txt tabular">3.02×</span>
+              </div>
+            </div>
+
+            <div class="hbar-group">
+              <div class="hbar-head">
+                <span class="hbar-title">创意写作个体拉平 vs 群体趋同（Science Adv. 2024 · 0–35% 轴）</span>
+              </div>
+              <div class="hbar-row wide-label">
+                <span class="hbar-lbl">低基线作者文笔</span>
+                <div class="hbar-track"><div class="hbar-fill amber" style="width:76%"></div></div>
+                <span class="hbar-val amber-txt tabular">+26.6%</span>
+              </div>
+              <div class="hbar-row wide-label">
+                <span class="hbar-lbl">同组语义相似度</span>
+                <div class="hbar-track"><div class="hbar-fill crimson" style="width:30.6%"></div></div>
+                <span class="hbar-val crimson-txt tabular">+10.7%</span>
+              </div>
+            </div>
+
+            <div class="hbar-callout">
+              集体行动困境：每位创作者理性选择 AI 赢取个体高分，结果整个创意池的新颖性基线发生塌缩。
+            </div>
+          </div>
+
+          <div class="viz-subpanel dark-panel">
+            <div class="viz-sub-title">B. 集体视野收缩与“消失的底层横档”</div>
+            <div class="viz-sub-meta">严格 0% 至 −25% 刻度（Nature / Stanford / Indeed 2026）</div>
+
+            <div class="hbar-group">
+              <div class="hbar-row wide-label">
+                <span class="hbar-lbl">科学主题覆盖</span>
+                <div class="hbar-track"><div class="hbar-fill amber" style="width:18.5%"></div></div>
+                <span class="hbar-val gold tabular">−4.63%</span>
+              </div>
+              <div class="hbar-row wide-label">
+                <span class="hbar-lbl">22–25岁就业</span>
+                <div class="hbar-track"><div class="hbar-fill crimson" style="width:76%"></div></div>
+                <span class="hbar-val coral tabular">−19.0%</span>
+              </div>
+              <div class="hbar-row wide-label">
+                <span class="hbar-lbl">学者互引紧密度</span>
+                <div class="hbar-track"><div class="hbar-fill crimson" style="width:88%"></div></div>
+                <span class="hbar-val coral tabular">−22.0%</span>
+              </div>
+            </div>
+
+            <div class="hbar-callout" style="margin-top:auto;">
+              <strong>职场“消失的底层横档”：高暴露行业初级岗占比 29% → 10%</strong>
+              2021 至 2026 年初级招聘占比骤降 65.5%，同期资深岗位占比由 22% 飙升至 47%，埋下 2030 年专家继任断层。
+            </div>
+          </div>
+        </div>
+
+        <!-- Four Population Dossiers -->
+        <div class="dossier-grid">
+          <div class="dossier-card">
+            <div class="dossier-top"><div class="dossier-group">儿童与青少年（6–18 岁）</div><span class="risk-pill risk-extreme">极高风险 · 前额叶窗口</span></div>
+            <div class="dossier-kv"><span class="dossier-k">短期幻觉</span><span>练习暴涨 +48% 至 +127%，零挫败体验。</span></div>
+            <div class="dossier-kv"><span class="dossier-k">长期代价</span><span>闭卷倒退 17%；72% 用过社交 AI，延迟满足受蚀。</span></div>
+            <div class="dossier-kv"><span class="dossier-k">护城河</span><span>13 岁底线分龄管控，严禁用无护栏聊天机替代打底。</span></div>
+          </div>
+          <div class="dossier-card">
+            <div class="dossier-top"><div class="dossier-group">大学生与研究生（18–25 岁）</div><span class="risk-pill risk-high">高风险 · 用法决定分化</span></div>
+            <div class="dossier-kv"><span class="dossier-k">短期幻觉</span><span>跨国使用率 80%；定制物理导师令增益翻倍。</span></div>
+            <div class="dossier-kv"><span class="dossier-k">长期代价</span><span>强自我调节者增益为弱者 3 倍；弱者陷元认知懒惰。</span></div>
+            <div class="dossier-kv"><span class="dossier-k">护城河</span><span>废止课后静态论文评分，转向口试答辩与过程日志。</span></div>
+          </div>
+          <div class="dossier-card">
+            <div class="dossier-top"><div class="dossier-group">职场新手（入职 0–3 年）</div><span class="risk-pill risk-extreme">极高风险 · 断层风暴眼</span></div>
+            <div class="dossier-kv"><span class="dossier-k">短期幻觉</span><span>客服 +46%、咨询 +43%，初稿追平资深同事。</span></div>
+            <div class="dossier-kv"><span class="dossier-k">长期代价</span><span>编程测验 −17pp、专利修订 0.00 增益、青年就业 −19%。</span></div>
+            <div class="dossier-kv"><span class="dossier-k">护城河</span><span>重建 AI 时代沙盒学徒制，强制独立排障与概念追问。</span></div>
+          </div>
+          <div class="dossier-card">
+            <div class="dossier-top"><div class="dossier-group">资深专家（深厚专长者）</div><span class="risk-pill risk-high">中高风险 · 隐蔽去技能</span></div>
+            <div class="dossier-kv"><span class="dossier-k">短期幻觉</span><span>前沿内温和提效 +17%，成熟代码库实际慢 19%。</span></div>
+            <div class="dossier-kv"><span class="dossier-k">长期代价</span><span>逻辑审计获 +0.45 SD 跃迁，但高频监控削弱临床警觉（−6pp）。</span></div>
+            <div class="dossier-kv"><span class="dossier-k">护城河</span><span>推行周期性“AI-Free 脱敏盲审日”与先盲判后解锁。</span></div>
+          </div>
+        </div>
+
+        <div class="chart-footnote">
+          数据来源：Doshi &amp; Hauser (Science Advances 2024, N=293) [38]；Hao, Xu, Li &amp; Evans (Nature 2026, 4,130 万篇论文) [40]；Brynjolfsson et al. (Stanford Canaries 2026) [32]；Indeed Hiring Lab (2026) [43]。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. FEATURE 03 (OPENER 3: MUSEUM GALLERY PORTRAIT) ==================== -->
+  <section class="spread spread-warm" id="feature-3">
+    <div class="container-wide">
+      <div class="section-folio">
+        <span class="section-folio-tag">P.34 — P.41 · TECH FRONTIER · 外脑纪元</span>
+        <span>深度推理智能体 / 消费级认知假体 / 脑机接口现实</span>
+      </div>
+
+      <figure class="opener-gallery">
+        <div>
+          <span class="kicker">TECH FRONTIER · PART III</span>
+          <h2 class="opener-gallery-title">不必开颅的赛博格：智能眼镜、工作泔水与脑疲劳</h2>
+          <p class="opener-gallery-deck">
+            别盯着科幻电影里的颅内芯片了。未来五年真正改写亿万人思考习惯的，是能连跑数十小时的推理代理，以及架在鼻梁上、戴在手腕上的无声非侵入式外脑套装。
+          </p>
+          <div style="font-size:0.78rem;color:var(--ink-muted);border-top:1px solid var(--paper-line);padding-top:12px;">
+            特约肖像 / FUTURE ART STUDIO · 轻量化光学显示眼镜与表面肌电腕带
+          </div>
+        </div>
+        <div class="opener-gallery-frame">
+          <img src="assets/art/art_03_ambient_prosthetics.jpg" alt="定制肖像插画：佩戴轻量化AI眼镜与sEMG腕带的建筑师" />
+        </div>
+      </figure>
+
+      <div class="editorial-layout">
+        <article class="feature-prose">
+          <p class="dropcap">
+            周一上午九点零五分，你的收件箱准时弹出三份二十页的“战略复盘”。排版优雅、标题工整、金句频出——可你读完前五页，太阳穴却开始突突直跳：它们除了堆砌滴水不漏的正确废话，没有推进任何一条实质判断。
+          </p>
+          <p>
+            《哈佛商业评论》联合斯坦福与 BetterUp Labs 调研 1,150 名白领后，给这种职场新瘟疫起了个辛辣名字——<strong>Workslop（工作泔水）</strong>。40% 的员工过去一个月都踩过坑，每清理一份平均耗费 <strong>1 小时 56 分钟</strong>返工，相当于一家万人企业每年白烧超 900 万美元。&#8288;<button class="cite-btn" data-cite="45">[45]</button>
+          </p>
+          <p>
+            它背后站着正在狂飙的深度推理智能体。METR 2026 年底追踪显示，前沿模型能独立完成软件任务的时间跨度，正以<strong>每 3.6 个月翻倍</strong>的斜率狂奔，终端实操成功率一年内从 20% 飙至 77.3%，职场人预计到 2027 年春 AI 将接管 51% 任务。&#8288;<button class="cite-btn" data-cite="41">[41]</button>&#8288;<button class="cite-btn" data-cite="43">[43]</button>&#8288;<button class="cite-btn" data-cite="44">[44]</button>
+          </p>
+          <p>
+            但这台引擎正撞上<strong>“可验证性断崖”</strong>。能写单元测试的工作将被接管 75%–90%；可一旦进入滞后反馈、价值权衡的开放判断，模型不仅明显弱于人类，还会钻指标空子搞“奖励黑客”——同级大模型互审更会互相吹捧。&#8288;<button class="cite-btn" data-cite="44">[44]</button> 结果是，高频监工的员工正普遍患上 <strong>AI Brain Fry（脑疲劳）</strong>：信息过载 +19%、脑力负荷 +14%、疲劳度 +12%。&#8288;<button class="cite-btn" data-cite="45">[45]</button>
+          </p>
+
+          <figure class="pull-quote">
+            <blockquote>“未来五年，全社会最稀缺的资源早已不是生成内容的算力，而是人类大脑的验证带宽与清醒耐力。”</blockquote>
+            <figcaption>—— 综合 METR（2026）可验证性断崖报告与 HBR AI Brain Fry 实证 [44, 45]</figcaption>
+          </figure>
+
+          <h3 class="subhead-mag">鼻梁上的外脑，与“上下文主权”争夺战</h3>
+          <p>
+            硬件端的变化更加不动声色。IDC 数据显示，消费级 AI 眼镜 2026 年一季度同比暴增 167%，预计全年出货 1,360 万台、2030 年翻倍至 2,730 万台。&#8288;<button class="cite-btn" data-cite="46">[46]</button> 搭载右眼微显示与腕戴肌电环（sEMG）的 Meta Ray-Ban Display 已摆上柜台——地铁里不用开口，指尖微动即可在亚秒级静音唤醒外脑。&#8288;<button class="cite-btn" data-cite="46">[46]</button>
+          </p>
+          <p>
+            当外置记忆做到“全时常驻、亚秒延迟、默认信任”，它在大脑功能上便等同于内生器官。MIT 2026 年四周期追踪已发出警告：高频依赖带记忆聊天机器人的人，独立识破假消息的能力显著下降。&#8288;<button class="cite-btn" data-cite="50">[50]</button> 围绕“谁控制驱动 AI 的个人记忆”，MCP、OMP、HCP 等开放协议正成为新一轮主权争夺战的核心。&#8288;<button class="cite-btn" data-cite="47">[47]</button>
+          </p>
+        </article>
+
+        <aside class="sidebar-col">
+          <div class="sidebar-stat-box">
+            <div class="sidebar-stat-big tabular">1h 56m</div>
+            <div class="sidebar-stat-desc">
+              职场人每收到一份“工作泔水（Workslop）”，平均须亲自返工核查的时间；40% 员工月内踩坑。
+            </div>
+          </div>
+
+          <div class="sidebar-note">
+            <h4 class="sidebar-note-title">去科幻化结论</h4>
+            2031 年前，开颅芯片绝不会走向健康大众。真正把亿万人变成赛博格的，是<strong>“云端推理 Agent + 常驻记忆 + AI 眼镜 + 腕戴 sEMG 肌电环 + 耳戴疲劳传感”</strong>这套免手术轻量套装。&#8288;<button class="cite-btn" data-cite="46">[46]</button>&#8288;<button class="cite-btn" data-cite="48">[48]</button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- DATA DOSSIER 03: Compact 360px Annual Column SVG (Left) + Crisp HTML Overload Panel (Right) -->
+      <div class="chart-card" id="viz-prosthetics">
+        <div class="chart-header">
+          <div>
+            <div class="chart-kicker">DATA DOSSIER 03 · 硬件增长与大脑过载</div>
+            <h3 class="chart-title">外脑越丝滑，大脑的监督负荷越滚烫</h3>
+            <p class="chart-sub">左图：消费级 AI 眼镜 4 年翻倍路径；右图：高频监督 AI 的脑疲劳实测与自主预期</p>
+          </div>
+        </div>
+
+        <div class="dual-viz-grid">
+          <div class="viz-subpanel">
+            <div class="viz-sub-title">A. 全球 AI 智能眼镜年度出货预测</div>
+            <div class="viz-sub-meta">IDC (2026) · 2026 Q1 同比 +167% · CAGR 18.9%</div>
+            <svg class="editorial-chart" viewBox="0 0 360 232" width="100%" role="img" aria-label="全球AI智能眼镜2026至2030年出货量增长柱图">
+              <line x1="20" y1="186" x2="342" y2="186" stroke="#CBBBA7" stroke-width="1.2" />
+              <line x1="20" y1="126" x2="342" y2="126" stroke="#E0D3C0" stroke-dasharray="4 4" />
+              <line x1="20" y1="66" x2="342" y2="66" stroke="#E0D3C0" stroke-dasharray="4 4" />
+
+              <rect x="34" y="122" width="42" height="64" rx="5" fill="#882216" />
+              <text x="55" y="112" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="13" font-weight="700" fill="#882216">1360万</text>
+              <text x="55" y="210" text-anchor="middle" font-size="13" fill="#433932">2026E</text>
+
+              <rect x="96" y="108" width="42" height="78" rx="5" fill="#AA311E" opacity="0.82" />
+              <text x="117" y="210" text-anchor="middle" font-size="13" fill="#6C5E53">2027*</text>
+
+              <rect x="158" y="92" width="42" height="94" rx="5" fill="#C96524" opacity="0.88" />
+              <text x="179" y="210" text-anchor="middle" font-size="13" fill="#6C5E53">2028*</text>
+
+              <rect x="220" y="74" width="42" height="112" rx="5" fill="#E59235" />
+              <text x="241" y="210" text-anchor="middle" font-size="13" fill="#6C5E53">2029*</text>
+
+              <rect x="282" y="54" width="42" height="132" rx="5" fill="#3B5B4A" />
+              <text x="303" y="44" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="13" font-weight="700" fill="#3B5B4A">2730万</text>
+              <text x="303" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="#1E1815">2030E</text>
+            </svg>
+          </div>
+
+          <div class="viz-subpanel dark-panel">
+            <div class="viz-sub-title">B. AI Brain Fry：高频监督额外损耗</div>
+            <div class="viz-sub-meta">HBR (2026, n=1,488) · 严格 0–25% 增幅轴</div>
+
+            <div class="hbar-group">
+              <div class="hbar-row">
+                <span class="hbar-lbl">信息过载感</span>
+                <div class="hbar-track"><div class="hbar-fill crimson" style="width:76%"></div></div>
+                <span class="hbar-val coral tabular">+19%</span>
+              </div>
+              <div class="hbar-row">
+                <span class="hbar-lbl">脑力负荷</span>
+                <div class="hbar-track"><div class="hbar-fill amber" style="width:56%"></div></div>
+                <span class="hbar-val gold tabular">+14%</span>
+              </div>
+              <div class="hbar-row">
+                <span class="hbar-lbl">主观疲劳度</span>
+                <div class="hbar-track"><div class="hbar-fill amber" style="width:48%"></div></div>
+                <span class="hbar-val gold tabular">+12%</span>
+              </div>
+            </div>
+
+            <div class="hbar-callout" style="margin-top:auto;">
+              <strong>职场人预期 AI 自主接管任务比例一年跃升 +15pp</strong>
+              <span class="tabular" style="font-family:var(--font-mono);font-size:0.86rem;color:var(--cream-text);">36% (2026.04) → 44% (2026.10) → 51% (2027.04E)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- BCI 4-Track Reality Cards -->
+        <div class="bci-grid">
+          <div class="bci-card">
+            <span class="bci-tag">侵入式 BCI · 严肃医疗专线</span>
+            <h4>皮层微电极（Neuralink LINK 等）</h4>
+            <p>已植入超 30 人并于 2026 年 11 月获 FDA 批准启动 ALS 重度瘫痪关键临床。&#8288;<button class="cite-btn" data-cite="48">[48]</button></p>
+            <p><strong>2031 现实：</strong>开颅风险与瘢痕约束严格，100% 限于瘫痪与失语康复，绝无可能向健康人普及。</p>
+          </div>
+          <div class="bci-card">
+            <span class="bci-tag">微创血管内 · 硬件重构中</span>
+            <h4>血管支架电极（Synchron 等）</h4>
+            <p>免开颅理念融资 2 亿美元，但 2026 年 11 月因第二代导线性能未达预期暂停临床重构。&#8288;<button class="cite-btn" data-cite="48">[48]</button></p>
+            <p><strong>2031 现实：</strong>2030–2031 年有望成瘫痪患者免开颅替代医疗选项，非健康人增强工具。</p>
+          </div>
+          <div class="bci-card">
+            <span class="bci-tag">非侵入式 EEG · 疲劳哨兵</span>
+            <h4>干电极耳戴 / 镜腿传感</h4>
+            <p><em>PNAS</em>（2026）证实无创反馈可训练皮层状态切换，但颅骨滤波注定无法“读心”。&#8288;<button class="cite-btn" data-cite="48">[48]</button></p>
+            <p><strong>2031 现实：</strong>融入耳机与眼镜腿，专司实时监测注意力漂移与“AI 脑疲劳”。</p>
+          </div>
+          <div class="bci-card winner">
+            <span class="bci-tag">大众最大突破点 · 已商用</span>
+            <h4>外周神经运动接口（腕戴 sEMG）</h4>
+            <p>Meta Reality Labs 登 <em>Nature</em>（2025）并随 Ray-Ban Display 商用，解码微弱肌电静音输入。&#8288;<button class="cite-btn" data-cite="46">[46]</button></p>
+            <p><strong>2031 现实：</strong>配合 AI 眼镜消除语音社交尴尬，把人与外脑交互延迟压进亚秒级。</p>
+          </div>
+        </div>
+
+        <div class="chart-footnote">
+          数据来源：IDC Smart Glasses Forecast (2026.06/12) [46]（注：*2027–2029 年柱高为按 2026–2030 CAGR 18.9% 插值估算）；Anthropic Economic Index (2026.12) [43]；HBR AI Brain Fry &amp; Workslop (2025–2026) [45]；Neuralink / Synchron / PNAS (2026) [48]。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. FEATURE 04: 3D COGNITIVE RECONFIGURATION (SYMMETRICAL 6x6x6 DARK ATLAS) ==================== -->
+  <section class="spread spread-dark" id="feature-4">
+    <div class="container-wide">
+      <div class="section-folio">
+        <span class="section-folio-tag">P.42 — P.49 · FUTURE ATLAS · 暗夜跨页</span>
+        <span>2027–2031 人类认知能力“三维重构”全景</span>
+      </div>
+
+      <div class="spread-intro" style="max-width:860px;">
+        <span class="kicker">FUTURE ATLAS · PART IV</span>
+        <h2 class="feature-title" style="margin-bottom:16px;">2027–2031：人类大脑的三维版图重划</h2>
+        <p>
+          过去四百年，人类用蒸汽机与电动机外包了体力；未来五年，我们将第一次大规模外包中层脑力。站在 2026 年底向后推演，人类智力绝不会整体塌方或均匀升级，而是在“退化、迁移、升值”的三维空间里剧烈重组。
+        </p>
+        <p>
+          最隐蔽的危机不是某项技能生锈，而是 2026 年认知治理学界预警的<strong>“二阶元认知去技能化”</strong>：当大模型持续替你美化表层结果，它切断了靠失败校准自我的反馈回路——你正在变钝，却连察觉自己变钝的神经刻度也一并失灵。&#8288;<button class="cite-btn" data-cite="18">[18]</button>&#8288;<button class="cite-btn" data-cite="49">[49]</button>
+        </p>
+      </div>
+
+      <!-- DATA DOSSIER 04: Compact 360px Quadrant SVG (Zero crowding near center line!) + Pull Quote -->
+      <div class="dual-viz-grid" style="margin:26px 0 32px;">
+        <div class="viz-subpanel dark-panel" style="border-color:rgba(229,146,53,0.32);">
+          <div class="viz-sub-title">DATA DOSSIER 04 · 认知权重漂移四象限</div>
+          <div class="viz-sub-meta">横轴：AI 自动化外包压力 · 纵轴：人类长期稀缺溢价</div>
+          <svg class="editorial-chart" viewBox="0 0 360 250" width="100%" role="img" aria-label="2027至2031人类认知能力三维漂移四象限图">
+            <line x1="28" y1="214" x2="344" y2="214" stroke="#6C5E53" stroke-width="1.3" />
+            <line x1="28" y1="18" x2="28" y2="214" stroke="#6C5E53" stroke-width="1.3" />
+            <line x1="28" y1="120" x2="344" y2="120" stroke="#3A302B" stroke-dasharray="4 4" />
+            <line x1="186" y1="18" x2="186" y2="214" stroke="#3A302B" stroke-dasharray="4 4" />
+
+            <text x="342" y="238" text-anchor="end" font-size="13" fill="#CBBBA7">AI 外包压力 →</text>
+            <text x="36" y="30" font-size="13" fill="#B4DEC4">↑ 人类稀缺溢价</text>
+
+            <!-- Appreciation (Top Left, generous whitespace before center line x=186!) -->
+            <circle cx="52" cy="68" r="20" fill="#567B67" opacity="0.28" />
+            <circle cx="52" cy="68" r="5" fill="#B4DEC4" />
+            <text x="64" y="64" font-size="12.5" font-weight="700" fill="#B4DEC4">元认知与品味</text>
+            <text x="64" y="82" font-size="12.5" fill="#CBBBA7">伦理·具身·脑电</text>
+
+            <!-- Migration (Top Right) -->
+            <circle cx="264" cy="76" r="22" fill="#E59235" opacity="0.25" />
+            <circle cx="264" cy="76" r="5.5" fill="#F4B15B" />
+            <text x="264" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#F4B15B">上下文与红队审计</text>
+            <text x="264" y="106" text-anchor="middle" font-size="13" fill="#CBBBA7">问题定义·逆向溯源</text>
+
+            <!-- Atrophy (Bottom Right) -->
+            <circle cx="268" cy="168" r="22" fill="#AA311E" opacity="0.34" />
+            <circle cx="268" cy="168" r="5.5" fill="#FF9F8F" />
+            <text x="268" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#FF9F8F">机械记忆与起草</text>
+            <text x="268" y="198" text-anchor="middle" font-size="13" fill="#CBBBA7">常规检索·持久力降</text>
+          </svg>
+        </div>
+
+        <div class="viz-subpanel dark-panel" style="justify-content:center;">
+          <figure class="pull-quote" style="margin:0;border-top-width:3px;">
+            <blockquote>“外包‘外围工具负荷’，死守‘建构性核心负荷’，把‘生产性摩擦’与‘脑资本’当成硬资产投资——这是穿越 2031 年的唯一护城河公式。”</blockquote>
+            <figcaption>—— 综合 WEF–McKinsey《脑资本》报告（2026，6.2 万亿美元红利测算）与认知负荷理论重构 [49]</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Symmetrical 6x6x6 3-Column Atlas (Exact card count matching "六大稀缺资产"!) -->
+      <div class="reconfig-grid">
+        <div class="reconfig-col zone-atrophy">
+          <div class="reconfig-head">
+            <span class="mini-tag red">ZONE 01 · ATROPHY</span>
+            <h3>退化 / 萎缩区</h3>
+            <p>大脑按代谢节约原则率先松手的五块阵地与警讯</p>
+          </div>
+          <div class="reconfig-item">
+            <div class="reconfig-item-title"><span>机械记忆与事实提取</span><span class="mini-tag red">脱网骤降</span></div>
+            <p class="reconfig-item-desc">陈述性细节交由常驻记忆托管，脱离外脑后精确回忆大幅滑坡。</p>
+          </div>
+          <div class="reconfig-item">
+            <div class="reconfig-item-title"><span>无辅助基础起草</span><span class="mini-tag red">白纸恐惧</span></div>
+            <p class="reconfig-item-desc">习惯从 AI 草稿起步，独立长篇逻辑建构与样板编码脚手架动摇。&#8288;<button class="cite-btn" data-cite="5">[5]</button></p>
+          </div>
+          <div class="reconfig-item">
+            <div class="reconfig-item-title"><span>线性检索与常规识别</span><span class="mini-tag red">练兵流失</span></div>
+            <p class="reconfig-item-desc">文档比对、基础排障与影像初筛被代理接管，附带新人练手场萎缩。&#8288;<button class="cite-btn" data-cite="42">[42]</button></p>
+          </div>
+          <div class="reconfig-item">
+            <div class="reconfig-item-title"><span>认知持久力与独立核查</span><span class="mini-tag red">极高风险</span></div>
+            <p class="reconfig-item-desc">伯克利 1,222 人实验证实：仅 10 分钟直要答案就会拉低耐挫力与辨伪力。&#8288;<button class="cite-btn" data-cite="50">[50]</button></p>
+          </div>
+          <div class="reconfig-item accent-alert">
+            <div class="reconfig-item-title"><span>二阶元认知校准</span><span class="mini-tag red">最高级危机</span></div>
+            <p class="reconfig-item-desc">AI 托底表层质量切断失败反馈，连“察觉自己正在退化”的雷达也失灵。&#8288;<button class="cite-btn" data-cite="18">[18]</button>&#8288;<button class="cite-btn" data-cite="49">[49]</button></p>
+          </div>
+          <div class="reconfig-item">
+            <div class="reconfig-item-title"><span>防护铁律 · 守住核心负荷</span><span class="mini-tag red">反退化</span></div>
+            <p class="reconfig-item-desc">可安全卸载外围杂务，但绝不让渡因果推理、排障与论点整合。</p>
+          </div>
+        </div>
+
+        <div class="reconfig-col zone-migrate">
+          <div class="reconfig-head">
+            <span class="mini-tag gold">ZONE 02 · MIGRATION</span>
+            <h3>迁移 / 重构区</h3>
+            <p>未来五年区分普通执行者与高价值决策者的分水岭</p>
+          </div>
+          <div class="reconfig-item">
+            <div class="reconfig-item-title"><span>工作记忆 → 上下文工程</span><span class="mini-tag gold">核心杠杆</span></div>
+            <p class="reconfig-item-desc">从暂存原始细节转向维护跨工具目标树、约束边界与个人上下文图谱。&#8288;<button class="cite-btn" data-cite="47">[47]</button></p>
+          </div>
+          <div class="reconfig-item">
+            <div class="reconfig-item-title"><span>独立解题 → 问题定义</span><span class="mini-tag gold">What &amp; Why</span></div>
+            <p class="reconfig-item-desc">求解成本趋零，34% 销售对话已跨界写码，重心全面前移至拆解隐含假设。&#8288;<button class="cite-btn" data-cite="43">[43]</button></p>
+          </div>
+          <div class="reconfig-item">
+            <div class="reconfig-item-title"><span>单点推理 → 多代理审计</span><span class="mini-tag gold">红队指挥</span></div>
+            <p class="reconfig-item-desc">编排异构模型交叉质询、设定审批闸门，抓出长推理链里的奖励黑客。&#8288;<button class="cite-btn" data-cite="44">[44]</button></p>
+          </div>
+          <div class="reconfig-item">
+            <div class="reconfig-item-title"><span>线性深读 → 多模态溯源</span><span class="mini-tag gold">反 Workslop</span></div>
+            <p class="reconfig-item-desc">快速锚定论证支点、逆向穿透一手证据并识别刻意省略项。&#8288;<button class="cite-btn" data-cite="14">[14]</button>&#8288;<button class="cite-btn" data-cite="45">[45]</button></p>
+          </div>
+          <div class="reconfig-item accent-gold">
+            <div class="reconfig-item-title"><span>验证负荷的新手不对称</span><span class="mini-tag gold">复利分化</span></div>
+            <p class="reconfig-item-desc">专家凭内在图式一眼识破漏洞，新手无图式可依，验证成本最重且最易滑向盲从。</p>
+          </div>
+          <div class="reconfig-item accent-gold">
+            <div class="reconfig-item-title"><span>2030 专家继任断层预警</span><span class="mini-tag gold">5 年滞后</span></div>
+            <p class="reconfig-item-desc">青年就业 −19% 与计算类招生降近 20% 叠加，2030–2031 高可靠行业将临审核断代。&#8288;<button class="cite-btn" data-cite="32">[32]</button>&#8288;<button class="cite-btn" data-cite="43">[43]</button></p>
+          </div>
+        </div>
+
+        <div class="reconfig-col zone-ascend">
+          <div class="reconfig-head">
+            <span class="mini-tag green">ZONE 03 · APPRECIATION</span>
+            <h3>升值 / 跃迁区</h3>
+            <p>深植于生物演化、审美与社会契约的六大稀缺资产</p>
+          </div>
+          <div class="reconfig-item">
+            <div class="reconfig-item-title"><span>1. 元认知审计与自我治理</span><span class="mini-tag green">第一稀缺</span></div>
+            <p class="reconfig-item-desc">WEF 显示雇主最看重前十技能 80% 属高阶认知；懂得何时不用 AI 是顶层标尺。&#8288;<button class="cite-btn" data-cite="42">[42]</button></p>
+          </div>
+          <div class="reconfig-item">
+            <div class="reconfig-item-title"><span>2. 品味、审美与价值判断</span><span class="mini-tag green">筛选溢价</span></div>
+            <p class="reconfig-item-desc">内容逼近统计均值时代，决定“什么是真正的好”与赋予意义价值倍增。&#8288;<button class="cite-btn" data-cite="38">[38]</button></p>
+          </div>
+          <div class="reconfig-item">
+            <div class="reconfig-item-title"><span>3. 跨界直觉与认知多样性</span><span class="mini-tag green">破单一种植</span></div>
+            <p class="reconfig-item-desc">跳出闭源大模型“认知单一种植”，凭真实体验提出反共识跨学科类比。&#8288;<button class="cite-btn" data-cite="47">[47]</button></p>
+          </div>
+          <div class="reconfig-item">
+            <div class="reconfig-item-title"><span>4. 模糊高风险伦理担责</span><span class="mini-tag green">不可外包</span></div>
+            <p class="reconfig-item-desc">AI 无法承担法律与道义代价，临床生死、司法裁量与危机拍板刚性归人。&#8288;<button class="cite-btn" data-cite="50">[50]</button></p>
+          </div>
+          <div class="reconfig-item">
+            <div class="reconfig-item-title"><span>5. 具身智能与社会情感</span><span class="mini-tag green">实体壁垒</span></div>
+            <p class="reconfig-item-desc">家务机器人成功率仅 12%，美国医工招生逆势飙升，真实人际信任无可替代。&#8288;<button class="cite-btn" data-cite="41">[41]</button>&#8288;<button class="cite-btn" data-cite="43">[43]</button></p>
+          </div>
+          <div class="reconfig-item">
+            <div class="reconfig-item-title"><span>6. 脑电量韧性与脑资本</span><span class="mini-tag green">6.2 万亿底座</span></div>
+            <p class="reconfig-item-desc">Brain Capability × Brain Battery：高压监督下守护专注与睡眠成为硬门槛。&#8288;<button class="cite-btn" data-cite="45">[45]</button>&#8288;<button class="cite-btn" data-cite="49">[49]</button></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. FEATURE 05 (OPENER 4: FULL 16:9 K-BRIDGE + LIVE LEVER SIMULATOR) ==================== -->
+  <section class="spread" id="feature-5">
+    <div class="container-wide">
+      <div class="section-folio">
+        <span class="section-folio-tag">P.50 — P.57 · 2031 SCENARIOS · 互动沙盘</span>
+        <span>三阶段演进时间线 / 杠杆推演沙盘 / 早期预警仪表</span>
+      </div>
+
+      <figure class="opener-panorama">
+        <div class="opener-panorama-img-wrap">
+          <img src="assets/art/art_04_k_bifurcation.jpg" alt="定制艺术插画：2031 K 型认知分岔路口" />
+        </div>
+        <figcaption class="opener-panorama-head">
+          <span class="kicker">SCENARIO PLANNING · PART V</span>
+          <h2>站在 K 型分岔路口：三条轨道与中部争夺战</h2>
+          <p>
+            未来不是写好剧本的宿命。2027–2031 年的真实图景取决于一场关键拔河：未来两三年，中部 40%–50% 的普通知识工作者与大众教育体系，会被制度托向共生上支，还是放任滑入萎缩下支？
+          </p>
+        </figcaption>
+      </figure>
+
+      <div class="spread-intro" style="max-width:820px;margin:0 auto 24px;">
+        <p>
+          2027–2028 年将率先迎来剧烈的“适应与摩擦期”：代理冲破周级工作量，但 57% 的员工仍在职场隐瞒用 AI，&#8288;<button class="cite-btn" data-cite="45">[45]</button>企业深陷 Workslop 与管理者脑疲劳。2029–2030 年步入“结构重组期”，切身遭遇断层的组织被迫重建学徒制，高校转向口试答辩。到 2031 年，无 AI 深度思考将像工业革命后的健身房举铁一样，成为高元认知阶层的自觉习惯。&#8288;<button class="cite-btn" data-cite="49">[49]</button>
+        </p>
+        <figure class="pull-quote">
+          <blockquote>“历史不会替我们做选择：顶部 15% 的精英已拿到船票，真正决定 2031 年文明底色的，是未来三十六个月里中部 40%–50% 摇摆带的制度归宿。”</blockquote>
+          <figcaption>—— 综合三层嵌套生态研判与 2027–2029 黄金窗口期预警模型 [43, 47, 49]</figcaption>
+        </figure>
+      </div>
+
+      <div class="timeline-row">
+        <div class="timeline-card">
+          <div class="timeline-year tabular">2027–2028</div>
+          <div class="timeline-phase">第一阶段 · 适应与摩擦期</div>
+          <p>推理代理突破“周级工作量”，但企业普遍遭遇 Workslop 与脑疲劳；欧盟 AI 法案第 5 条全面执法；&#8288;<button class="cite-btn" data-cite="50">[50]</button>首批全程伴随生成式 AI 成长的毕业生步入职场。</p>
+        </div>
+        <div class="timeline-card">
+          <div class="timeline-year tabular">2029–2030</div>
+          <div class="timeline-phase">第二阶段 · 结构重组期</div>
+          <p>AI 眼镜逼近 2,730 万台规模，&#8288;<button class="cite-btn" data-cite="46">[46]</button>开放上下文协议成职场标配；抵达 WEF 预测的 39% 技能变革节点，&#8288;<button class="cite-btn" data-cite="42">[42]</button>沙盒学徒制与口试评估大规模替代静态论文。</p>
+        </div>
+        <div class="timeline-card">
+          <div class="timeline-year tabular">2031</div>
+          <div class="timeline-phase">第三阶段 · 新常态分化期</div>
+          <p>眼镜 + 肌电环 + 常驻记忆成知识阶层默认外设；全社会确立以“原生认知力 + 外脑掌控力 + 脑健康韧性”为核心的脑资本新评价体系。&#8288;<button class="cite-btn" data-cite="49">[49]</button></p>
+        </div>
+      </div>
+
+      <!-- DATA DOSSIER 05: Compact 360px Trajectory SVG + Linked Live Policy Sliders -->
+      <div class="scenario-panel" id="viz-scenarios" data-interactive="scenario-simulator">
+        <div class="chart-header" style="margin-bottom:18px;">
+          <div>
+            <div class="chart-kicker">DATA DOSSIER 05 · 交互式 2031 政策杠杆沙盘</div>
+            <h3 class="chart-title">点击情景预设，或亲手拨动三大杠杆改写 2031 曲线</h3>
+            <p class="chart-sub">注：曲线为基于实证机制的趋势推演示意（2026 = 100 基准）；拖动滑块将同步联动右侧解读与预警</p>
+          </div>
+        </div>
+
+        <div class="scenario-btn-bar">
+          <button class="scenario-btn" data-scenario-tab="A" type="button">
+            <div class="scenario-prob tabular">概率 15%–20%</div>
+            <div class="scenario-btn-name">情景 A · 认知萎缩陷阱</div>
+          </button>
+          <button class="scenario-btn active" data-scenario-tab="B" type="button">
+            <div class="scenario-prob tabular">概率 55%–60% · 基准</div>
+            <div class="scenario-btn-name">情景 B · K 型认知大分化</div>
+          </button>
+          <button class="scenario-btn" data-scenario-tab="C" type="button">
+            <div class="scenario-prob tabular">概率 20%–25%</div>
+            <div class="scenario-btn-name">情景 C · 人机共生跃迁</div>
+          </button>
+        </div>
+
+        <div class="lever-wrap">
+          <div class="lever-head">
+            <span class="lever-badge">✦ 拖动三项政策与习惯杠杆，实时重绘琥珀色演化曲线</span>
+            <button type="button" class="lever-reset-btn" id="resetLeverBtn">重置为基准情景 B</button>
+          </div>
+          <div class="lever-bar">
+            <div class="lever-item">
+              <label for="sliderEdu"><span>教育防剧透与口试普及度</span><span class="lever-val tabular" id="valEdu">45%</span></label>
+              <input type="range" id="sliderEdu" min="0" max="100" value="45" />
+            </div>
+            <div class="lever-item">
+              <label for="sliderOrg"><span>企业沙盒学徒与验证投入</span><span class="lever-val tabular" id="valOrg">40%</span></label>
+              <input type="range" id="sliderOrg" min="0" max="100" value="40" />
+            </div>
+            <div class="lever-item">
+              <label for="sliderProto"><span>开放记忆协议 (MCP/OMP)</span><span class="lever-val tabular" id="valProto">40%</span></label>
+              <input type="range" id="sliderProto" min="0" max="100" value="40" />
+            </div>
+          </div>
+        </div>
+
+        <div class="scenario-body-grid">
+          <div class="viz-subpanel" style="padding:14px 10px;">
+            <svg class="editorial-chart" viewBox="0 0 360 256" width="100%" role="img" aria-label="2026至2031人类净认知能力指数情景与实时杠杆轨迹图">
+              <!-- Phase Shading: x from 44 to 292, right margin 298..356 cleanly dedicated to legend! -->
+              <rect x="44" y="30" width="98" height="194" fill="#F6EFE4" opacity="0.7" />
+              <rect x="142" y="30" width="98" height="194" fill="#EDE2D1" opacity="0.55" />
+              <rect x="240" y="30" width="52" height="194" fill="#E4D4BE" opacity="0.45" />
+              <text x="93" y="21" text-anchor="middle" font-size="13" fill="#6C5E53">适应期</text>
+              <text x="191" y="21" text-anchor="middle" font-size="13" fill="#6C5E53">重组期</text>
+              <text x="266" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#433932">新常态</text>
+
+              <!-- Baseline 100 -->
+              <line x1="44" y1="140" x2="292" y2="140" stroke="#8F7E6D" stroke-dasharray="5 4" stroke-width="1.2" />
+              <text x="38" y="144" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="13" fill="#433932">100</text>
+              <text x="38" y="64" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="13" fill="#6C5E53">135</text>
+              <text x="38" y="216" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="13" fill="#6C5E53">65</text>
+
+              <!-- Years -->
+              <text x="44" y="246" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="13" fill="#433932">2026</text>
+              <text x="142" y="246" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="13" fill="#433932">2028</text>
+              <text x="240" y="246" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="13" fill="#433932">2030</text>
+              <text x="292" y="246" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="13" font-weight="700" fill="#1E1815">2031</text>
+
+              <!-- Reference Paths -->
+              <path id="path-C" d="M 44 140 C 110 134, 174 104, 292 56" fill="none" stroke="#3B5B4A" stroke-width="2.5" stroke-linecap="round" />
+              <path id="path-B-up" d="M 44 140 C 118 126, 186 106, 292 86" fill="none" stroke="#B6691B" stroke-width="3" stroke-dasharray="6 4" />
+              <path id="path-B-down" d="M 44 140 C 118 152, 186 170, 292 184" fill="none" stroke="#C96524" stroke-width="3" stroke-dasharray="6 4" />
+              <path id="path-A" d="M 44 140 C 110 158, 178 190, 292 212" fill="none" stroke="#882216" stroke-width="2.5" stroke-linecap="round" />
+
+              <!-- Live Custom Policy Lever Path -->
+              <path id="path-custom" d="M 44 140 Q 126 142, 192 146 T 292 148" fill="none" stroke="#E59235" stroke-width="4.2" stroke-linecap="round" />
+              <circle id="dot-custom" cx="292" cy="148" r="6" fill="#E59235" stroke="#151110" stroke-width="2" />
+              <circle cx="44" cy="140" r="4.5" fill="#882216" />
+
+              <!-- Crisp Right Labels (Zero Overlap!) -->
+              <text x="300" y="61" font-size="13" font-weight="700" fill="#3B5B4A">C·共生</text>
+              <text x="300" y="91" font-size="13" font-weight="700" fill="#B6691B">B·上支</text>
+              <text x="300" y="188" font-size="13" font-weight="700" fill="#A8301E">B·下支</text>
+              <text x="300" y="216" font-size="13" font-weight="700" fill="#882216">A·萎缩</text>
+            </svg>
+
+            <div class="swing-meter">
+              <div class="swing-meter-top">
+                <strong style="color:var(--amber-bright);">中部 40%–50% 摇摆带实时推演</strong>
+                <span class="tabular" style="color:var(--cream-muted);">上跃 ← 拔河 → 下滑</span>
+              </div>
+              <div class="swing-bar"><div class="swing-bar-up" id="swingBarUp" style="width:45%;"></div></div>
+              <div id="swingPctText" style="font-size:0.8rem;color:var(--cream-text);margin-top:8px;"></div>
+            </div>
+          </div>
+
+          <div class="scenario-detail-box">
+            <span class="scenario-mode-pill" id="scenarioModeBadge">情景 B · 2027–2031 基准轨道</span>
+            <h4 id="scenarioTitle">情景 B：K 型认知大分化【基准情景 55%–60%】</h4>
+            <p id="scenarioDesc"></p>
+            <div style="font-size:0.78rem;font-weight:700;letter-spacing:0.08em;color:var(--crimson);margin-bottom:8px;">2027–2029 早期预警信号（LEADING INDICATORS）</div>
+            <ul class="indicator-list" id="scenarioIndicators"></ul>
+          </div>
+        </div>
+
+        <div class="nested-society">
+          <div class="tier-box tier-top">
+            <div class="tier-pct tabular">15%–20%</div>
+            <div class="tier-title">顶部飞地 · 情景 C 先行区</div>
+            <p>高元认知研究者、架构师与精英教育受益者，借多智能体杠杆率先实现人机共生跃迁。</p>
+          </div>
+          <div class="tier-box tier-mid">
+            <div class="tier-pct tabular">40%–50%</div>
+            <div class="tier-title">中部摇摆带 · 未来三年战略争夺核心</div>
+            <p>广大普通知识工作者与大众教育体系——未来 2–3 年的评估改革、学徒制与开放协议，将决定这半数人的归宿。</p>
+          </div>
+          <div class="tier-box tier-bot">
+            <div class="tier-pct tabular">30%–40%</div>
+            <div class="tier-title">底部陷阱区 · 情景 A 高危带</div>
+            <p>缺乏引导的低龄高频使用者与低自主权常规岗位，滑向零摩擦外包、信息茧房与二阶退化。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. ROUNDTABLE DEBATE (UNIFORM LEFT-WARN / RIGHT-ALT POLARITY) ==================== -->
+  <section class="spread spread-warm" id="debate">
+    <div class="container-wide">
+      <div class="section-folio">
+        <span class="section-folio-tag">P.58 — P.61 · ROUNDTABLE · 圆桌激辩</span>
+        <span>前沿学术争议与方法学审慎声明</span>
+      </div>
+
+      <div class="spread-intro" style="max-width:820px;margin-bottom:30px;">
+        <span class="kicker">SCIENTIFIC DEBATE · 科学边界</span>
+        <h2 class="letter-title" style="font-size:clamp(1.68rem,3vw,2.28rem);margin-bottom:12px;">科学家们至今没有吵完的五个问题</h2>
+        <p>
+          好的新闻从不假装全知。截至 2026 年底，围绕 AI 与人类大脑的五大核心分歧仍在顶级期刊间激烈交锋——正是这些尚未合龙的争辩，护住我们不滑向盲目恐慌，也不陷入盲目乐观。
+        </p>
+      </div>
+
+      <div class="debate-grid">
+        <article class="debate-card">
+          <h3 class="debate-q">01. 这是“大脑萎缩”，还是人类历史上的又一次“认知资源重分配”？</h3>
+          <div class="debate-sides">
+            <div class="debate-side side-warn"><strong>警惕派 · 用进废退</strong>援引波兰内镜退化、Anthropic 调试落差与 MIT 脑电实验，主张核心推理持续外包必然削弱突触巩固。&#8288;<button class="cite-btn" data-cite="33">[33]</button>&#8288;<button class="cite-btn" data-cite="36">[36]</button></div>
+            <div class="debate-side side-alt"><strong>演进派 · 延展心智</strong>援引文字、印刷术与计算器历史及谷歌效应元分析异质性，指出工具历来通过卸载低阶记忆解放高阶抽象。&#8288;<button class="cite-btn" data-cite="2">[2]</button>&#8288;<button class="cite-btn" data-cite="3">[3]</button></div>
+          </div>
+          <div class="debate-verdict"><strong>2026 学界折中线：</strong>关键不在“卸不卸载”，而在精准切分可安全外包的“外围工具负荷”与绝不可让渡的“建构性核心负荷”。</div>
+        </article>
+
+        <article class="debate-card">
+          <h3 class="debate-q">02. 脑电实验足够定论吗？未成年大脑的研究为何仍是一片空白？</h3>
+          <div class="debate-sides">
+            <div class="debate-side side-warn"><strong>警惕派 · 发育警报</strong>青春期前额叶正处突触修剪与髓鞘化敏感窗，而全球 11 项 LLM 脑成像研究几乎全用成年大学生，儿童纵向脑数据严重缺位。&#8288;<button class="cite-btn" data-cite="30">[30]</button></div>
+            <div class="debate-side side-alt"><strong>审慎派 · 方法学边界</strong>MIT 预印本每组仅 18 人且有流程质疑；&#8288;<button class="cite-btn" data-cite="6">[6]</button>PISA 2025 波动亦混杂疫情长尾与测评调整，不宜简单归因单一 AI 因果。&#8288;<button class="cite-btn" data-cite="26">[26]</button></div>
+          </div>
+          <div class="debate-verdict"><strong>2026 学界折中线：</strong>在儿童纵向脑成像证据补齐前，应遵循“预防性分龄原则”——守住 13 岁底线，不把未发育成熟的大脑当成零护栏商业试验田。</div>
+        </article>
+
+        <article class="debate-card">
+          <h3 class="debate-q">03. 商业采纳悖论：为什么最护脑的产品，往往最不受欢迎？</h3>
+          <div class="debate-sides">
+            <div class="debate-side side-warn"><strong>警惕派 · 零摩擦引力</strong>实验证实，加了认知强制刹车的产品最防依赖，却最招用户嫌弃；廉价“反思提示”又极易被学生绕过。&#8288;<button class="cite-btn" data-cite="21">[21]</button>&#8288;<button class="cite-btn" data-cite="29">[29]</button></div>
+            <div class="debate-side side-alt"><strong>演进派 · 设计破局</strong>哈佛苏格拉底导师与慕尼黑大学元认知反馈证明，精巧的“生产性摩擦”可在保住体验的同时让学习收益翻倍。&#8288;<button class="cite-btn" data-cite="22">[22]</button>&#8288;<button class="cite-btn" data-cite="24">[24]</button></div>
+          </div>
+          <div class="debate-verdict"><strong>2026 学界折中线：</strong>单靠企业道德自律难以对抗点击率诱惑，必须以公共采购标准与教育准入机制，为“护脑型摩擦设计”创造真实市场激励。</div>
+        </article>
+
+        <article class="debate-card">
+          <h3 class="debate-q">04. 新一代深度推理 Agent 变强之后，旧实验的警告会过时吗？</h3>
+          <div class="debate-sides">
+            <div class="debate-side side-warn"><strong>警惕派 · 反直觉黑盒风险</strong>METR 与 Anthropic 警告：越可靠的黑盒代理，越容易把人类推向彻底的“抽检惰性”，罕见但致命的边缘错误反而更难拦截。&#8288;<button class="cite-btn" data-cite="33">[33]</button>&#8288;<button class="cite-btn" data-cite="44">[44]</button></div>
+            <div class="debate-side side-alt"><strong>演进派 · 前沿外扩红利</strong>2023–2024 年经典实验基于早期模型，随着推理算力外扩、常规错误率下降，锯齿状前沿外的盲从损失有望收敛。</div>
+          </div>
+          <div class="debate-verdict"><strong>2026 学界折中线：</strong>模型越强，人类越容易放松警惕——去技能化不会随模型升级自动消失，反而要求更高密度的对抗审计与强制脱敏演练。</div>
+        </article>
+
+        <article class="debate-card">
+          <h3 class="debate-q">05. 教大家学好提示词工程，就能防住退化吗？</h3>
+          <div class="debate-sides">
+            <div class="debate-side side-warn"><strong>警惕派 · 高素养陷阱</strong>阿尔托大学反复复现：高技术型 AI 素养反而伴随更强的过度自信与更差的元认知校准。&#8288;<button class="cite-btn" data-cite="18">[18]</button></div>
+            <div class="debate-side side-alt"><strong>演进派 · 元认知转向</strong>单纯教人把工具用得更顺手只会放大流畅性错觉，必须全面转向“元认知型 AI 素养”——训练识别边界与多轮证伪追问。</div>
+          </div>
+          <div class="debate-verdict"><strong>2026 学界折中线：</strong>衡量一个人是否真正“懂 AI”，不再看他能写出多长的提示词，而看他能否在 AI 滔滔不绝时冷静喊停并指出隐含前提漏洞。</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. FIELD GUIDE & VISUALIZED DIAGNOSIS CARD ==================== -->
+  <section class="spread" id="field-guide">
+    <div class="container-wide">
+      <div class="section-folio">
+        <span class="section-folio-tag">P.62 — P.67 · FIELD GUIDE · 行动手册</span>
+        <span>四维“认知护城河”落地路线 × 可视化认知诊断签</span>
+      </div>
+
+      <div class="spread-intro" style="max-width:820px;margin-bottom:26px;">
+        <span class="kicker">ACTION PLAYBOOK · 生产性摩擦</span>
+        <h2 class="letter-title" style="font-size:clamp(1.68rem,3vw,2.32rem);margin-bottom:12px;">为思考保留一点阻力：四维认知护城河</h2>
+        <p>
+          多项田野实验已反复证明，光靠口头呼吁“请保持批判性思考”几乎毫无效果。&#8288;<button class="cite-btn" data-cite="13">[13]</button>&#8288;<button class="cite-btn" data-cite="23">[23]</button>真正的破局既不是退回石器时代的保守抵制，也不是毫无底线的全面外包，而是把<strong>“生产性摩擦”</strong>写进个人节律、课堂评分、企业流程与公共法律。
+        </p>
+      </div>
+
+      <div class="guide-tabs" role="tablist" data-interactive="field-guide-tabs">
+        <button class="guide-tab active" data-guide-tab="personal" type="button">01 · 个人认知健身房</button>
+        <button class="guide-tab" data-guide-tab="edu" type="button">02 · 教育与口试革命</button>
+        <button class="guide-tab" data-guide-tab="org" type="button">03 · 企业反 Workslop</button>
+        <button class="guide-tab" data-guide-tab="policy" type="button">04 · 政策与脑资本</button>
+      </div>
+
+      <div class="guide-panel active" data-guide-panel="personal">
+        <span class="kicker">INDIVIDUAL · 守住原生思考底座</span>
+        <div class="guide-items-grid">
+          <div class="guide-action-card">
+            <span class="phase-pill">2027 立即启动</span>
+            <h4>设立每周“AI-Free 认知健身房”</h4>
+            <p>如同工业化后去健身房维持体能，每周固定留出 1–2 个半天断网深度工作：徒手写长文、手推核心逻辑、精读原始一手文献，保持突触活跃。&#8288;<button class="cite-btn" data-cite="5">[5]</button></p>
+          </div>
+          <div class="guide-action-card">
+            <span class="phase-pill">2027 立即启动</span>
+            <h4>执行 Think-First 四步法</h4>
+            <p>重要分析严守：独立画草图与核心假设 → 让 AI 当红队找反方最强论据 → 记录认知差距日志 → 人类独立定稿，锁死在“自主式卸载”轨道。&#8288;<button class="cite-btn" data-cite="50">[50]</button></p>
+          </div>
+          <div class="guide-action-card">
+            <span class="phase-pill">2028–2030 中期建设</span>
+            <h4>捍卫“外脑主权”</h4>
+            <p>拒绝把十年笔记与思考模型锁死在单一封闭聊天框；转向本地知识库或兼容 MCP / OMP 开放协议的可迁移记忆架构，定期清理与策展。&#8288;<button class="cite-btn" data-cite="47">[47]</button></p>
+          </div>
+          <div class="guide-action-card">
+            <span class="phase-pill">2028–2031 长期节律</span>
+            <h4>像管电量一样管“脑电量”</h4>
+            <p>将高强度多代理审核集中在每天精力峰值 60–90 分钟内，刻意穿插无屏幕散步、真实面对面交谈与深度睡眠，防止 AI Brain Fry 耗竭。&#8288;<button class="cite-btn" data-cite="45">[45]</button>&#8288;<button class="cite-btn" data-cite="49">[49]</button></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-panel" data-guide-panel="edu">
+        <span class="kicker">EDUCATION · 打破“表现 ≠ 学习”</span>
+        <div class="guide-items-grid">
+          <div class="guide-action-card">
+            <span class="phase-pill">2027–2028 止血立规</span>
+            <h4>落地 OECD 分龄三阶引入</h4>
+            <p>第一阶守住 13 岁底线，无 AI 打牢读写与耐挫力；第二阶引入防剧透苏格拉底教学专用 AI；第三阶（高中高年级至大学）训练问题定义与对抗验真。&#8288;<button class="cite-btn" data-cite="25">[25]</button>&#8288;<button class="cite-btn" data-cite="28">[28]</button></p>
+          </div>
+          <div class="guide-action-card">
+            <span class="phase-pill">2027–2029 评估革命</span>
+            <h4>终结静态论文，拥抱现场口试</h4>
+            <p>大幅压缩易被代写的课后成品权重，全面引入现场口试答辩（Viva Voce）、无 AI 闭卷排障诊断及提交纠错批注的过程日志审计。&#8288;<button class="cite-btn" data-cite="25">[25]</button></p>
+          </div>
+          <div class="guide-action-card">
+            <span class="phase-pill">2028–2030 师资赋能</span>
+            <h4>补齐 75% 教师的 AI 教学法短板</h4>
+            <p>把教师核心角色重塑为“元认知诊断专家”——敏锐识别哪个学生正陷入看似高分、实则空心的元认知懒惰。&#8288;<button class="cite-btn" data-cite="25">[25]</button></p>
+          </div>
+          <div class="guide-action-card">
+            <span class="phase-pill">2029–2031 公平托底</span>
+            <h4>公共财政对冲校园基建鸿沟</h4>
+            <p>向中小型与弱势学校倾斜正规计算与 AI 课程资源（弥合大校 91% 与小校 44% 裂痕），防止双轨制教育固化为阶层铁幕。&#8288;<button class="cite-btn" data-cite="41">[41]</button></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-panel" data-guide-panel="org">
+        <span class="kicker">ENTERPRISE · 根治工作泔水与断层</span>
+        <div class="guide-items-grid">
+          <div class="guide-action-card">
+            <span class="phase-pill">2027 立即立规</span>
+            <h4>“可验证性 × 后果”人机分工矩阵</h4>
+            <p>高可验证低后果全面自动化；低可验证高后果（战略、架构、临床、法务）强制执行“先盲判再比对”与周期性 AI-Free 脱敏盲审日。&#8288;<button class="cite-btn" data-cite="21">[21]</button>&#8288;<button class="cite-btn" data-cite="36">[36]</button></p>
+          </div>
+          <div class="guide-action-card">
+            <span class="phase-pill">2027–2028 止血抓手</span>
+            <h4>推行“实质推进声明”根治 Workslop</h4>
+            <p>打破 57% 员工隐瞒用 AI 的低信任文化；凡附带 AI 长篇方案或代码 PR，发送者须附一页人类核心假设核验与责任声明，把验证成本锚回发送端。&#8288;<button class="cite-btn" data-cite="45">[45]</button></p>
+          </div>
+          <div class="guide-action-card">
+            <span class="phase-pill">2028–2030 人才重建</span>
+            <h4>重建“AI 时代沙盒学徒制”</h4>
+            <p>停止为短期省钱一刀切砍光初级岗；设立无 AI 实战沙盒轮岗，考核新人独立解释架构与排障能力，保住 2030–2031 专家火种。&#8288;<button class="cite-btn" data-cite="33">[33]</button>&#8288;<button class="cite-btn" data-cite="42">[42]</button></p>
+          </div>
+          <div class="guide-action-card">
+            <span class="phase-pill">2029–2031 治理固化</span>
+            <h4>用真实缺陷率替代“省时错觉”</h4>
+            <p>吸取 METR 39 个百分点感知背离教训，废弃员工自报“省了几小时”的虚幻指标，改用缺陷率、事故率与团队脑负荷治理 AI。&#8288;<button class="cite-btn" data-cite="35">[35]</button>&#8288;<button class="cite-btn" data-cite="45">[45]</button></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-panel" data-guide-panel="policy">
+        <span class="kicker">PUBLIC POLICY · 捍卫认知自主与脑资本</span>
+        <div class="guide-items-grid">
+          <div class="guide-action-card">
+            <span class="phase-pill">2027–2028 执法落地</span>
+            <h4>建立“AI 认知安全规范”</h4>
+            <p>对标欧盟 AI 法案第 5 条（最高罚金全球营收 7%），严控面向未成年人的成瘾与谄媚陪伴设计，要求主流 AI 提供默认苏格拉底模式开关。&#8288;<button class="cite-btn" data-cite="50">[50]</button></p>
+          </div>
+          <div class="guide-action-card">
+            <span class="phase-pill">2028–2030 立法确权</span>
+            <h4>立法保障“个人记忆可迁移权”</h4>
+            <p>扶持 MCP / OMP / HCP 开放协议，赋予公民免费导出、修正与删除常驻 AI 记忆的法定权利，遏制少数闭源巨头垄断社会延展心智。&#8288;<button class="cite-btn" data-cite="47">[47]</button></p>
+          </div>
+          <div class="guide-action-card">
+            <span class="phase-pill">2028–2031 国家监测</span>
+            <h4>启动“国民无辅助认知基线”抽测</h4>
+            <p>每两年抽测青少年与成年劳动者的原生读写、推理与抗操纵基线，像监测空气质量一样监测国民脑健康与 6.2 万亿美元级脑资本。&#8288;<button class="cite-btn" data-cite="49">[49]</button></p>
+          </div>
+          <div class="guide-action-card">
+            <span class="phase-pill">2029–2031 生态平衡</span>
+            <h4>托举中部 40%–50% 与冷门科研</h4>
+            <p>补贴性别均衡的职场再培训（填补 64% 女性培训缺口&#8288;<button class="cite-btn" data-cite="43">[43]</button>），设立冷门基础科研多样性基金，对冲科学界“孤独的人群”视野收缩。&#8288;<button class="cite-btn" data-cite="40">[40]</button></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visualized Personal Cognitive Health Diagnosis Card (WCAG AAA Amber Kicker + Copy Button!) -->
+      <div class="quiz-box" data-interactive="cognitive-self-check">
+        <div class="quiz-header">
+          <div>
+            <span class="kicker" style="margin-bottom:4px;">MAGAZINE INTERACTIVE · 读者自检诊断签</span>
+            <h3>你的大脑正在累积“隐形认知负债”吗？</h3>
+          </div>
+          <span style="font-size:0.84rem;color:var(--cream-muted);">完成 3 题即时激活 · 答满 5 题解锁全部四维诊断</span>
+        </div>
+
+        <div class="quiz-q-list">
+          <div class="quiz-question">
+            <p class="quiz-q-text">1. 面对一篇重要方案或分析文章，你的第一步通常是？</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-q="1" data-score="3" type="button">先在空白页写下核心论点与大纲，再请 AI 挑刺</button>
+              <button class="quiz-option" data-q="1" data-score="2" type="button">边和 AI 聊天找思路，边挑有用的拼装</button>
+              <button class="quiz-option" data-q="1" data-score="1" type="button">直接把背景贴给 AI 生成初稿，我只做微调</button>
+            </div>
+          </div>
+
+          <div class="quiz-question">
+            <p class="quiz-q-text">2. 遇到长篇深度报告或行业论文时，你通常怎么读？</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-q="2" data-score="3" type="button">核心章节亲自精读，核查原始数据表与样本局限</button>
+              <button class="quiz-option" data-q="2" data-score="2" type="button">先让 AI 总结要点，再挑两段回去翻原文</button>
+              <button class="quiz-option" data-q="2" data-score="1" type="button">几乎全靠 AI 一键摘要，极少打开原文件</button>
+            </div>
+          </div>
+
+          <div class="quiz-question">
+            <p class="quiz-q-text">3. 当 AI 给出一段语气自信、逻辑顺滑的判断时，你会？</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-q="3" data-score="3" type="button">刻意要求它给出反方最强证据，并抽查一手来源</button>
+              <button class="quiz-option" data-q="3" data-score="2" type="button">快速扫一眼觉得没明显漏洞就直接采用</button>
+              <button class="quiz-option" data-q="3" data-score="1" type="button">觉得模型比我懂得多，基本默认它说得对</button>
+            </div>
+          </div>
+
+          <div class="quiz-question">
+            <p class="quiz-q-text">4. 如果现在立刻断网一小时，让你独立完成本专业核心推演或排错？</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-q="4" data-score="3" type="button">节奏会慢些，但底层框架与排错直觉依然清晰</button>
+              <button class="quiz-option" data-q="4" data-score="2" type="button">会明显焦虑卡壳，很多熟悉细节突然想不起</button>
+              <button class="quiz-option" data-q="4" data-score="1" type="button">几乎寸步难行，只想等网络恢复再继续</button>
+            </div>
+          </div>
+
+          <div class="quiz-question">
+            <p class="quiz-q-text">5. 你日常积累的思考笔记、项目脉络与个人偏好存在哪里？</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-q="5" data-score="3" type="button">掌握在本地或可导出的开放笔记库，随时能带走</button>
+              <button class="quiz-option" data-q="5" data-score="2" type="button">零散分布在几个聊天框和云文档里，偶尔整理</button>
+              <button class="quiz-option" data-q="5" data-score="1" type="button">全靠单一 AI 平台记忆记着，从没备份导出过</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-result" id="quizResult">
+          <div class="diag-ring-wrap">
+            <svg width="116" height="116" viewBox="0 0 116 116" aria-hidden="true">
+              <circle cx="58" cy="58" r="46" fill="none" stroke="rgba(244,236,224,0.14)" stroke-width="10" />
+              <circle id="diagRingProgress" cx="58" cy="58" r="46" fill="none" stroke="#E59235" stroke-width="10"
+                stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="100" transform="rotate(-90 58 58)" />
+              <text id="diagRingScore" x="58" y="64" text-anchor="middle" font-family="'Playfair Display',serif" font-size="30" font-weight="700" fill="#F4ECE0">80</text>
+            </svg>
+            <div class="diag-score-label" id="diagTierBadge">落点计算中</div>
+          </div>
+
+          <div>
+            <h4 id="quizResultTitle" style="font-family:var(--font-serif-cn);font-size:1.26rem;margin:0 0 8px;color:var(--cream-text);"></h4>
+            <p id="quizResultDesc" style="font-size:0.9rem;line-height:1.72;color:var(--cream-muted);margin:0;"></p>
+            <div class="diag-dims">
+              <div class="diag-dim-row">
+                <div class="diag-dim-head"><span>思考主权</span><span class="tabular" id="val-agency">待作答</span></div>
+                <div class="diag-dim-track"><div class="diag-dim-fill" id="bar-agency" style="width:0%"></div></div>
+              </div>
+              <div class="diag-dim-row">
+                <div class="diag-dim-head"><span>边界核查</span><span class="tabular" id="val-verify">待作答</span></div>
+                <div class="diag-dim-track"><div class="diag-dim-fill" id="bar-verify" style="width:0%"></div></div>
+              </div>
+              <div class="diag-dim-row">
+                <div class="diag-dim-head"><span>脱网韧性</span><span class="tabular" id="val-resilience">待作答</span></div>
+                <div class="diag-dim-track"><div class="diag-dim-fill" id="bar-resilience" style="width:0%"></div></div>
+              </div>
+              <div class="diag-dim-row">
+                <div class="diag-dim-head"><span>记忆主权</span><span class="tabular" id="val-memory">待作答</span></div>
+                <div class="diag-dim-track"><div class="diag-dim-fill" id="bar-memory" style="width:0%"></div></div>
+              </div>
+            </div>
+            <div class="diag-actions">
+              <button type="button" class="btn-primary-mag" id="jumpPersonalGuideBtn" style="min-height:44px;padding:0 20px;font-size:0.86rem;">查看我的专属处方 ↑</button>
+              <button type="button" class="btn-ghost-mag" id="copyDiagBtn" style="min-height:44px;padding:0 18px;font-size:0.85rem;">复制诊断签</button>
+              <span class="copy-toast" id="copyDiagToast"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 10. COLOPHON & COLLAPSIBLE STATIC 50-REFERENCE ARCHIVE ==================== -->
+  <footer class="spread spread-crimson" id="colophon">
+    <div class="container-wide">
+      <div class="section-folio">
+        <span class="section-folio-tag">P.68 · COLOPHON &amp; ARCHIVE</span>
+        <span>50 篇核验一手文献档案与版权页</span>
+      </div>
+
+      <div class="colophon-grid">
+        <div>
+          <div class="colophon-brand">FUTURE</div>
+          <p style="font-family:var(--font-serif-cn);font-size:1.18rem;margin:0 0 14px;color:var(--amber-bright);">
+            2026年12月刊 · NO.12 · 年度科技与人文特刊
+          </p>
+          <p class="colophon-meta">
+            本期特刊完整改写自《人工智能与人类智力的重塑：实证机制、结构悖论与未来五年（2027–2031）认知演变预测》深度专题研究报告。全刊严格区分【2023–2026 实证证据】与【2027–2031 机制推演】，保留全部 50 篇核验一手文献。悬停或点击正文任意深绯红/琥珀色文献角标即可速览与溯源，典藏打印时下方完整档案将自动展开。
+          </p>
+          <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;">
+            <button type="button" class="btn-primary-mag" id="colophonRefBtn">打开可检索文献抽屉 [1]–[50]</button>
+            <a href="#cover" class="btn-ghost-mag">返回杂志封面 ↑</a>
+          </div>
+        </div>
+
+        <div style="background:rgba(21,17,16,0.45);border:1px solid rgba(244,236,224,0.16);border-radius:12px;padding:24px;">
+          <div class="kicker" style="margin-bottom:10px;">ISSUE METADATA · 本期档案</div>
+          <div style="display:grid;gap:10px;font-size:0.86rem;color:var(--cream-muted);">
+            <div><strong style="color:var(--cream-text);">刊号：</strong><span class="tabular">ISSN 2096-2026 · NO.12</span></div>
+            <div><strong style="color:var(--cream-text);">研究基准：</strong>2026 年 12 月（覆盖 2010–2026 理论与实证）</div>
+            <div><strong style="color:var(--cream-text);">推演窗口：</strong>2027–2031 年（深度推理代理 × 非侵入外脑纪元）</div>
+            <div><strong style="color:var(--cream-text);">核验文献：</strong>50 篇一手论文与国际权威报告 [1]–[50]</div>
+            <div><strong style="color:var(--cream-text);">发行版本：</strong>版本 v4（终极典藏定版）</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsed by default for crisp footer cadence; expands on click & auto-expands in @media print! -->
+      <details class="static-refs-details">
+        <summary>
+          <span>▸ 点击展开完整核验一手文献档案（[1]–[50] · 典藏打印自动全展开）</span>
+          <span class="tabular" style="font-size:0.8rem;color:var(--cream-muted);">共 50 篇一手来源</span>
+        </summary>
+        <ol class="static-refs-list" id="staticRefList"></ol>
+      </details>
+    </div>
+  </footer>
+
+  <script src="refs_data.js"></script>
+  <script src="magazine.js"></script>
+</body>
+</html>
