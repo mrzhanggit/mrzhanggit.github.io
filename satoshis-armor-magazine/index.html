@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FUTURE · ISSUE NO.13 · 中本聪的铠甲：比特币为何依然安全</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%235A140C'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23F4B15B'%3EF%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+
+  <!-- Top Reading Progress Line -->
+  <div class="progress-track on-dark" id="progressTrack" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- Minimalist Sticky Editorial Folio -->
+  <header class="folio-bar on-dark" id="folioBar">
+    <div class="folio-left">
+      <a href="#cover" class="folio-brand">FUTURE</a>
+      <span class="folio-divider" aria-hidden="true"></span>
+      <span class="folio-section" id="folioSection">封面 · ISSUE NO.13 · 中本聪的铠甲</span>
+    </div>
+    <div class="folio-actions">
+      <button class="folio-btn" id="openTocBtn" type="button" aria-controls="tocDrawer" aria-expanded="false">目录</button>
+      <button class="folio-btn" id="openNotesBtn" type="button" aria-controls="notesDrawer" aria-expanded="false">注释 (7)</button>
+      <button class="folio-btn" id="themeToggleBtn" type="button" aria-label="切换暗夜阅读模式">
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+        <span class="desktop-only">暗夜</span>
+      </button>
+      <a class="folio-btn desktop-only" href="https://chengbin.vip/personal-nav/" target="_blank" rel="noopener">书房 ↗</a>
+    </div>
+  </header>
+
+  <!-- Accessible Slide-Over Drawers -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <aside class="drawer-panel" id="tocDrawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="tocDrawerTitle">
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="tocDrawerTitle">FUTURE · NO.13 本期目录</h2>
+      <button class="drawer-close" data-close-drawer type="button" aria-label="关闭目录">×</button>
+    </div>
+    <div class="drawer-body">
+      <a class="drawer-toc-item" href="#cover"><span class="drawer-toc-page">CVR</span><div><div class="drawer-toc-kicker">COVER</div><div class="drawer-toc-name">中本聪的铠甲：比特币为何依然安全</div></div></a>
+      <a class="drawer-toc-item" href="#toc"><span class="drawer-toc-page">P.02</span><div><div class="drawer-toc-kicker">OPENING · 序章</div><div class="drawer-toc-name">2009 年 1 月 12 日，与十八年无人能伪造的签名</div></div></a>
+      <a class="drawer-toc-item" href="#ch1"><span class="drawer-toc-page">P.06</span><div><div class="drawer-toc-kicker">CHAPTER I · 铠甲机制</div><div class="drawer-toc-name">悬赏、晴雨表与预警灯塔</div></div></a>
+      <a class="drawer-toc-item" href="#ch2"><span class="drawer-toc-page">P.12</span><div><div class="drawer-toc-kicker">CHAPTER II–III · 数学与能源</div><div class="drawer-toc-name">椭圆曲线与耗尽太阳的能源账</div></div></a>
+      <a class="drawer-toc-item" href="#ch4"><span class="drawer-toc-page">P.18</span><div><div class="drawer-toc-kicker">CHAPTER IV–VI · 暗夜物理壁垒</div><div class="drawer-toc-name">52 次效率翻倍、兰道尔极限与穷举之荒谬</div></div></a>
+      <a class="drawer-toc-item" href="#ch7"><span class="drawer-toc-page">P.26</span><div><div class="drawer-toc-kicker">CHAPTER VII · 经济账与划痕</div><div class="drawer-toc-name">一道划痕，而非击穿整副铠甲</div></div></a>
+      <a class="drawer-toc-item" href="#ch8"><span class="drawer-toc-page">P.32</span><div><div class="drawer-toc-kicker">CHAPTER VIII · 量子与演进</div><div class="drawer-toc-name">从容、有序地迈向后量子升级</div></div></a>
+      <a class="drawer-toc-item" href="#ch9"><span class="drawer-toc-page">P.38</span><div><div class="drawer-toc-kicker">CHAPTER IX &amp; NOTES · 终章</div><div class="drawer-toc-name">100% 完整度仪表盘与全部 7 条学术注释</div></div></a>
+    </div>
+  </aside>
+
+  <aside class="drawer-panel" id="notesDrawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="notesDrawerTitle">
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="notesDrawerTitle">学术注释与演算档案 [1]–[7]</h2>
+      <button class="drawer-close" data-close-drawer type="button" aria-label="关闭注释">×</button>
+    </div>
+    <div class="drawer-body">
+      <input type="search" id="notesSearchInput" class="ref-search" placeholder="搜索注释关键词（如 Patoshi / 兰道尔 / GPU / 19太瓦）…" />
+      <div id="notesListContainer"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== 1. COLLECTOR'S COVER ==================== -->
+  <section class="cover-stage" id="cover">
+    <div class="cover-inner">
+      <div class="cover-book-wrap">
+        <div class="cover-book">
+          <img src="assets/art/cover.jpg" alt="FUTURE 第13期封面艺术：蚀刻椭圆曲线的黑曜石与古金铠甲" decoding="async" />
+          <div class="cover-book-overlay">
+            <div>
+              <div class="cover-top-meta">
+                <span>NO.13 · 2026.12</span>
+                <span>密码学与物理边界</span>
+              </div>
+              <div class="cover-masthead">FUTURE</div>
+            </div>
+            <div class="cover-bottom-block">
+              <div class="cover-story-kicker">COVER STORY · 深度特刊</div>
+              <h2 class="cover-story-title">中本聪的铠甲</h2>
+              <p class="cover-story-sub">比特币为何依然安全</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-editorial">
+        <div class="cover-dossier-tag">SPECIAL EDITION · ISSUE NO.13 DOSSIER</div>
+        <h1 class="cover-question">验证只需不到一秒，<br />伪造却要<span class="accent-amber nowrap">熬干一颗太阳</span></h1>
+        <p class="cover-deck">
+          近 18 年来，约 110 万枚比特币、价值约 500 亿美元的财富，被分装在 21,954 个毫无遮掩的公开公钥中，任由全世界最顶尖的密码学家与超级计算机昼夜攻城。本期特刊从椭圆曲线数学出发，穿越全球 19 太瓦能源极限与兰道尔热力学红墙，拆解这副名为“中本聪的铠甲”的物理护城河。
+        </p>
+
+        <div class="cover-seal-row tabular">
+          <span>✦ 21,954 个公开公钥</span>
+          <span>✦ 兰道尔热力学互动沙盘</span>
+          <span>✦ 5 组定制数据图谱 × 7 条注释</span>
+        </div>
+
+        <div class="cover-teasers">
+          <a class="cover-teaser-row" href="#ch1">
+            <span class="cover-teaser-pg">P.06</span>
+            <span><strong>悬赏、晴雨表与预警灯塔</strong> —— 500 亿美元静默财富如何构成最诚实的安全预警</span>
+          </a>
+          <a class="cover-teaser-row" href="#ch4">
+            <span class="cover-teaser-pg">P.18</span>
+            <span><strong>撞上兰道尔红墙</strong> —— 拖动翻倍滑块，直击芯片在抵达地平线前被热力学封顶</span>
+          </a>
+          <a class="cover-teaser-row" href="#ch7">
+            <span class="cover-teaser-pg">P.26</span>
+            <span><strong>一道划痕与四项升级原则</strong> —— 3.5 亿美元换 50 枚比特币的亏本账与升级底气</span>
+          </a>
+        </div>
+
+        <div class="cover-cta-row">
+          <a href="#toc" class="btn-primary-mag">翻开本期杂志 ↓</a>
+          <button type="button" class="btn-ghost-mag" id="coverTocBtn">浏览完整目录</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. OPENING LETTER & CONTENTS ==================== -->
+  <section class="spread" id="toc">
+    <div class="container-wide">
+      <div class="section-folio">
+        <span class="section-folio-tag">P.02 — P.05 · OPENING</span>
+        <span>序章与全刊目录 · SATOSHI'S ARMOR</span>
+      </div>
+
+      <div class="toc-grid">
+        <article class="editors-letter">
+          <span class="kicker">PROLOGUE · 2009年1月12日</span>
+          <h2 class="letter-title">那笔十枚比特币的转账，<br />和一副暴露十八年的铠甲</h2>
+          <p class="dropcap">
+            公元 2009 年 1 月 12 日，中本聪（<span class="latin">Satoshi Nakamoto</span>）向密码学家哈尔·芬尼（<span class="latin">Hal Finney</span>）发送了 10 枚比特币。将近 18 年后，世界上任何角落的任何人，依然可以在不到一秒的时间内验证这笔交易的数字签名；而迄今为止，没有任何人能够成功伪造它。
+          </p>
+          <p>
+            这种不显山露水的非对称性——验证极其容易，伪造却几乎不可能——正是整个比特币体系赖以建立的基石。
+          </p>
+          <p>
+            在比特币诞生的早期，人们普遍认为中本聪挖出了大约 110 万枚比特币。这些挖矿奖励被分别发放至 21,954 个不同的公钥，每一个公钥都毫无遮掩地公开记录在区块链上，供任何人解剖与研究<sup class="cite-sup">[1]</sup>。它们共同构成了<strong>中本聪的铠甲（<span class="latin">Satoshi's Armor</span>）</strong>。
+          </p>
+          <p>
+            近 18 年来，这副铠甲的每一个环节都坦然暴露在全世界面前，任由黑客、国家级研究实验室、政府机构与超级计算机轮番试探。至今，没有任何一个环节被攻破。
+          </p>
+          <div class="letter-sign">
+            <span><strong>FUTURE 特刊编辑部</strong> · 密码学与物理边界档案</span>
+            <span class="tabular">ISSUE NO.13 · 2026.12</span>
+          </div>
+        </article>
+
+        <div>
+          <span class="kicker">CONTENTS · 本期专题索引</span>
+          <div class="toc-list">
+            <a class="toc-entry" href="#ch1">
+              <div class="toc-page tabular">06</div>
+              <div>
+                <div class="toc-dept">CHAPTER I · 铠甲三层机制</div>
+                <div class="toc-name">中本聪的铠甲：悬赏、晴雨表与预警灯塔</div>
+                <p class="toc-sub">110 万枚静默财富如何构成公开可自证的远程早期预警。</p>
+              </div>
+            </a>
+            <a class="toc-entry" href="#ch2">
+              <div class="toc-page tabular">12</div>
+              <div>
+                <div class="toc-dept">CHAPTER II–III · 数学与能源上限</div>
+                <div class="toc-name">椭圆曲线密码，与足以耗尽太阳的能源账</div>
+                <p class="toc-sub">secp256k1、Pollard's Rho 算法与宇宙尺度的残酷时间对比。</p>
+              </div>
+            </a>
+            <a class="toc-entry" href="#ch4">
+              <div class="toc-page tabular">18</div>
+              <div>
+                <div class="toc-dept">CHAPTER IV–VI · 暗夜物理专题 × 互动沙盘</div>
+                <div class="toc-name">52 次效率翻倍、兰道尔热力学红墙与穷举之荒谬</div>
+                <p class="toc-sub">为什么第 44 次翻倍即撞碎在物理定律之上，连降温也无路可逃。</p>
+              </div>
+            </a>
+            <a class="toc-entry" href="#ch7">
+              <div class="toc-page tabular">26</div>
+              <div>
+                <div class="toc-dept">CHAPTER VII · 经济账与隔热罩效应</div>
+                <div class="toc-name">一道划痕，而不是击穿整副铠甲</div>
+                <p class="toc-sub">3.5 亿美元与 50 枚比特币的 150 倍亏本账，以及 99.995% 完整度。</p>
+              </div>
+            </a>
+            <a class="toc-entry" href="#ch8">
+              <div class="toc-page tabular">32</div>
+              <div>
+                <div class="toc-dept">CHAPTER VIII · 量子威胁与平滑演进</div>
+                <div class="toc-name">比特币拥有从容、有序升级的条件</div>
+                <p class="toc-sub">核武器类比、后量子升级四原则，与“恐慌式升级”的真正风险。</p>
+              </div>
+            </a>
+            <a class="toc-entry" href="#ch9">
+              <div class="toc-page tabular">38</div>
+              <div>
+                <div class="toc-dept">CHAPTER IX &amp; ARCHIVE · 终章仪表盘</div>
+                <div class="toc-name">比特币是安全的：100% 完整度档案与 7 条学术注释</div>
+                <p class="toc-sub">完整数据快照、数学公式推导、成本拆解与译者审慎注记。</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. CHAPTER I: ARMOR MECHANISM ==================== -->
+  <section class="spread spread-warm" id="ch1">
+    <div class="container-wide">
+      <div class="section-folio">
+        <span class="section-folio-tag">P.06 — P.11 · CHAPTER I</span>
+        <span>悬赏、晴雨表与预警灯塔</span>
+      </div>
+
+      <header class="feature-head">
+        <span class="kicker">CHAPTER I · THE THREE-LAYER SHIELD</span>
+        <h2 class="feature-title">中本聪的铠甲：<br />悬赏、晴雨表与预警灯塔</h2>
+        <p class="feature-deck">
+          这副暴露在聚光灯下的铠甲承担着三种层层递进的职能——没有令人目眩的悬赏，就没有值得信赖的读数；没有可信的读数，早期预警便无从谈起。
+        </p>
+      </header>
+
+      <figure class="art-figure">
+        <img src="assets/art/art_01_armor_beacon.jpg" alt="深绯红拱顶大厅中矗立的黑曜石与古金礼仪胸甲与星图哨塔" decoding="async" />
+        <figcaption class="art-caption">
+          <span><strong>视觉叙事 · 第一幕</strong> — 21,954 座公开哨塔环绕着从未被触碰的 110 万枚创世区块财富</span>
+          <span class="tabular">INTACT: 21,954 / 21,954</span>
+        </figcaption>
+      </figure>
+
+      <div class="article-grid">
+        <div class="article-body">
+          <figure class="pull-quote">
+            <blockquote>“正因为悬赏足够诱人，晴雨表的读数才值得信赖；也正因为晴雨表值得信赖，预警灯塔才具有意义。”</blockquote>
+            <figcaption>LAYERED SECURITY ARCHITECTURE · 三重信任闭环</figcaption>
+          </figure>
+
+          <!-- Interactive Component 1 + Custom SVG #1: Three-Layer Security Cascade Diagram -->
+          <div class="viz-card">
+            <div class="viz-head">
+              <h3 class="viz-title">三层递进逻辑图谱 × 职能细读</h3>
+              <span class="viz-sub tabular">点击任意层级切换深度解读</span>
+            </div>
+
+            <div class="svg-frame">
+              <svg viewBox="0 0 520 130" width="100%" role="img" aria-label="中本聪铠甲三层递进逻辑图：500亿美元悬赏推导出100%可信晴雨表，再推导出早期预警灯塔">
+                <!-- Connector Arrows -->
+                <path d="M 164 65 L 184 65" stroke="#B6691B" stroke-width="2.5" stroke-linecap="round" />
+                <polygon points="184,59 194,65 184,71" fill="#B6691B" />
+                <path d="M 332 65 L 352 65" stroke="#B6691B" stroke-width="2.5" stroke-linecap="round" />
+                <polygon points="352,59 362,65 352,71" fill="#B6691B" />
+                <!-- Node 1: Bounty -->
+                <g class="svg-node-clickable" data-pillar-target="bounty" role="button" tabindex="0" aria-label="查看01·500亿美元悬赏">
+                  <rect id="svgNodeBounty" x="10" y="16" width="152" height="98" rx="10" fill="#882216" stroke="#E59235" stroke-width="2" />
+                  <text x="86" y="42" fill="#F4B15B" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">01 · BOUNTY</text>
+                  <text x="86" y="68" fill="#FAF3E8" font-size="16" font-weight="700" text-anchor="middle" font-family="Noto Serif SC, serif">500 亿美元悬赏</text>
+                  <text x="86" y="92" fill="#E6D8C5" font-size="12" text-anchor="middle" font-family="Noto Sans SC, sans-serif">50 BTC × 21,954 钥</text>
+                </g>
+                <!-- Node 2: Barometer -->
+                <g class="svg-node-clickable" data-pillar-target="barometer" role="button" tabindex="0" aria-label="查看02·100%安全晴雨表">
+                  <rect id="svgNodeBarometer" x="196" y="16" width="134" height="98" rx="10" fill="#221C19" stroke="#BFA98E" stroke-width="1.5" />
+                  <text x="263" y="42" fill="#F4B15B" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">02 · BAROMETER</text>
+                  <text x="263" y="68" fill="#FAF3E8" font-size="16" font-weight="700" text-anchor="middle" font-family="Noto Serif SC, serif">安全晴雨表</text>
+                  <text x="263" y="92" fill="#CBBBA7" font-size="12" text-anchor="middle" font-family="Noto Sans SC, sans-serif">0 枚被破 · 100%</text>
+                </g>
+                <!-- Node 3: Beacon -->
+                <g class="svg-node-clickable" data-pillar-target="beacon" role="button" tabindex="0" aria-label="查看03·早期预警灯塔">
+                  <rect id="svgNodeBeacon" x="364" y="16" width="146" height="98" rx="10" fill="#221C19" stroke="#BFA98E" stroke-width="1.5" />
+                  <text x="437" y="42" fill="#F4B15B" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">03 · BEACON</text>
+                  <text x="437" y="68" fill="#FAF3E8" font-size="16" font-weight="700" text-anchor="middle" font-family="Noto Serif SC, serif">早期预警灯塔</text>
+                  <text x="437" y="92" fill="#CBBBA7" font-size="12" text-anchor="middle" font-family="Noto Sans SC, sans-serif">先察异动 · 赢取时间</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="pillar-tabs" role="tablist" aria-label="中本聪铠甲三重职能">
+              <button type="button" class="pillar-tab active" data-pillar="bounty" role="tab" aria-selected="true">01 · 500 亿美元悬赏</button>
+              <button type="button" class="pillar-tab" data-pillar="barometer" role="tab" aria-selected="false">02 · 100% 安全晴雨表</button>
+              <button type="button" class="pillar-tab" data-pillar="beacon" role="tab" aria-selected="false">03 · 早期预警灯塔</button>
+            </div>
+            <div class="pillar-panel" id="pillarPanel">
+              <div class="pillar-panel-metric tabular">约 500 亿美元 · 110 万 BTC</div>
+              <h4>它是一笔史无前例的公开悬赏</h4>
+              <p>每个公钥都获得了 50 枚比特币的早期挖矿奖励，合计约 110 万枚比特币，按当前价格估算约值 500 亿美元<sup class="cite-sup">[2]</sup>。任何能推导出其中一个私钥的人，都能将这笔财富据为己有。它宛如密码学界的诺贝尔奖且附带天文奖金——既能名垂青史，又能一夜暴富。然而近 18 年来，无人成功领取哪怕一枚。</p>
+            </div>
+          </div>
+
+          <p>
+            这套设计的过人之处，在于它彻底剥离了“口头承诺”与“权威背书”。在传统金融或封闭软件世界里，安全往往依靠机构自证清白；而在比特币链上，21,954 个满载巨额财富的早期公钥常年敞开大门，让全世界的攻击者免费充当最苛刻的质检员。
+          </p>
+          <p>
+            只要这笔价值 500 亿美元的悬赏仍无人摘走，100% 的完整度读数就具备无可辩驳的公信力——且任何怀疑者都不必听信他人，只需运行节点即可亲自验证每一枚公钥的静默状态。
+          </p>
+
+          <h3 class="subhead">留给全人类的意外礼物</h3>
+          <p>
+            17 年多来，这些比特币几乎从未发生过转移。中本聪似乎将它们作为一份静默的礼物留给了全人类，从未打算花费，而对应的私钥也很可能早已遗失在历史的尘埃里。
+          </p>
+          <p>
+            然而，这份礼物的意义远远超出了经济价值。机缘巧合之下，这些始终未被动用的比特币为整个网络筑起了一套远程早期预警系统：倘若未来任何一笔创世财富突然异动，全世界就会第一时间将其视作铠甲上的一道划痕，并立即展开深入研究。
+          </p>
+        </div>
+
+        <aside class="marginalia">
+          <span class="marginalia-title">PATOSHI 快照档案</span>
+          <div class="marginalia-stat tabular">21,954</div>
+          <p style="margin:0 0 12px;">
+            依据 2026 年 12 月数据快照与塞尔吉奥·莱纳（<span class="latin">Sergio Lerner</span>）的“Patoshi”模式研究，早期疑似属于中本聪的挖矿区块约为 22,000 个，对应 21,954 个独立公开公钥<sup class="cite-sup">[1]</sup>。
+          </p>
+          <div style="padding-top:12px;border-top:1px dashed var(--paper-line);">
+            <strong style="color:var(--ink);">估值基准：</strong>110 万枚 BTC 按 2026 年 12 月中旬单价 44,000–47,000 美元测算，约合 500 亿美元<sup class="cite-sup">[2]</sup>。
+          </div>
+          <button type="button" class="note-jump-btn" data-open-note="1">查阅注释 [1][2] 原始依据 ↗</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. CHAPTERS II & III: CURVE & COSMIC ENERGY ==================== -->
+  <section class="spread" id="ch2">
+    <div class="container-wide">
+      <div class="section-folio">
+        <span class="section-folio-tag">P.12 — P.17 · CHAPTER II–III</span>
+        <span>椭圆曲线密码与宇宙级能源账</span>
+      </div>
+
+      <header class="feature-head">
+        <span class="kicker">CHAPTER II–III · MATH &amp; ENERGY BOUNDARY</span>
+        <h2 class="feature-title">没有人能轻易撬开椭圆曲线，<br />即便耗尽地球上所有的能源</h2>
+        <p class="feature-deck">
+          从 secp256k1 的庞大密钥空间到 Pollard's Rho 算法，即便把全人类 19 太瓦的能量全部投入破解单枚密钥，太阳也会在钥匙落下之前早已燃尽。
+        </p>
+      </header>
+
+      <figure class="art-figure">
+        <img src="assets/art/art_02_cosmic_energy.jpg" alt="黄铜浑仪与发光椭圆轨道悬浮在垂暮琥珀太阳前，下方是微小的观测台剪影" decoding="async" />
+        <figcaption class="art-caption">
+          <span><strong>视觉叙事 · 第二幕</strong> — 在 2<sup>128</sup> 次椭圆曲线运算面前，整颗星球的文明能耗显得微不足道</span>
+          <span class="tabular">200 亿年 &gt; 138 亿年宇宙年龄 &gt; 50 亿年太阳余寿</span>
+        </figcaption>
+      </figure>
+
+      <div class="article-grid">
+        <div class="article-body">
+          <h3 class="subhead">二、椭圆曲线上的数学捷径，依然是天文数字</h3>
+          <p>
+            比特币的密钥建立在一条名为 <strong>secp256k1</strong> 的椭圆曲线之上。私钥本质上是取值范围约为 <strong>2<sup>256</sup></strong>（约 1.158 × 10<sup>77</sup>）的一个巨数。
+          </p>
+          <p>
+            目前数学界已知最有效的经典攻击捷径，是<strong>波拉德 Rho 算法（<span class="latin">Pollard's rho</span>）</strong>。这种算法专门针对已经在区块链上公开暴露的公钥——而中本聪的 21,954 个公钥，恰恰全部处于这种暴露状态。
+          </p>
+
+          <div class="formula-strip">
+            <div>
+              <div class="formula-math tabular">2<sup>128</sup> ≈ 3.4 × 10<sup>38</sup>（取负优化均值 ≈ 3.0 × 10<sup>38</sup> 次）</div>
+              <div class="formula-desc">Pollard's Rho 将单密钥破解计算量从 2<sup>256</sup> 压缩至平方根量级，仍需约三百亿亿亿亿次椭圆曲线运算<sup class="cite-sup">[3]</sup></div>
+            </div>
+          </div>
+
+          <p>
+            这才是真正决定胜负的数字。从现在开始，我们将尽可能赋予攻击者一切有利条件。物理学家喜欢用三句冷峻的话概括热力学定律：
+          </p>
+
+          <div class="laws-grid">
+            <div class="law-card">
+              <div class="law-num">FIRST LAW · 能量守恒</div>
+              <p class="law-text">你不可能赢。</p>
+              <p class="law-sub">能量无法凭空产生，算力必由电力支撑。</p>
+            </div>
+            <div class="law-card">
+              <div class="law-num">SECOND LAW · 熵增定律</div>
+              <p class="law-text">你不可能不输不赢。</p>
+              <p class="law-sub">信息擦除必然产热，效率终有能耗下限。</p>
+            </div>
+            <div class="law-card">
+              <div class="law-num">THIRD LAW · 绝对零度</div>
+              <p class="law-text">你不可能退出这场游戏。</p>
+              <p class="law-sub">降温无法绕开热力学对计算速度的封顶。</p>
+            </div>
+          </div>
+
+          <p>
+            使用经典计算机的攻击者将同时撞上三个硬限制：<strong>算力不够强，计算效率不够高，计算速度不够快。</strong>
+          </p>
+
+          <h3 class="subhead">三、耗尽地球能源，也追不上太阳熄灭的倒计时</h3>
+          <p>
+            所谓“强大”，指的是能够投入的原始能源。想象一座功率高达 <strong>100 兆瓦</strong> 的超级数据中心，里面装满约 25 万块当今最先进的 400 瓦顶级 GPU，全部运行针对此类攻击最快的公开程序，甚至不计任何冷却系统耗电<sup class="cite-sup">[4]</sup>。
+          </p>
+          <p>
+            即便采用对攻击者极其有利的估算，这座数据中心每秒也只能执行大约 <strong>2,500 万亿次</strong>（2.5 × 10<sup>15</sup> 次）椭圆曲线运算。破解单个比特币密钥，仍需耗时 <strong>约 4 千万亿年</strong>。
+          </p>
+          <p>
+            倘若我们把全人类约 <strong>19 太瓦</strong> 的全部一次能源产出<sup class="cite-sup">[5]</sup>（相当于 19 万座上述数据中心）孤注一掷投入破解中本聪的仅仅一个密钥，耗时依然高达 <strong>约 200 亿年</strong>。
+          </p>
+
+          <!-- Interactive Component 2 + Custom SVG #2: True Logarithmic Cosmic Time Scale -->
+          <div class="viz-card">
+            <div class="viz-head">
+              <div>
+                <h3 class="viz-title">宇宙时间尺度真实对数图谱（10<sup>9</sup> → 10<sup>16</sup> 年）</h3>
+                <span class="viz-sub">基于以 10 为底的对数刻度轴精确绘制，切换查看太阳余寿倍数</span>
+              </div>
+              <div class="scenario-btns" style="margin:0;">
+                <button type="button" class="scenario-btn active" data-scale-mode="log">年份标注</button>
+                <button type="button" class="scenario-btn" data-scale-mode="sun">太阳余寿倍数</button>
+              </div>
+            </div>
+
+            <div class="svg-frame" style="margin-bottom:0;">
+              <svg id="cosmicSvg" viewBox="0 0 520 250" width="100%" role="img" aria-label="对数坐标轴对比：太阳余寿50亿年、宇宙年龄138亿年、全人类19太瓦200亿年、单座100兆瓦4千万亿年">
+                <!-- Log10 Grid Lines: 10^9 (x=150) to 10^16 (x=485) -> 47.85px per decade -->
+                <line x1="150" y1="22" x2="150" y2="210" stroke="rgba(108,94,83,0.28)" stroke-dasharray="3 3" />
+                <line x1="246" y1="22" x2="246" y2="210" stroke="rgba(108,94,83,0.28)" stroke-dasharray="3 3" />
+                <line x1="341" y1="22" x2="341" y2="210" stroke="rgba(108,94,83,0.28)" stroke-dasharray="3 3" />
+                <line x1="437" y1="22" x2="437" y2="210" stroke="rgba(108,94,83,0.28)" stroke-dasharray="3 3" />
+                <line x1="485" y1="22" x2="485" y2="210" stroke="rgba(108,94,83,0.28)" stroke-dasharray="3 3" />
+
+                <!-- Row 1: Sun Remaining Life 5e9 -> log10 = 9.70 -> exact width = 0.70*47.85 = 33.5 -->
+                <text x="10" y="47" fill="var(--ink)" font-size="13" font-weight="600" font-family="Noto Sans SC, sans-serif">太阳剩余寿命</text>
+                <rect x="150" y="32" width="33.5" height="22" rx="5" fill="#3B5B4A" />
+                <text class="cosmic-lbl" x="192" y="48" fill="var(--ink)" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace" data-log="50 亿年" data-sun="1.0× 太阳余寿">50 亿年</text>
+
+                <!-- Row 2: Universe Age 1.38e10 -> log10 = 10.14 -> exact width = 1.14*47.85 = 54.5 -->
+                <text x="10" y="96" fill="var(--ink)" font-size="13" font-weight="600" font-family="Noto Sans SC, sans-serif">宇宙目前年龄</text>
+                <rect x="150" y="81" width="54.5" height="22" rx="5" fill="#B6691B" />
+                <text class="cosmic-lbl" x="213" y="97" fill="var(--ink)" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace" data-log="138 亿年" data-sun="2.76× 太阳余寿">138 亿年</text>
+
+                <!-- Row 3: All Humanity 19 TW -> 2e10 -> log10 = 10.30 -> exact width = 1.30*47.85 = 62.2 -->
+                <text x="10" y="145" fill="var(--ink)" font-size="13" font-weight="600" font-family="Noto Sans SC, sans-serif">全人类 19 太瓦</text>
+                <rect x="150" y="130" width="62.2" height="22" rx="5" fill="#E59235" />
+                <text class="cosmic-lbl" x="221" y="146" fill="var(--ink)" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace" data-log="约 200 亿年" data-sun="4.0× 太阳余寿">约 200 亿年</text>
+
+                <!-- Row 4: Single 100 MW DC -> 4e15 -> log10 = 15.60 -> exact width = 6.60*47.85 = 315.8 -->
+                <text x="10" y="194" fill="var(--ink)" font-size="13" font-weight="600" font-family="Noto Sans SC, sans-serif">单座 100 兆瓦</text>
+                <rect x="150" y="179" width="315.8" height="22" rx="5" fill="#882216" />
+                <text class="cosmic-lbl" x="457" y="195" fill="#FAF3E8" font-size="12.5" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace" data-log="约 4 千万亿年" data-sun="80 万× 太阳余寿">约 4 千万亿年</text>
+
+                <!-- Axis & Decade Labels -->
+                <line x1="150" y1="210" x2="495" y2="210" stroke="var(--ink-muted)" stroke-width="1.2" />
+                <text x="150" y="232" fill="var(--ink-muted)" font-size="12" text-anchor="middle" font-family="JetBrains Mono, monospace">10⁹年</text>
+                <text x="246" y="232" fill="var(--ink-muted)" font-size="12" text-anchor="middle" font-family="JetBrains Mono, monospace">10¹¹年</text>
+                <text x="341" y="232" fill="var(--ink-muted)" font-size="12" text-anchor="middle" font-family="JetBrains Mono, monospace">10¹³年</text>
+                <text x="437" y="232" fill="var(--ink-muted)" font-size="12" text-anchor="middle" font-family="JetBrains Mono, monospace">10¹⁵年</text>
+                <text x="485" y="232" fill="var(--ink-muted)" font-size="12" text-anchor="middle" font-family="JetBrains Mono, monospace">10¹⁶年</text>
+              </svg>
+            </div>
+          </div>
+
+          <p>
+            结论简洁得近乎诗意：即使我们将整个人类文明的能源产出悉数倾注于中本聪的某一个密钥，太阳也会在这个密钥被攻破之前很久，就早已燃烧殆尽。
+          </p>
+        </div>
+
+        <aside class="marginalia">
+          <span class="marginalia-title">宽松假设核查清单</span>
+          <p style="margin:0 0 10px;">本文给攻击者开了两张“物理外挂”：</p>
+          <p style="margin:0 0 10px;">
+            <strong>① 零冷却功耗：</strong>100 兆瓦全数喂给 25 万块 400 瓦顶级 GPU，相当于每焦耳能源执行 2,500 万次运算<sup class="cite-sup">[4]</sup>。
+          </p>
+          <p style="margin:0;">
+            <strong>② 19 太瓦全文明动员：</strong>等同于全球一次能源消费总功率<sup class="cite-sup">[5]</sup>停摆工业与民生，只为破解 50 枚比特币。
+          </p>
+          <button type="button" class="note-jump-btn" data-open-note="3">查阅注释 [3][4][5] 算力参数 ↗</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. DARK SPREAD: CHAPTERS IV, V & VI ==================== -->
+  <section class="spread spread-dark" id="ch4">
+    <div class="container-wide">
+      <div class="section-folio">
+        <span class="section-folio-tag">P.18 — P.25 · DARK SPREAD · CHAPTER IV–VI</span>
+        <span>52 次效率翻倍、兰道尔热力学红墙与穷举之荒谬</span>
+      </div>
+
+      <header class="feature-head">
+        <span class="kicker">THERMODYNAMIC CEILING · 暗夜物理壁垒</span>
+        <h2 class="feature-title">芯片效率撞上热力学红墙：<br />为什么“更快”永远到不了终点</h2>
+        <p class="feature-deck">
+          即便芯片能效沿着摩尔定律一路狂奔，在约第 44 次翻倍时，它就会一头撞上 1961 年兰道尔写下的宇宙速度上限——而真正的“椭圆曲线地平线”，还远在红墙之外的约 270 倍速处。
+        </p>
+      </header>
+
+      <figure class="art-figure">
+        <img src="assets/art/art_03_landauer_wall.jpg" alt="金色齿轮与计算光流自左向右撞击右侧炽热玄武岩热力学高墙并化作余烬" decoding="async" />
+        <figcaption class="art-caption">
+          <span><strong>视觉叙事 · 第三幕</strong> — 约 44 次翻倍抵达兰道尔玄武岩壁垒，距 52 次翻倍地平线仍差约 270 倍</span>
+          <span class="tabular">E<sub>min</sub> = kT ln 2 ≈ 2.9 × 10<sup>-21</sup> J</span>
+        </figcaption>
+      </figure>
+
+      <div class="article-grid">
+        <div class="article-body">
+          <h3 class="subhead">四、52 次效率翻倍，才能触及“椭圆曲线地平线”</h3>
+          <p>
+            既然堆能源行不通，攻击者只剩第二条路：把芯片做得更“聪明”，也就是不断榨干每一焦耳能源所能换取的算力。几十年来，数学界始终没有发现更有效的经典破解捷径，因此制造更先进的芯片成了唯一出路。
+          </p>
+          <p>
+            假设数据中心功率恒定在 100 兆瓦，同时芯片的每焦耳运算效率不断翻倍。我们把<strong>单座数据中心能够在一年内破解一个公钥的临界点</strong>，称为<strong>椭圆曲线地平线（<span class="latin">Elliptic Horizon</span>）</strong>。要抵达这一临界点，需要经历大约 <strong>52 次效率翻倍</strong>——相当于把计算效率提升至当今硬件的 <strong>约 4 千万亿倍</strong>。
+          </p>
+
+          <div class="editorial-table-wrap">
+            <table class="editorial-table">
+              <thead>
+                <tr>
+                  <th>效率翻倍次数</th>
+                  <th>相较当前硬件效率</th>
+                  <th>单座 100MW 破解耗时</th>
+                  <th>物理阶段</th>
+                </tr>
+              </thead>
+              <tbody class="tabular">
+                <tr><td data-label="效率翻倍">10 次</td><td data-label="相较当前">约 1,000 倍</td><td data-label="破解耗时">约 3.7 万亿年</td><td data-label="物理阶段">经典硅基演进</td></tr>
+                <tr><td data-label="效率翻倍">20 次</td><td data-label="相较当前">约 100 万倍</td><td data-label="破解耗时">约 36 亿年</td><td data-label="物理阶段">经典硅基演进</td></tr>
+                <tr><td data-label="效率翻倍">30 次</td><td data-label="相较当前">约 10 亿倍</td><td data-label="破解耗时">约 360 万年</td><td data-label="物理阶段">极限架构设想</td></tr>
+                <tr><td data-label="效率翻倍">40 次</td><td data-label="相较当前">约 1 万亿倍</td><td data-label="破解耗时">约 3,500 年</td><td data-label="物理阶段">逼近物理边界</td></tr>
+                <tr class="row-highlight"><td data-label="效率翻倍">约 44 次（兰道尔极限）</td><td data-label="相较当前">约 14 万亿倍</td><td data-label="破解耗时">约 270 年</td><td data-label="物理阶段">热力学速度封顶</td></tr>
+                <tr><td data-label="效率翻倍">约 52 次（椭圆曲线地平线）</td><td data-label="相较当前">约 4 千万亿倍</td><td data-label="破解耗时">约 1 年</td><td data-label="物理阶段">红墙之外 · 不可达</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="subhead">五、宇宙为任何固定功率都设下了速度上限</h3>
+          <p>
+            再经历几次效率翻倍，技术演进就会迎面撞上一堵由热力学定律砌成的绝壁。所有传统不可逆计算机在运行中都必须擦除信息，而擦除信息必然消耗能量并释放热量。
+          </p>
+          <p>
+            1961 年，物理学家罗尔夫·兰道尔（<span class="latin">Rolf Landauer</span>）证明：在室温（300 开尔文）条件下，擦除仅仅一个比特的信息，至少需要释放约 <strong>2.9 × 10<sup>-21</sup> 焦耳</strong> 的热量<sup class="cite-sup">[6]</sup>。这就是计算面临的热力学壁垒。
+          </p>
+
+          <div class="formula-strip">
+            <div>
+              <div class="formula-math tabular">E<sub>min</sub> = kT ln 2 ≈ 2.9 × 10<sup>-21</sup> J/bit → 100MW 上限 ≈ 3.5 × 10<sup>28</sup> ops/s</div>
+              <div class="formula-desc">即使宽松假设每次椭圆曲线运算只擦除 1 比特（实际需数千比特），约第 44 次翻倍即触及上限<sup class="cite-sup">[6]</sup></div>
+            </div>
+          </div>
+
+          <!-- Interactive Component 3 + Custom SVG #3: Continuous Physics Landauer Sandbox -->
+          <div class="sandbox-card" id="landauerSandbox">
+            <div class="viz-head">
+              <div>
+                <h3 class="viz-title">互动推演沙盘：效率翻倍路线 × 兰道尔热力学红墙</h3>
+                <span class="viz-sub">基于连续物理公式实时演算，拖动滑块观察撞墙临界点</span>
+              </div>
+              <span class="status-badge badge-wall" id="sandboxStatusBadge">约 44 次 · 撞上兰道尔红墙</span>
+            </div>
+
+            <div class="sandbox-presets">
+              <button type="button" class="preset-btn" data-doubling="0">当今 0 次</button>
+              <button type="button" class="preset-btn" data-doubling="20">20 次</button>
+              <button type="button" class="preset-btn" data-doubling="40">40 次</button>
+              <button type="button" class="preset-btn active" data-doubling="43.67">约 44 次 · 红墙</button>
+              <button type="button" class="preset-btn" data-doubling="51.76">约 52 次 · 地平线</button>
+            </div>
+
+            <div class="slider-control">
+              <div class="slider-labels tabular">
+                <span>芯片能效翻倍次数：<strong id="sliderValLabel" style="color:var(--amber-bright);">约 44 次（43.7）</strong></span>
+                <span>0 次 → 51.8 次（地平线）</span>
+              </div>
+              <input type="range" id="doublingSlider" class="slider-input" min="0" max="51.76" step="0.01" value="43.67" aria-label="芯片效率翻倍次数滑块" />
+            </div>
+
+            <div class="sandbox-readout-grid tabular">
+              <div class="readout-box">
+                <div class="readout-label">相较当前硬件能效</div>
+                <div class="readout-val" id="readoutFactor">约 14.0 万亿倍</div>
+              </div>
+              <div class="readout-box">
+                <div class="readout-label">单座 100MW 破解耗时</div>
+                <div class="readout-val" id="readoutTime">约 272 年</div>
+              </div>
+              <div class="readout-box">
+                <div class="readout-label">相对兰道尔速度上限</div>
+                <div class="readout-val" id="readoutWallRatio">1.0× 极限封顶</div>
+              </div>
+            </div>
+
+            <div class="svg-frame" style="margin-bottom:0;">
+              <!-- Exact coordinate system: x(d) = 44 + (d / 51.76) * 430 -> d=0:44, d=20:210.2, d=40:376.3, d=43.67:406.8, d=51.76:474.0 -->
+              <svg id="landauerSvg" viewBox="0 0 520 225" width="100%" role="img" aria-label="效率提升路线与兰道尔热力学红墙精确坐标示意图">
+                <defs>
+                  <linearGradient id="wallGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#D4422C" stop-opacity="0.34" />
+                    <stop offset="100%" stop-color="#D4422C" stop-opacity="0.08" />
+                  </linearGradient>
+                  <linearGradient id="pathGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#567B67" />
+                    <stop offset="80%" stop-color="#E59235" />
+                    <stop offset="100%" stop-color="#E04832" />
+                  </linearGradient>
+                </defs>
+                <!-- Forbidden Thermodynamic Zone past d=43.67 (x=406.8) -->
+                <rect x="406.8" y="28" width="98" height="148" fill="url(#wallGrad)" rx="4" />
+                <line x1="406.8" y1="24" x2="406.8" y2="180" stroke="#E04832" stroke-width="2.5" stroke-dasharray="6 4" />
+                <!-- Horizon Line at d=51.76 (x=474.0) -->
+                <line x1="474.0" y1="40" x2="474.0" y2="180" stroke="#F4B15B" stroke-width="1.6" stroke-dasharray="3 3" opacity="0.9" />
+                <!-- Axes -->
+                <line x1="44" y1="176" x2="505" y2="176" stroke="rgba(244,236,224,0.3)" stroke-width="1.2" />
+                <line x1="44" y1="28" x2="44" y2="176" stroke="rgba(244,236,224,0.3)" stroke-width="1.2" />
+                <!-- Continuous Trajectory y(d) = 162 - (d / 51.76) * 116 -->
+                <path d="M 44 162 L 474 46" fill="none" stroke="url(#pathGrad)" stroke-width="3.8" stroke-linecap="round" />
+                <!-- Exact Milestone Nodes -->
+                <circle cx="44" cy="162" r="4.5" fill="#567B67" />
+                <circle cx="210.2" cy="117.2" r="4.5" fill="#E59235" />
+                <circle cx="376.3" cy="72.4" r="4.5" fill="#E59235" />
+                <circle cx="406.8" cy="64.1" r="5.5" fill="#E04832" />
+                <circle cx="474.0" cy="46.0" r="5.5" fill="#F4B15B" />
+                <!-- Active Synced Marker -->
+                <circle id="svgActiveGlow" cx="406.8" cy="64.1" r="14" fill="#F4B15B" opacity="0.26" />
+                <circle id="svgActiveDot" cx="406.8" cy="64.1" r="7" fill="#FFF8EE" stroke="#E04832" stroke-width="2.5" />
+                <!-- High-Legibility Labels: Forbidden Zone label placed safely at y=154 (zero overlap with dot!) -->
+                <text x="54" y="44" fill="#DDD0C0" font-size="13.5" font-weight="600" font-family="Noto Sans SC, sans-serif">效率提升路线（能效 ↑）</text>
+                <text x="456" y="156" fill="#FFB3A7" font-size="13" font-weight="700" text-anchor="middle" font-family="Noto Sans SC, sans-serif">热力学禁区</text>
+                <text x="44" y="200" fill="#CBBBA7" font-size="13" text-anchor="middle" font-family="JetBrains Mono, monospace">0次</text>
+                <text x="210" y="200" fill="#CBBBA7" font-size="13" text-anchor="middle" font-family="JetBrains Mono, monospace">20次</text>
+                <text x="394" y="200" fill="#FFB3A7" font-size="13" text-anchor="middle" font-weight="700" font-family="JetBrains Mono, monospace">44次·红墙</text>
+                <text x="476" y="200" fill="#F4B15B" font-size="13" text-anchor="middle" font-weight="700" font-family="JetBrains Mono, monospace">52次</text>
+              </svg>
+            </div>
+            <p class="sandbox-note" id="sandboxNote">
+              已精确抵达兰道尔热力学极限（约 44 次翻倍）：即便是一台贴着物理边界运转的完美 100 兆瓦机器，破解一个密钥仍需约 270 年；要在一年内完成破解，其速度必须达到热力学定律上限的约 270 倍。
+            </p>
+          </div>
+
+          <p>
+            关键在于：<strong>椭圆曲线地平线位于这个速度上限之外。</strong>即使是一台完美的机器，恰好运行在兰道尔极限之上，也仍然需要大约 <strong>270 年</strong> 才能破解一个密钥。如果想在一年之内完成破解，它的运行速度就必须达到热力学定律所允许速度的约 270 倍。经典计算机的速度不够快，而且永远也不会足够快。
+          </p>
+          <p>
+            降温同样无法提供逃脱这一限制的途径。在更低的温度下擦除信息，确实能够降低每次擦除的能量成本，但制冷设备随后又必须消耗能量，将这些热量排放回室温环境中。
+          </p>
+
+          <h3 class="subhead">六、你也不可能靠猜测来破解密钥</h3>
+          <p>
+            如果攻击者放弃一切数学捷径，转而直接暴力猜测私钥，情况就会彻底滑向荒谬：即使全程在兰道尔物理极限下运行，仅仅遍历所有可能的 2<sup>256</sup> 个私钥，所需消耗的能量也相当于<strong>太阳在整个生命周期内释放总能量的近 3 万亿倍</strong>。
+          </p>
+
+          <!-- Custom SVG #4: Brute-Force Energy Ladder (Chapter 6 visual anchor) -->
+          <div class="viz-card" style="margin-bottom:0;">
+            <div class="viz-head">
+              <div>
+                <h3 class="viz-title">暴力遍历 2<sup>256</sup> 私钥的热力学能耗账</h3>
+                <span class="viz-sub">即便在兰道尔极限（零冗余热损）下，能量缺口依然跨越十二个数量级</span>
+              </div>
+            </div>
+            <div class="svg-frame" style="margin-bottom:0;">
+              <svg id="bruteForceSvg" viewBox="0 0 520 140" width="100%" role="img" aria-label="太阳全生命周期总能量与遍历2的256次方密钥所需能量近3万亿倍的悬殊对比">
+                <rect x="10" y="18" width="184" height="96" rx="10" fill="rgba(229,146,53,0.14)" stroke="#E59235" stroke-width="1.5" />
+                <text x="102" y="45" fill="#F4B15B" font-size="12.5" font-weight="700" text-anchor="middle" font-family="Noto Sans SC, sans-serif">太阳全生命周期总能量</text>
+                <text x="102" y="77" fill="#FAF3E8" font-size="20" font-weight="900" text-anchor="middle" font-family="Playfair Display, Noto Serif SC, serif">1 × 恒星一生</text>
+                <text x="102" y="99" fill="#CBBBA7" font-size="11.5" text-anchor="middle" font-family="Noto Sans SC, sans-serif">约 100 亿年核聚变总辐射</text>
+
+                <!-- 102px clean center channel (x = 194..296, center = 245) -->
+                <text x="245" y="57" fill="#FFB3A7" font-size="13.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">× 3万亿</text>
+                <line x1="210" y1="73" x2="272" y2="73" stroke="#E59235" stroke-width="2.2" stroke-linecap="round" />
+                <polygon points="271,67 283,73 271,79" fill="#E59235" />
+                <text x="245" y="94" fill="#CBBBA7" font-size="11" text-anchor="middle" font-family="Noto Sans SC, sans-serif">12 个数量级鸿沟</text>
+
+                <rect x="296" y="18" width="214" height="96" rx="10" fill="rgba(136,34,22,0.42)" stroke="#E04832" stroke-width="2" />
+                <text x="403" y="45" fill="#FFB3A7" font-size="12.5" font-weight="700" text-anchor="middle" font-family="Noto Sans SC, sans-serif">兰道尔极限下遍历全部私钥</text>
+                <text x="403" y="77" fill="#FFF8EE" font-size="20" font-weight="900" text-anchor="middle" font-family="Playfair Display, Noto Serif SC, serif">近 3 万亿颗太阳</text>
+                <text x="403" y="99" fill="#E6D8C5" font-size="11.5" text-anchor="middle" font-family="Noto Sans SC, sans-serif">相当于榨干 10 个银河系恒星</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <aside class="marginalia">
+          <span class="marginalia-title">为什么降温救不了攻击者？</span>
+          <p style="margin:0 0 12px;">
+            兰道尔公式 <code>E<sub>min</sub> = kT ln 2</code> 中的温度 <code>T</code> 降低时，局部擦除能耗确实减少；但制冷机把热量排回 300 K 室温所消耗的功，恰好抵消了低温省下的能量。
+          </p>
+          <div style="padding-top:12px;border-top:1px dashed rgba(244,236,224,0.16);">
+            <strong style="color:var(--amber-bright);">兰道尔速度封顶：</strong>100 MW 设施每秒上限 ≈ 3.5 × 10<sup>28</sup> 次运算<sup class="cite-sup">[6]</sup>。
+          </div>
+          <button type="button" class="note-jump-btn" data-open-note="6">查阅注释 [6] 兰道尔公式推导 ↗</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. CHAPTER VII: A SCRATCH & ECONOMIC LEDGER ==================== -->
+  <section class="spread" id="ch7">
+    <div class="container-wide">
+      <div class="section-folio">
+        <span class="section-folio-tag">P.26 — P.31 · CHAPTER VII</span>
+        <span>一道划痕、3.5 亿美元经济账与 99.995% 完整度</span>
+      </div>
+
+      <header class="feature-head">
+        <span class="kicker">CHAPTER VII · A SCRATCH ON THE HEAT SHIELD</span>
+        <h2 class="feature-title">破解一个密钥，<br />只会在铠甲上留下一道划痕</h2>
+        <p class="feature-deck">
+          即便未来出现全新的数学或计算奇迹，让单座数据中心奇迹般站上“椭圆曲线地平线”，迎接攻击者的也是一笔血亏 150 倍的经济账，以及依然高达 99.995% 的完整坚盾。
+        </p>
+      </header>
+
+      <figure class="art-figure">
+        <img src="assets/art/art_04_scratch_upgrade.jpg" alt="黑金锻造盾牌上仅有一道发丝般纤细的微光划痕，旁放黄铜圆规与羊皮纸卷" decoding="async" />
+        <figcaption class="art-caption">
+          <span><strong>视觉叙事 · 第四幕</strong> — 21,954 个独立密钥像航天器的隔热瓦，单一密钥受损绝不等于系统崩塌</span>
+          <span class="tabular">21,953 / 21,954 = 99.995%</span>
+        </figcaption>
+      </figure>
+
+      <div class="article-grid">
+        <div class="article-body">
+          <p>
+            要破解中本聪的铠甲，必须出现某种真正全新的事物：针对 secp256k1 这条特定椭圆曲线的数学突破，或者一种完全不同类型的计算机器。
+          </p>
+          <p>
+            即便如此，这副铠甲依然具备类似航天器<strong>隔热防护罩</strong>的特性：局部受损，绝不会立即导致整体失效。
+          </p>
+          <p>
+            想象一座 100 兆瓦数据中心成功抵达了椭圆曲线地平线。它运行整整一年，包括芯片、建筑和电力在内的总成本约为 <strong>3.5 亿美元</strong>，相当于近 <strong>8,000 枚比特币</strong>；而破解一个密钥所能获得的奖励，仅仅是 <strong>50 枚比特币</strong><sup class="cite-sup">[7]</sup>。
+          </p>
+
+          <!-- Interactive Component 4: Economic Ledger & Interactive 200-Cell Armor Matrix -->
+          <div class="viz-card">
+            <div class="viz-head">
+              <div>
+                <h3 class="viz-title">破解单个中本聪密钥的经济账 × 铠甲划痕模拟</h3>
+                <span class="viz-sub tabular">点击任意绿色方块或下方按钮，模拟“1 枚被破”对整副铠甲的影响</span>
+              </div>
+            </div>
+            <div class="ledger-grid">
+              <div class="ledger-card">
+                <div>
+                  <span class="kicker" style="margin-bottom:4px;">ANNUAL ATTACK COST · 年度破解成本</span>
+                  <div style="font-family:var(--font-serif-cn);font-size:1.12rem;font-weight:700;margin-bottom:4px;">约 3.4 亿 — 3.5 亿美元 / 年</div>
+                  <div class="cost-bar-stack" aria-label="年度成本构成比例条">
+                    <div class="cost-seg-gpu" title="芯片及服务器 约1.9亿美元"></div>
+                    <div class="cost-seg-bldg" title="建筑及维护 约1亿美元"></div>
+                    <div class="cost-seg-pwr" title="电力消耗 约5,000万美元"></div>
+                  </div>
+                  <div class="cost-legend tabular">
+                    <div class="cost-legend-row"><span><span class="dot-swatch" style="background:var(--crimson);"></span>芯片服务器（25万 GPU · 4年摊销）</span><strong>约 1.9 亿美元</strong></div>
+                    <div class="cost-legend-row"><span><span class="dot-swatch" style="background:var(--amber-dim);"></span>建筑与维护（10亿美元 · 15年摊销）</span><strong>约 1.0 亿美元</strong></div>
+                    <div class="cost-legend-row"><span><span class="dot-swatch" style="background:var(--sage);"></span>年度电费（87.7万 MWh × $50–60）</span><strong>约 5,000 万美元</strong></div>
+                  </div>
+                </div>
+                <div class="ratio-compare tabular">
+                  <div>
+                    <div style="font-size:0.72rem;color:var(--cream-muted);">破解成本</div>
+                    <div class="ratio-num">≈ 8,000 BTC</div>
+                  </div>
+                  <div class="ratio-vs">成本为收益的<br /><strong style="color:#FFB3A7;font-size:0.9rem;">约 150 倍</strong></div>
+                  <div>
+                    <div style="font-size:0.72rem;color:var(--cream-muted);">单钥收益</div>
+                    <div class="ratio-num" style="color:#A6DFC0;">50 BTC</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ledger-card">
+                <div>
+                  <span class="kicker" style="margin-bottom:4px;">ARMOR INTEGRITY · 21,954 公钥矩阵示意</span>
+                  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;">
+                    <span id="integrityPctDisplay" class="integrity-pct tabular">100%</span>
+                    <span id="integrityStatusLabel" class="tabular" style="font-size:0.82rem;color:var(--ink-muted);">21,954 / 21,954 完好</span>
+                  </div>
+                  <div class="armor-matrix" id="armorMatrix" role="group" aria-label="200格铠甲完整度交互矩阵"></div>
+                  <p class="matrix-caption">比例注记：每格代表约 110 枚公钥，红点为单钥受损放大示意（点击任意格可定位划痕）</p>
+                  <p id="scratchExplain" style="font-size:0.84rem;color:var(--ink-muted);margin:0 0 14px;line-height:1.6;">
+                    当前真实状态：近 18 年公开挑战下，21,954 个公钥无一被破，完整度保持 100%。
+                  </p>
+                </div>
+                <button type="button" class="btn-primary-mag" id="scratchToggleBtn" style="width:100%;">
+                  模拟假设：1 枚密钥被攻破 →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <p>
+            成本约为收益的 <strong>150 倍</strong>——即使在技术上能够实现，这种攻击在经济上也毫无意义。更况且，如果采用租赁数据中心 GPU 的方式，年度成本将远远超过 10 亿美元<sup class="cite-sup">[7]</sup>。
+          </p>
+
+          <figure class="pull-quote">
+            <blockquote>“一次飞行事故不会终结整个航空业，一次银行抢劫也不会终结整个银行业。它只是出现了一道划痕，而没有被击穿。”</blockquote>
+            <figcaption>99.995% INTEGRITY · 隔热防护罩的韧性</figcaption>
+          </figure>
+
+          <p>
+            在 21,954 个密钥中即便有 1 个被破解，铠甲的完整度依然高达 <strong>99.995%</strong>。我们会冷静地研究这道划痕，并借此进一步强化比特币的保管、交易和转移方式。
+          </p>
+        </div>
+
+        <aside class="marginalia">
+          <span class="marginalia-title">经济账核算注记</span>
+          <div class="marginalia-stat tabular">150×</div>
+          <p style="margin:0 0 10px;">
+            将年度总成本取整为 3.5 亿美元，按 2026 年 12 月 18 日每枚比特币 44,442 美元计价，约合 7,900–8,000 枚比特币<sup class="cite-sup">[7]</sup>。
+          </p>
+          <p style="margin:0;">
+            用近 8,000 枚比特币的投入去抢 50 枚比特币，且瞬间触发全网警报——这是经济学意义上的自毁行为。
+          </p>
+          <button type="button" class="note-jump-btn" data-open-note="7">查阅注释 [7] 成本拆解明细 ↗</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. CHAPTER VIII: QUANTUM & CALM UPGRADE ==================== -->
+  <section class="spread spread-warm" id="ch8">
+    <div class="container-wide">
+      <div class="section-folio">
+        <span class="section-folio-tag">P.32 — P.37 · CHAPTER VIII</span>
+        <span>量子现实、预警窗口与后量子升级四原则</span>
+      </div>
+
+      <header class="feature-head">
+        <span class="kicker">CHAPTER VIII · CALM EVOLUTION OVER PANIC</span>
+        <h2 class="feature-title">比特币拥有从容、有序地<br />进行技术升级的条件</h2>
+        <p class="feature-deck">
+          升级密码学协议，远比造出并驱动一台能破解椭圆曲线的容错量子计算机容易得多。真正危险的，从来不是慢一步，而是出于恐慌的仓促行动。
+        </p>
+      </header>
+
+      <div class="article-grid">
+        <div class="article-body">
+          <p>
+            理论上，一台规模足够大、运行足够可靠的量子计算机，能够解决比特币数字签名背后的数学难题。但现实是：这样的机器目前并不存在，也没有任何人公开展示过利用量子计算机从真实的比特币公钥中推导出对应的私钥。
+          </p>
+          <p>
+            即使这样的机器最终被制造出来，中本聪的比特币也不太可能成为其首要攻击目标。如此强大的机器将耗资数十亿美元，极有可能部署在国家级实验室中——就像核武器在过去约 80 年里，从未落入普通犯罪分子手中一样。
+          </p>
+          <p>
+            此外，盗取中本聪的比特币将成为人类历史上最引人注目的一场盗窃，没有任何低调出售这些比特币的方式。
+          </p>
+
+          <!-- Custom SVG #5: Post-Quantum Smooth Evolution Roadmap -->
+          <div class="viz-card">
+            <div class="viz-head">
+              <div>
+                <h3 class="viz-title">后量子平滑演进路线 × 预警响应节奏推演</h3>
+                <span class="viz-sub">21,954 枚公钥构筑数年至数百年预警缓冲带，支持 Taproot 式无分裂升级</span>
+              </div>
+            </div>
+
+            <div class="svg-frame">
+              <svg viewBox="0 0 520 120" width="100%" role="img" aria-label="比特币平滑演进路线图：经典防线、早期预警窗口、可选软分叉、理性保险">
+                <line x1="56" y1="48" x2="464" y2="48" stroke="#B6691B" stroke-width="2.5" stroke-dasharray="4 3" />
+                <circle cx="64" cy="48" r="14" fill="#3B5B4A" stroke="#F4B15B" stroke-width="2" />
+                <text x="64" y="53" fill="#FAF3E8" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">01</text>
+                <text x="64" y="84" fill="var(--ink)" font-size="13" font-weight="700" text-anchor="middle" font-family="Noto Serif SC, serif">经典防线稳固</text>
+                <text x="64" y="103" fill="var(--ink-muted)" font-size="11.5" text-anchor="middle" font-family="Noto Sans SC, sans-serif">完整度 100%</text>
+
+                <circle cx="196" cy="48" r="14" fill="#B6691B" stroke="#F4B15B" stroke-width="2" />
+                <text x="196" y="53" fill="#FAF3E8" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">02</text>
+                <text x="196" y="84" fill="var(--ink)" font-size="13" font-weight="700" text-anchor="middle" font-family="Noto Serif SC, serif">早期预警窗口</text>
+                <text x="196" y="103" fill="var(--ink-muted)" font-size="11.5" text-anchor="middle" font-family="Noto Sans SC, sans-serif">数年至数百年</text>
+
+                <circle cx="328" cy="48" r="14" fill="#882216" stroke="#F4B15B" stroke-width="2" />
+                <text x="328" y="53" fill="#FAF3E8" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">03</text>
+                <text x="328" y="84" fill="var(--ink)" font-size="13" font-weight="700" text-anchor="middle" font-family="Noto Serif SC, serif">可选软分叉</text>
+                <text x="328" y="103" fill="var(--ink-muted)" font-size="11.5" text-anchor="middle" font-family="Noto Sans SC, sans-serif">沿用 Taproot 路径</text>
+
+                <circle cx="456" cy="48" r="14" fill="#221C19" stroke="#E59235" stroke-width="2" />
+                <text x="456" y="53" fill="#F4B15B" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">04</text>
+                <text x="456" y="84" fill="var(--ink)" font-size="13" font-weight="700" text-anchor="middle" font-family="Noto Serif SC, serif">理性保险过渡</text>
+                <text x="456" y="103" fill="var(--ink-muted)" font-size="11.5" text-anchor="middle" font-family="Noto Sans SC, sans-serif">无硬分叉 · 零恐慌</text>
+              </svg>
+            </div>
+
+            <div class="scenario-btns">
+              <button type="button" class="scenario-btn active" data-pace="weekly">高频预警：假设每周被破解 1 枚</button>
+              <button type="button" class="scenario-btn" data-pace="decade">慢速预警：假设每十年被破解 1 枚</button>
+            </div>
+            <div class="pillar-panel" id="pacePanel">
+              <h4>高频预警：共识迅速形成，托管与交易所即刻联动</h4>
+              <p>如果每周都有早期公钥被破解，全球资产托管机构、交易所与政府将立即标记并追踪受影响的比特币，评估攻击速度并采取相应制裁措施；与此同时，清晰可验证的实证威胁将推动社区迅速凝聚技术升级共识。</p>
+            </div>
+          </div>
+
+          <h3 class="subhead">成熟、审慎的后量子升级四项原则</h3>
+          <p>
+            既然经典计算的数学与物理原理表明，中本聪的密钥以及椭圆曲线密码学本身仍然安全，就没有理由急于将后量子密码学强行引入比特币。正确的做法应当成熟、审慎、有条不紊：
+          </p>
+
+          <div class="pillar-grid">
+            <article class="upgrade-card">
+              <div class="upgrade-num tabular">01</div>
+              <h4>提供选择，而不是强制要求</h4>
+              <p>后量子数字签名应作为一项新选项被引入，让比特币持有者在准备好之后自行采用，而不是强制所有人立即迁移。</p>
+            </article>
+            <article class="upgrade-card">
+              <div class="upgrade-num tabular">02</div>
+              <h4>不需要进行硬分叉</h4>
+              <p>新的数字签名类型可以沿用比特币过去的升级方式（例如 <strong>Taproot</strong> 升级），在不造成网络分裂的情况下平稳完成。</p>
+            </article>
+            <article class="upgrade-card">
+              <div class="upgrade-num tabular">03</div>
+              <h4>不淘汰仍然有效的技术</h4>
+              <p>没有证据表明椭圆曲线密码学已被破解，因此没有理由废弃这项技术，也没有理由强迫任何人匆忙转移比特币。</p>
+            </article>
+            <article class="upgrade-card">
+              <div class="upgrade-num tabular">04</div>
+              <h4>将升级视为一种保险</h4>
+              <p>任何技术升级都应视作针对未来某项发明的保险措施，也是对政治、金融与社会担忧的合理回应，而非紧急救火。</p>
+            </article>
+          </div>
+
+          <figure class="pull-quote">
+            <blockquote>“升级比特币的密码学技术，远比制造、供电和部署一台足以威胁比特币的量子计算机容易。真正的风险在于仓促行动。”</blockquote>
+            <figcaption>RISK ASYMMETRY · 切忌为不存在的当下危机引入真实攻击面</figcaption>
+          </figure>
+
+          <p>
+            对于善于权衡概率的人来说，形势已十分清楚：一次出于恐慌而实施的升级，反而可能为一个原本完全按照设计正常运行的网络，引入新的攻击面、新的复杂性以及新的安全风险。
+          </p>
+        </div>
+
+        <aside class="marginalia">
+          <span class="marginalia-title">从容升级的底气</span>
+          <p style="margin:0 0 12px;">
+            如果这些创世密钥真的开始陆续被破解，这副由 21,954 个独立密钥构成的铠甲提供的将是<strong>数年、数十年甚至数百年</strong>的预警窗口，而不是一夜归零。
+          </p>
+          <p style="margin:0;">
+            软件共识的更新周期以“月/年”计；而建造并稳定运行破密级容错量子计算机，跨越的是基础物理与材料工程的漫长周期。
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. CHAPTER IX: FINALE DASHBOARD & FULL NOTES ==================== -->
+  <section class="spread" id="ch9">
+    <div class="container-wide">
+      <div class="section-folio">
+        <span class="section-folio-tag">P.38 — P.44 · CHAPTER IX &amp; ARCHIVE</span>
+        <span>终章结论、100% 完整度仪表盘与学术注释 [1]–[7]</span>
+      </div>
+
+      <header class="feature-head">
+        <span class="kicker">CHAPTER IX · CONCLUSION</span>
+        <h2 class="feature-title">比特币是安全的，<br />我们都可以安心入睡</h2>
+        <p class="feature-deck">
+          根据我们目前对数学、物理学和计算科学的全部认识，没有理由感到担忧。十八年光阴过去，中本聪的铠甲依然保持着 100% 的完整度。
+        </p>
+      </header>
+
+      <div class="finale-dashboard tabular">
+        <div class="kpi-card">
+          <div class="kpi-val">21,954</div>
+          <div class="kpi-label">公开暴露的公钥</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">500 亿美元</div>
+          <div class="kpi-label">尚未被领取的财富</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">近 18 年</div>
+          <div class="kpi-label">公开接受挑战时间</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">0</div>
+          <div class="kpi-label">已知被破解的密钥</div>
+        </div>
+        <div class="kpi-card kpi-highlight">
+          <div class="kpi-val">100%</div>
+          <div class="kpi-label">中本聪的铠甲完整度</div>
+        </div>
+      </div>
+
+      <div style="margin-top:46px;">
+        <span class="kicker">METHODOLOGY &amp; FOOTNOTES · 全部注释与演算依据</span>
+        <h3 style="font-family:var(--font-serif-cn);font-size:1.45rem;margin:4px 0 8px;">原始注释 [1]–[7]</h3>
+        <div class="notes-list-grid" id="inlineNotesGrid"></div>
+
+        <div class="translator-note">
+          <strong>译者注：</strong>标题及章节编号为便于中文阅读而整理。本文保留了原作者的论证、比喻和基本立场。文中有关量子计算威胁、兰道尔极限、密钥破解成本及预警时间的判断，部分建立在特定假设之上，并非已经得到证实的绝对结论。此次仅作翻译与杂志化编排，未对原文数据及科学论证进行独立核查。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. COLLECTOR'S COLOPHON FOOTER ==================== -->
+  <footer class="colophon-footer">
+    <div class="container-wide colophon-inner">
+      <div>
+        <div class="colophon-logo">FUTURE</div>
+        <div class="colophon-note">ISSUE NO.13 ·《中本聪的铠甲：比特币为何依然安全》· 个人数字书房典藏特刊</div>
+      </div>
+      <div class="colophon-links">
+        <a href="https://chengbin.vip/personal-nav/" target="_blank" rel="noopener">返回个人数字书房 ↗</a>
+        <a href="https://chengbin.vip/future-ai-magazine/" target="_blank" rel="noopener">往期特刊 NO.12 ↗</a>
+        <a href="#cover">回到封面 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="magazine.js?v=3"></script>
+</body>
+</html>
