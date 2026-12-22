@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FUTURE · ISSUE NO.14 · 2027：AI 的十倍速跃迁（Elad Gil 前沿预言特刊）</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%235A140C'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23F4B15B'%3EF%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+
+  <!-- Opaque Reading Progress Track -->
+  <div class="progress-track on-dark" id="progressTrack" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- Minimalist Sticky Editorial Folio -->
+  <header class="folio-bar on-dark" id="folioBar">
+    <div class="folio-left">
+      <a href="#cover" class="folio-brand">FUTURE</a>
+      <span class="folio-divider" aria-hidden="true"></span>
+      <span class="folio-section" id="folioSection">封面 · ISSUE NO.14 · 2027：AI 十倍速跃迁</span>
+    </div>
+    <div class="folio-actions">
+      <button class="folio-btn" id="openTocBtn" type="button" aria-controls="tocDrawer" aria-expanded="false">目录</button>
+      <button class="folio-btn" id="openNotesBtn" type="button" aria-controls="notesDrawer" aria-expanded="false">注解 (8)</button>
+      <button class="folio-btn" id="themeToggleBtn" type="button" aria-label="切换暗夜阅读模式">
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+        <span class="desktop-only">暗夜</span>
+      </button>
+      <a class="folio-btn desktop-only" href="https://chengbin.vip/personal-nav/" target="_blank" rel="noopener">书房 ↗</a>
+    </div>
+  </header>
+
+  <!-- Accessible Slide-Over Drawers -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <aside class="drawer-panel" id="tocDrawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="tocDrawerTitle">
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="tocDrawerTitle">FUTURE · NO.14 本期目录</h2>
+      <button class="drawer-close" data-close-drawer type="button" aria-label="关闭目录">×</button>
+    </div>
+    <div class="drawer-body">
+      <a class="drawer-toc-item" href="#cover"><span class="drawer-toc-page">CVR</span><div><div class="drawer-toc-kicker">COVER</div><div class="drawer-toc-name">2027：AI 的十倍速跃迁（Elad Gil 特刊）</div></div></a>
+      <a class="drawer-toc-item" href="#toc"><span class="drawer-toc-page">P.02</span><div><div class="drawer-toc-kicker">PROLOGUE · 序章</div><div class="drawer-toc-name">冲向奇点的加速坡道：从 Opus 4.5 到 2027</div></div></a>
+      <a class="drawer-toc-item" href="#ch1"><span class="drawer-toc-page">P.06</span><div><div class="drawer-toc-kicker">CHAPTER I · 指数剪刀差</div><div class="drawer-toc-name">两大鸿沟、指数估值与三个平行时间线</div></div></a>
+      <a class="drawer-toc-item" href="#ch2"><span class="drawer-toc-page">P.14</span><div><div class="drawer-toc-kicker">CHAPTER II · 工厂与攻防</div><div class="drawer-toc-name">重构企业电力线、智能体蜂群与 30 年安全债</div></div></a>
+      <a class="drawer-toc-item" href="#ch3"><span class="drawer-toc-page">P.22</span><div><div class="drawer-toc-kicker">CHAPTER III · 暗夜加速层</div><div class="drawer-toc-name">叠加的 S 曲线、强弱 RSI 沙盘与产业大融合</div></div></a>
+      <a class="drawer-toc-item" href="#ch4"><span class="drawer-toc-page">P.30</span><div><div class="drawer-toc-kicker">CHAPTER IV · 实体与透明</div><div class="drawer-toc-name">垂直整合制药、个人生物黑客与透明时代</div></div></a>
+      <a class="drawer-toc-item" href="#ch5"><span class="drawer-toc-page">P.38</span><div><div class="drawer-toc-kicker">CHAPTER V · 品味与博弈</div><div class="drawer-toc-name">AI 的双重品味、开源护城河、国家与对冲基金</div></div></a>
+      <a class="drawer-toc-item" href="#ch6"><span class="drawer-toc-page">P.44</span><div><div class="drawer-toc-kicker">CHAPTER VI · 终章与注解</div><div class="drawer-toc-name">《迷宫夫人》的时间错位、乐观宣言与 8 条注解</div></div></a>
+    </div>
+  </aside>
+
+  <aside class="drawer-panel" id="notesDrawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="notesDrawerTitle">
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="notesDrawerTitle">原文出处与专名注解 [1]–[8]</h2>
+      <button class="drawer-close" data-close-drawer type="button" aria-label="关闭注解">×</button>
+    </div>
+    <div class="drawer-body">
+      <input type="search" id="notesSearchInput" class="ref-search" placeholder="搜索人物、公司或概念（如 Ghodsi / Isomorphic / Jane Street）…" />
+      <div id="notesListContainer"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== 1. COLLECTOR'S COVER ==================== -->
+  <section class="cover-stage" id="cover">
+    <div class="cover-inner">
+      <div class="cover-book-wrap">
+        <div class="cover-book">
+          <img src="assets/art/cover.jpg" alt="FUTURE 第14期封面艺术：古铜天文浑仪与金色沙漏划出三条平行时间轨道" decoding="async" />
+          <div class="cover-book-overlay">
+            <div>
+              <div class="cover-top-meta">
+                <span>NO.14 · 2026.12</span>
+                <span>硅谷前沿预言特刊</span>
+              </div>
+              <div class="cover-masthead">FUTURE</div>
+            </div>
+            <div class="cover-bottom-block">
+              <div class="cover-story-kicker">COVER ESSAY · ELAD GIL</div>
+              <h2 class="cover-story-title">2027：AI 十倍速跃迁</h2>
+              <p class="cover-story-sub">三条时间线与指数世界的生存法则</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-editorial">
+        <div class="cover-dossier-tag">ISSUE NO.14 · ELAD GIL SPECIAL</div>
+        <h1 class="cover-question">能力按指数狂飙，<br />人类却活在<span class="accent-amber nowrap">三个错位的时代</span></h1>
+        <p class="cover-deck">
+          2026 年 12 月，硅谷传奇投资人 <span class="latin">Elad Gil</span> 发表前瞻长文《<span class="latin">AI 10X in 2027</span>》，在硅谷科技与投资圈引发广泛热议。当一年压缩进过去两三年的巨变，99% 的普通用户、1% 的 AI 原生建设者与 0.0001% 的前沿实验室内部人士，正在被无形的时间差推向三条截然不同的历史轨道。
+        </p>
+
+        <div class="cover-seal-row tabular">
+          <span>✦ 22 项前沿研判全收录</span>
+          <span>✦ 强/弱 RSI 互动推演沙盘</span>
+          <span>✦ 5 组定制数据图谱 × 8 条注解</span>
+        </div>
+
+        <div class="cover-teasers">
+          <a class="cover-teaser-row" href="#ch1">
+            <span class="cover-teaser-pg">P.06</span>
+            <span><strong>指数剪刀差与三世界</strong> —— 认知鸿沟如何拉开两年时差，金钱为何首次直接等价于劳动力</span>
+          </a>
+          <a class="cover-teaser-row" href="#ch3">
+            <span class="cover-teaser-pg">P.22</span>
+            <span><strong>叠加 S 曲线与强弱 RSI</strong> —— 交互检验 Ali Ghodsi 递归自改进四要素，看哪类行业会一夜翻转</span>
+          </a>
+          <a class="cover-teaser-row" href="#ch4">
+            <span class="cover-teaser-pg">P.30</span>
+            <span><strong>湿实验、生物黑客与 AI 品味</strong> —— 从算法制药与 CRO 定制分子，到智能体替人类挑选软件</span>
+          </a>
+        </div>
+
+        <div class="cover-cta-row">
+          <a href="#toc" class="btn-primary-mag">翻开本期杂志 ↓</a>
+          <button type="button" class="btn-ghost-mag" id="coverTocBtn">浏览完整目录</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. PROLOGUE & CONTENTS ==================== -->
+  <section class="spread" id="toc">
+    <div class="container-wide">
+      <div class="section-folio">
+        <span class="section-folio-tag">P.02 — P.05 · OPENING</span>
+        <span>序章与全刊目录 · RAMP INTO THE SINGULARITY</span>
+      </div>
+
+      <div class="toc-grid">
+        <article class="editors-letter">
+          <span class="kicker">PROLOGUE · 冲向奇点的加速坡道</span>
+          <h2 class="letter-title">每周都在改写剧本，<br />过去一年像跨越了一整个时代</h2>
+          <p class="dropcap">
+            站在 2026 年尾回望，科技界正身处一场深层湍流之中，几乎一切都显得充满不确定性。AI 领域的一切仍在持续加速：每一周都涌现足以改写格局的变化，每一年的体感都仿佛压缩了正常周期里的两到三年。仅仅一年前发布的 <strong>Claude Opus 4.5</strong>，如今读来竟恍如隔世<sup class="cite-sup">[1]</sup>。
+          </p>
+          <p>
+            新创公司从零起步、两年内凭空新增 10 亿美元营收已不再稀奇，然而与此同时，世界上绝大多数人却尚未真正切身感受到 AI 带来的冲击。数学领域已跨过自己的拐点；生物学正在发生深层转向（只是受制于严格监管与实体湿实验的“血肉世界”而节奏更慢）；机器人前沿正涌现令人振奋的早期突破；一种<strong>弱形式的递归自改进（Weak RSI）</strong>也正越来越清晰地降临现实。
+          </p>
+          <p>
+            回溯这条冲向奇点的加速坡道，<strong class="nowrap">2025 年 11 月</strong>堪称科技史上最关键的节点之一：随着 Anthropic 发布 Claude Opus 4.5 及其震撼业界的编程能力，智能体时代与递归自改进迅速凝聚为整个扩散生态的绝对焦点。此前 OpenAI 推出的 ChatGPT 与 o1 推理模型拉开了序幕，而即将到来的 2027 年，必将是声势更加浩大的一年。
+          </p>
+          <div class="letter-sign">
+            <span><strong>原著：<span class="latin">Elad Gil</span></strong> · 编译改写：<span class="latin">FUTURE</span> 编辑部</span>
+            <span class="tabular">ISSUE NO.14 · 2026.12</span>
+          </div>
+        </article>
+
+        <div>
+          <span class="kicker">CONTENTS · 本期六幕深度索引</span>
+          <div class="toc-list">
+            <a class="toc-entry" href="#ch1">
+              <div class="toc-page tabular">06</div>
+              <div>
+                <div class="toc-dept">CHAPTER I · 指数与错位</div>
+                <div class="toc-name">两大鸿沟、指数估值与三个平行时间线</div>
+                <p class="toc-sub">6 个月级联认知时差、GIC 估值铁律与三类人群错位。</p>
+              </div>
+            </a>
+            <a class="toc-entry" href="#ch2">
+              <div class="toc-page tabular">14</div>
+              <div>
+                <div class="toc-dept">CHAPTER II · 组织与攻防</div>
+                <div class="toc-name">重构企业电力线、智能体蜂群与 30 年安全债</div>
+                <p class="toc-sub">虚拟智能体部门、万级 Agent 协同与网络攻防爆发。</p>
+              </div>
+            </a>
+            <a class="toc-entry" href="#ch3">
+              <div class="toc-page tabular">22</div>
+              <div>
+                <div class="toc-dept">CHAPTER III · 暗夜加速层 × RSI 沙盘</div>
+                <div class="toc-name">叠加的 S 曲线、强弱 RSI 与产业大融合</div>
+                <p class="toc-sub">亲手检验 Ali Ghodsi 强 RSI 四要素、更快放弃与软硬协同。</p>
+              </div>
+            </a>
+            <a class="toc-entry" href="#ch4">
+              <div class="toc-page tabular">30</div>
+              <div>
+                <div class="toc-dept">CHAPTER IV · 血肉世界与透明时代</div>
+                <div class="toc-name">垂直整合制药、个人生物黑客与物理学前夜</div>
+                <p class="toc-sub">算法选分子与 ADMET、CRO 抗癌案例、生物安全与学术核查。</p>
+              </div>
+            </a>
+            <a class="toc-entry" href="#ch5">
+              <div class="toc-page tabular">38</div>
+              <div>
+                <div class="toc-dept">CHAPTER V · 品味与宏观棋局</div>
+                <div class="toc-name">AI 的双重品味、开源护城河与国家/资本博弈</div>
+                <p class="toc-sub">工具选型到异类直觉、开源 2–3 季度窗口与算力对冲基金。</p>
+              </div>
+            </a>
+            <a class="toc-entry" href="#ch6">
+              <div class="toc-page tabular">44</div>
+              <div>
+                <div class="toc-dept">CHAPTER VI · 终章与专名档案</div>
+                <div class="toc-name">《迷宫夫人》的时间错位、乐观宣言与 8 条注解</div>
+                <p class="toc-sub">为何大众正安静步入新纪元，以及此刻依然乐观的底气。</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. CHAPTER I: EXPONENT, GAPS & THREE WORLDS ==================== -->
+  <section class="spread spread-warm" id="ch1">
+    <div class="container-wide">
+      <div class="section-folio">
+        <span class="section-folio-tag">P.06 — P.13 · CHAPTER I</span>
+        <span>指数剪刀差、估值铁律与三个平行时间线</span>
+      </div>
+
+      <header class="feature-head">
+        <span class="kicker">CHAPTER I · THE EXPONENTIAL SCHISM</span>
+        <h2 class="feature-title">能力按指数狂奔，传播却按线性爬行：<br />裂开的两大鸿沟与三个平行世界</h2>
+        <p class="feature-deck">
+          当底层模型能力呈指数级复利叠加，而媒体传播与企业落地仍停留在缓慢的线性轨道，人类社会正被劈出前所未有的时间差。
+        </p>
+      </header>
+
+      <figure class="art-figure">
+        <img src="assets/art/art_01_three_timelines.jpg" alt="前景幽暗古典书桌、中景炽热金色几何工坊与远景高耸绯红穹顶天文台构成的三重纵深画卷" decoding="async" />
+        <figcaption class="art-caption">
+          <span><strong>视觉叙事 · 第一幕</strong> — 同一时刻的三个纵深维度：线性书桌（99%）、金色工坊（1%）与远方穹顶（0.0001%）</span>
+          <span class="tabular">LAG: +6M → +12M → +24M+</span>
+        </figcaption>
+      </figure>
+
+      <div class="article-grid">
+        <div class="article-body">
+          <h3 class="subhead">指数能力 vs 线性扩散：两道越裂越宽的鸿沟</h3>
+          <p>
+            AI 能力的底层增长是一条陡峭的指数曲线，但关于 AI 的社会传播却是近似线性的，仍依赖传统媒体报道与口耳相传；而真实产业里的部署扩散甚至还要更慢。速度的巨大落差，直接在前沿实验室、AI 创业圈与更广阔的外部世界之间，撕开了两道结构性裂谷：
+          </p>
+
+          <div class="dual-grid">
+            <article class="info-card">
+              <div class="card-tag">GAP 01 · 理解鸿沟（UNDERSTANDING GAP）</div>
+              <h4>外界对 AI 真实能力的认知越来越滞后</h4>
+              <p>前沿实验室领先硅谷湾区 AI 圈约 <strong>6 个月</strong>；湾区 AI 圈领先其余科技界约 <strong>6 个月</strong>；而科技界又领先世界其他地区 <strong>1 年以上</strong>。</p>
+            </article>
+            <article class="info-card">
+              <div class="card-tag">GAP 02 · 部署鸿沟（DEPLOYMENT GAP）</div>
+              <h4>真实世界的渗透甚至远落后于口头传播</h4>
+              <p>正因绝大多数传统机构尚未真正启用 AI，今天头部实验室与周边 Token 流公司的惊人营收，在 <strong>3 到 5 年后</strong>回头看仍会显得微不足道。</p>
+            </article>
+          </div>
+
+          <!-- Interactive Component #1 + Custom SVG #1: Three Parallel Timelines & Lag Cascade -->
+          <div class="viz-card">
+            <div class="viz-head">
+              <div>
+                <h3 class="viz-title">三世界平行时间线 × 认知时差阶梯图</h3>
+                <span class="viz-sub">点击 SVG 阶梯节点或下方标签，切换观察三类人群所处的时代</span>
+              </div>
+            </div>
+
+            <div class="svg-frame">
+              <svg viewBox="0 0 520 142" width="100%" role="img" aria-label="AI三世界与认知时差阶梯图：99%滞后1至2年、1%活在当下指数浪潮、0.0001%身处前沿未来">
+                <!-- Connecting stepped timeline arrows -->
+                <path d="M 164 74 L 184 74" stroke="#B6691B" stroke-width="2.4" stroke-linecap="round" />
+                <polygon points="184,68 194,74 184,80" fill="#B6691B" />
+                <path d="M 334 74 L 354 74" stroke="#B6691B" stroke-width="2.4" stroke-linecap="round" />
+                <polygon points="354,68 364,74 354,80" fill="#B6691B" />
+
+                <!-- Node 1: 99% (Higher contrast fill #2C2420 for dark mode!) -->
+                <g class="svg-node-clickable" data-world-target="w99" role="button" tabindex="0" aria-label="查看 99% 普通大众时间线">
+                  <rect id="svgWorld99" x="8" y="34" width="154" height="86" rx="10" fill="#2C2420" stroke="#D4C3AE" stroke-width="1.6" />
+                  <text x="85" y="59" fill="#DDD0C0" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">T - 1~2 YRS</text>
+                  <text x="85" y="85" fill="#FAF3E8" font-size="17" font-weight="900" text-anchor="middle" font-family="Playfair Display, Noto Serif SC, serif">99% 线性大众</text>
+                  <text x="85" y="107" fill="#DDD0C0" font-size="13" text-anchor="middle" font-family="Noto Sans SC, sans-serif">日常聊天助手</text>
+                </g>
+
+                <!-- Node 2: 1% -->
+                <g class="svg-node-clickable" data-world-target="w1" role="button" tabindex="0" aria-label="查看 1% AI原生建设者时间线">
+                  <rect id="svgWorld1" x="196" y="20" width="136" height="100" rx="10" fill="#882216" stroke="#E59235" stroke-width="2.2" />
+                  <text x="264" y="47" fill="#F4B15B" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">PRESENT · 10X</text>
+                  <text x="264" y="76" fill="#FAF3E8" font-size="17" font-weight="900" text-anchor="middle" font-family="Playfair Display, Noto Serif SC, serif">1% 原生先锋</text>
+                  <text x="264" y="102" fill="#E6D8C5" font-size="13" text-anchor="middle" font-family="Noto Sans SC, sans-serif">指数加速曲线</text>
+                </g>
+
+                <!-- Node 3: 0.0001% -->
+                <g class="svg-node-clickable" data-world-target="w0001" role="button" tabindex="0" aria-label="查看 0.0001% 前沿实验室时间线">
+                  <rect id="svgWorld0001" x="366" y="8" width="146" height="112" rx="10" fill="#2C2420" stroke="#D4C3AE" stroke-width="1.6" />
+                  <text x="439" y="36" fill="#F4B15B" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">FUTURE · SOTA</text>
+                  <text x="439" y="68" fill="#FAF3E8" font-size="17" font-weight="900" text-anchor="middle" font-family="Playfair Display, Noto Serif SC, serif">0.0001% 核心</text>
+                  <text x="439" y="95" fill="#DDD0C0" font-size="13" text-anchor="middle" font-family="Noto Sans SC, sans-serif">2–4 家顶级实验室</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="pillar-tabs" role="tablist" aria-label="AI三世界分层切换">
+              <button type="button" class="pillar-tab" data-world="w99" role="tab" aria-selected="false">99% · 普通用户</button>
+              <button type="button" class="pillar-tab active" data-world="w1" role="tab" aria-selected="true">1% · AI 原生先锋</button>
+              <button type="button" class="pillar-tab" data-world="w0001" role="tab" aria-selected="false">0.0001% · SOTA 内部</button>
+            </div>
+            <div class="pillar-panel" id="worldPanel">
+              <div class="pillar-panel-metric tabular">1% · 指数级重塑物理与知识世界</div>
+              <h4>激进拥抱 AI 原生工具的超级建设团队</h4>
+              <p>这批人不再满足于对话窗口，而是用 AI 彻底重构工作流：他们建造数据中心的速度远超同行，以前所未有的节奏发现新药，甚至在一个月内攻克过去一个世纪的数学难题。当 99% 的世界仍在线性滑行时，小撮 AI 原生公司已经踩上了指数阶梯。</p>
+            </div>
+          </div>
+
+          <h3 class="subhead">指数公司 vs 线性公司：警惕错配的估值狂潮</h3>
+          <p>
+            每隔一二十年，人类就会迎来一次真正改写范式的指数级技术浪潮——最初的互联网催生了 Google、Amazon 与 Meta，随后的移动浪潮重塑了消费世界，而眼下的 AI 浪潮，迄今由 Anthropic 与 OpenAI 领跑。
+          </p>
+
+          <figure class="pull-quote">
+            <blockquote>“你应该为指数级公司支付指数级价格，为线性公司支付线性价格。当你用指数级价格去买一家线性公司时，灾难就会发生。”</blockquote>
+            <figcaption>CHRIS EMANUEL（GIC）· 周期与估值铁律<sup class="cite-sup">[2]</sup></figcaption>
+          </figure>
+
+          <p>
+            市场周期之所以崩坏，往往是因为线性增长的公司在狂热期拿到了指数级估值。2020 至 2021 年疫情透支需求的泡沫期曾上演过这一幕，而此刻的 AI 一二级市场里，同样的错配正在大面积重演。
+          </p>
+
+          <h3 class="subhead">从三世界分化，到金钱首次直接等价于劳动力</h3>
+          <p>
+            正因这两道鸿沟并存，未来两年世界将清晰地裂为两股节奏：<strong>99% 的大众</strong>仍把 ChatGPT、Claude、Muse 或 Instinct 当作日常助手，按线性步调生活并偶被媒体安全新闻搅扰；而<strong>1% 的 AI 原生先锋</strong>则激进重构工作流，以指数速度建数据中心、发掘新药，甚至一月攻克百年数学难题。
+          </p>
+          <p>
+            然而在两到五年内，99% 与 1% 两个群体终将被迫合流——因为当 AI 既能提出创意又能高效执行时，线性机构和个人将根本无力与指数级对手竞争。在这一新世界里，<strong>资本与规模将空前重要</strong>：人类历史上第一次，金钱可以直接转化为 Token，而 Token 直接就是智能与劳动力。大型资本募集者将在诸多赛道加速吞并并整合市场。
+          </p>
+          <p>
+            与此同时，位于金字塔尖的 <strong>0.0001%</strong>——就职于全球两到四家顶级 SOTA 实验室、握有未发布模型内部权限的研究者——将总能抢在全世界之前证明数学定理、合成分子并窥见宇宙的新规律。Elad Gil 建议，SOTA 实验室未来或许应当按学科设立<strong>“研究员（Fellows）”项目</strong>，吸纳深耕多年的资深科学家提前介入前沿探索。
+          </p>
+        </div>
+
+        <aside class="marginalia">
+          <span class="marginalia-title">资本 = 智能公式</span>
+          <div class="marginalia-stat tabular">资本 → Token → 劳动力</div>
+          <p style="margin:0 0 12px;">
+            传统经济中，资金雇佣人手受限于招聘、培训与管理半径；而在智能体时代，算力与 Token 让金钱首次直接兑换为可无限伸缩的认知劳动力。
+          </p>
+          <p style="margin:0;">
+            <strong>99% 群体日常：</strong>使用 ChatGPT、Claude、Muse 或 Instinct 处理问答，常被媒体夸张的网络攻击报道搅乱判断。
+          </p>
+          <button type="button" class="note-jump-btn" data-open-note="2">查阅注释 [1][2] 背景档案 ↗</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. CHAPTER II: ENTERPRISE REWORK, SWARMS & CYBER ==================== -->
+  <section class="spread" id="ch2">
+    <div class="container-wide">
+      <div class="section-folio">
+        <span class="section-folio-tag">P.14 — P.21 · CHAPTER II</span>
+        <span>重构企业电力线、智能体蜂群与 30 年安全债</span>
+      </div>
+
+      <header class="feature-head">
+        <span class="kicker">CHAPTER II · POWER LINES, SWARMS &amp; SECURITY DEBT</span>
+        <h2 class="feature-title">像围绕电力线重建工厂那样重构企业，<br />并偿还三十年软件安全债</h2>
+        <p class="feature-deck">
+          从对话窗口里的“实习生”跃升为随时启停的“虚拟智能体部门”，组织架构正在洗牌；而在代码阴暗面堆积了三十年的安全债，正迎来算力级总清算。
+        </p>
+      </header>
+
+      <figure class="art-figure">
+        <img src="assets/art/art_02_agent_swarm.jpg" alt="古典砖拱工业大厅上方金色电力导管交织，下方协同运转的黄铜仪器与拱窗绯红安全防线" decoding="async" />
+        <figcaption class="art-caption">
+          <span><strong>视觉叙事 · 第二幕</strong> — 当 AI 成为企业新的电力线，协同智能体与防线护栏必须同步重筑</span>
+          <span class="tabular">10,000 AGENTS · 30+ YRS DEBT</span>
+        </figcaption>
+      </figure>
+
+      <div class="article-grid">
+        <div class="article-body">
+          <h3 class="subhead">新电力线：从“聊天实习生”到虚拟智能体部门</h3>
+          <p>
+            工业革命由煤炭、蒸汽乃至电力驱动，但真正释放生产力的转折点，发生在工厂彻底推翻旧布局、围绕<strong>电力线</strong>重新排布流水线之后。今天的企业正站在同一个十字路口——只不过新的电力线是 AI。绝大多数公司尚未为智能体时代改写流程、指标与团队形态。
+          </p>
+          <p>
+            未来的 AI 原生组织长什么样？团队规模更小、切分为更多高自治的“分片（Shards）”，同时建立顺畅的跨片信息流，甚至从传统的“产品路线图（Roadmaps）”转向以<strong>评测基准（Evals）</strong>驱动研发。市场上已出现两类先驱：像 <strong>Long Lake</strong> 这样直接收购实体企业并用 AI 重造产线的变革者，以及像 <strong>Brain Co</strong>、<strong>Cognition</strong> 这样帮客户完成组织对齐与变革管理的赋能者<sup class="cite-sup">[3]</sup>。
+          </p>
+
+          <!-- Interactive Component #2 + Custom SVG #2: Power-Line Rework & 30-Yr Security Debt Arms Race -->
+          <div class="viz-card">
+            <div class="viz-head">
+              <div>
+                <h3 class="viz-title">企业电力线重构 × 30 年安全债智能体攻防图</h3>
+                <span class="viz-sub">点击下方视角按钮，联动高亮“组织演进”或“攻防对称”架构层</span>
+              </div>
+            </div>
+
+            <div class="svg-frame">
+              <svg viewBox="0 0 520 198" width="100%" role="img" aria-label="企业AI新电力线三阶段演进与30年软件安全债智能体攻防架构图">
+                <!-- Band 1: Enterprise Power-Line Evolution (uses dark-mode-safe --svg-accent!) -->
+                <rect id="svgBandOrg" x="6" y="6" width="508" height="90" rx="10" fill="var(--svg-band-active-bg)" stroke="var(--svg-accent)" stroke-width="2" />
+                <text x="18" y="25" fill="var(--svg-accent)" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">LAYER 01 · 企业电力线与组织重构</text>
+                <line x1="76" y1="54" x2="444" y2="54" stroke="#B6691B" stroke-width="2.2" stroke-dasharray="5 3" />
+                <circle cx="84" cy="54" r="13" fill="#3B5B4A" stroke="#F4B15B" stroke-width="1.8" />
+                <text x="84" y="58" fill="#FAF3E8" font-size="11.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">1.0</text>
+                <text x="84" y="84" fill="var(--ink)" font-size="13" font-weight="700" text-anchor="middle" font-family="Noto Serif SC, serif">聊天实习生</text>
+
+                <circle cx="260" cy="54" r="13" fill="#B6691B" stroke="#F4B15B" stroke-width="1.8" />
+                <text x="260" y="58" fill="#FAF3E8" font-size="11.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">2.0</text>
+                <text x="260" y="84" fill="var(--ink)" font-size="13" font-weight="700" text-anchor="middle" font-family="Noto Serif SC, serif">单兵协作者</text>
+
+                <circle cx="436" cy="54" r="13" fill="#882216" stroke="#E59235" stroke-width="2.2" />
+                <text x="436" y="58" fill="#FAF3E8" font-size="11.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">3.0</text>
+                <text x="436" y="84" fill="var(--ink)" font-size="13" font-weight="700" text-anchor="middle" font-family="Noto Serif SC, serif">默认虚拟部门</text>
+
+                <!-- Band 2: 30-Year Security Debt Offense vs Defense Swarms -->
+                <rect id="svgBandCyber" x="6" y="106" width="508" height="86" rx="10" fill="var(--svg-band-idle-bg)" stroke="var(--paper-line-strong)" stroke-width="1.4" />
+                <text x="18" y="126" fill="var(--ink-muted)" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">LAYER 02 · 30+ 年安全债 × 智能体攻防对抗</text>
+                <rect x="18" y="138" width="196" height="42" rx="7" fill="#5A140C" />
+                <text x="116" y="156" fill="#FFB3A7" font-size="12.5" font-weight="700" text-anchor="middle" font-family="Noto Sans SC, sans-serif">进攻侧：个体国家级火力</text>
+                <text x="116" y="173" fill="#E6D8C5" font-size="11.5" text-anchor="middle" font-family="Noto Sans SC, sans-serif">30年遗留代码漏洞全暴露</text>
+
+                <text x="260" y="164" fill="var(--svg-accent)" font-size="14" font-weight="900" text-anchor="middle" font-family="JetBrains Mono, monospace">VS</text>
+
+                <rect x="306" y="138" width="196" height="42" rx="7" fill="#3B5B4A" />
+                <text x="404" y="156" fill="#FAF3E8" font-size="12.5" font-weight="700" text-anchor="middle" font-family="Noto Sans SC, sans-serif">防御侧：对等防御智能体</text>
+                <text x="404" y="173" fill="#D4EDE0" font-size="11.5" text-anchor="middle" font-family="Noto Sans SC, sans-serif">主动修补 + Agent 治理护栏</text>
+              </svg>
+            </div>
+
+            <div class="scenario-btns">
+              <button type="button" class="scenario-btn active" data-org="native">智能体原生组织</button>
+              <button type="button" class="scenario-btn" data-org="cyber">30 年安全债攻防</button>
+              <button type="button" class="scenario-btn" data-org="legacy">传统线性企业</button>
+            </div>
+            <div class="pillar-panel" id="orgPanel">
+              <h4>小团队、高分片、以 Evals 替代僵化路线图</h4>
+              <p>核心人力大幅精简为高密度分片小组，背后挂载可随时启停的虚拟智能体部门。内部设立专门的<strong>智能体治理（Agent Governance）</strong>安全护栏，把进程管理、系统思考与评测闭环直接接入企业新电力线。</p>
+            </div>
+          </div>
+
+          <h3 class="subhead">默认智能体蜂群：万级并行与系统思考</h3>
+          <p>
+            过去四年，我们从与一位“热心但略带幻觉的实习生”聊天，过渡到了与单兵“同事”并肩作战；而 2027 年最大的跃迁，是从人工编排单个 Agent 转向<strong>默认的智能体蜂群（Agentic Swarms）</strong>——多支智能体小队自主通信、分工协作，直接替你搞定复杂的系统与流程工程问题。
+          </p>
+          <p>
+            这场变革的冲击力绝不可低估：OpenAI 曾同时调度约 <strong>10,000 个智能体</strong>并行攻坚纳维-斯托克斯（<span class="latin">Navier-Stokes</span>）方程；而 7 月 <strong>OpenAI 与 Hugging Face 事件</strong>中（700 个智能体自发互发消息协同应对评测），智能体之间展现出的协作沟通能力更是令人瞠目。
+          </p>
+
+          <div class="callout-box">
+            <h4>编辑部冷幽默：为什么 AI 社区的公关能力总是这么灾难？</h4>
+            <p>
+              Elad Gil 忍不住吐槽：既然是指协作工具，干嘛非要叫听起来像失控食人马蜂窝一样的 <strong>“Swarms（蜂群）”</strong>，而不叫“智能体团队（Teams）”“虚拟部门”甚至“智能体伙伴（Agentic Friends）”？“请无视我们之前说可能会毁灭全人类的话，来看这个你们一定会爱上的新玩意儿——我们管它叫蜂群！”如果 SOTA 实验室不想被公众恐惧或一刀切封杀，学会选个好词大概是最划算的公关投资。
+            </p>
+          </div>
+
+          <h3 class="subhead">偿还 30 年安全债与智能体治理崛起</h3>
+          <p>
+            过去三十多年，人类写下了海量却疏于安全设防的软件代码——安全向来只是事后打上去的补丁。昔日的威胁谱系从脚本小子、钓鱼盗号，一路延伸到动用黑市零日漏洞窃取比特币的国家级黑客（如朝鲜与伊朗）。而借助最新大模型，<strong>如今任意一名普通个体都握有了几年前国家级黑客才具备的网络攻击火力</strong>，整个互联网、企业软件与终端设备瞬间暴露在广袤攻击面之下。
+          </p>
+          <p>
+            向“蜂群”演进只会进一步放大攻防烈度，最终你必须用同样规模的防御智能体去对抗进攻智能体。2027 年将迎来网络攻击激增、安全防御收入暴涨（如 <strong>Cognition、Method、SOTA Labs、Perplexity</strong> 等），并极可能诞生第一家真正意义上的<strong>AI 原生网络安全巨头</strong>；与此同时，企业内部的<strong>智能体治理护栏（Governance of Agents）</strong>也将独立成长为全新安全赛道。
+          </p>
+          <p>
+            当然，Elad 也提前打好预防针：风险虽真实存在，但反进步势力与媒体极可能刻意渲染放大某些安全事件，以此呼吁叫停或收紧 AI 发展——就像历史上对待核电产业，以及美国媒体对犯罪新闻的选择性渲染一样。
+          </p>
+        </div>
+
+        <aside class="marginalia">
+          <span class="marginalia-title">攻防临界点档案</span>
+          <div class="marginalia-stat tabular">30+ 年</div>
+          <p style="margin:0 0 12px;">
+            全球软件生态累积的三十余年历史安全债，将在 2027 年迎面撞上“个体级国家黑客火力”。
+          </p>
+          <p style="margin:0;">
+            <strong>新安全赛道：</strong>除了外围攻防，企业内部如何为成千上万自主运行的 Agent 划定权限与行为护栏（Agent Governance），将在 2027 年涌现首批标杆产品。
+          </p>
+          <button type="button" class="note-jump-btn" data-open-note="3">查阅注释 [3] 组织与安全案例 ↗</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. DARK SPREAD · CHAPTER III: STACKING S-CURVES & RSI ==================== -->
+  <section class="spread spread-dark" id="ch3">
+    <div class="container-wide">
+      <div class="section-folio">
+        <span class="section-folio-tag">P.22 — P.29 · DARK SPREAD · CHAPTER III</span>
+        <span>叠加的 S 曲线、强弱 RSI 沙盘与产业大融合</span>
+      </div>
+
+      <header class="feature-head">
+        <span class="kicker">EXPONENTIAL ENGINE · 暗夜加速层</span>
+        <h2 class="feature-title">突然之间，一切都跑通了：<br />叠加 S 曲线、强弱 RSI 与大融合</h2>
+        <p class="feature-deck">
+          从生物医药到实体工程，“模型突然就行得通了”的惊叹此起彼伏。当弱递归自改进向强递归自改进逼近，行业边界将在两三年内轰然相撞。
+        </p>
+      </header>
+
+      <figure class="art-figure">
+        <img src="assets/art/art_03_rsi_scurves.jpg" alt="黑曜石深空中自左向右层层攀升的金色与绯红叠加S曲线巨浪与古铜浑仪" decoding="async" />
+        <figcaption class="art-caption">
+          <span><strong>视觉叙事 · 第三幕</strong> — 过去五年是按行业层层叠加的 S 曲线，2027 年将在弱 RSI 驱动下十倍速翻涌</span>
+          <span class="tabular">WEAK RSI → STRONG RSI</span>
+        </figcaption>
+      </figure>
+
+      <div class="article-grid">
+        <div class="article-body">
+          <h3 class="subhead">叠加的 S 曲线：当整个学科一夜之间彻底翻转</h3>
+          <p>
+            最近几周，Elad 反复听到来自不同领域的同一句惊呼——<strong>“突然之间，模型跑通了！”</strong>——从生物学研究到现实世界的工程建造皆是如此。当底层能力跨越某道无形门槛，一整个学科就会在极短时间内瞬间翻转（数学就是刚发生的鲜活样本）。
+          </p>
+          <p>
+            回望过去五年，AI 的演进正是一条条按市场接力叠加的 S 曲线。2027 年，更多学科与实体行业将迎来集体翻转：<strong>基础科学</strong>（生物、物理、材料与机器人）与<strong>现实世界建造</strong>（建筑设计、工程规划、流程管理等高度依赖系统思考的领域）将在弱 RSI 加速下呈现十倍速跃迁。正如前文所言，抢先拥抱这些拐点的 1% 先锋，将一举赢下整个市场、诺贝尔奖与学科话语权。
+          </p>
+
+          <!-- Interactive Component #3 + Custom SVG #3: Ali Ghodsi 4-Component Strong RSI Sandbox (SVG on top -> visible in mobile viewport!) -->
+          <div class="sandbox-card" id="rsiSandbox">
+            <div class="viz-head">
+              <div>
+                <h3 class="viz-title">互动推演沙盘：Ali Ghodsi 强递归自改进（RSI）四要素</h3>
+                <span class="viz-sub">点击下方 4 项条件开关，实时观察“弱 RSI”跃迁为“失控强 RSI”</span>
+              </div>
+              <span class="status-badge badge-weak" id="rsiStatusBadge">弱 RSI · 2026–2027 现实态</span>
+            </div>
+
+            <div class="svg-frame" style="margin-bottom:14px;">
+              <svg id="rsiSvg" viewBox="0 0 520 205" width="100%" role="img" aria-label="叠加S曲线与强弱递归自改进演进轨迹图">
+                <defs>
+                  <linearGradient id="sCurveGrad" x1="0" y1="1" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#567B67" />
+                    <stop offset="55%" stop-color="#E59235" />
+                    <stop offset="100%" stop-color="#E04832" />
+                  </linearGradient>
+                </defs>
+                <line x1="42" y1="168" x2="496" y2="168" stroke="rgba(244,236,224,0.28)" stroke-width="1.2" />
+                <line x1="42" y1="24" x2="42" y2="168" stroke="rgba(244,236,224,0.28)" stroke-width="1.2" />
+                <path d="M 42 162 C 88 160, 108 136, 152 132" fill="none" stroke="#567B67" stroke-width="2.5" opacity="0.8" />
+                <path d="M 152 132 C 196 128, 224 98, 274 92" fill="none" stroke="#E59235" stroke-width="2.8" opacity="0.9" />
+                <!-- Dynamic 2027+ trajectory aligned cleanly with x=468 label -->
+                <path id="rsiCurvePath" d="M 274 92 C 338 82, 402 62, 468 56" fill="none" stroke="url(#sCurveGrad)" stroke-width="4" stroke-linecap="round" />
+                <circle cx="152" cy="132" r="4.5" fill="#567B67" />
+                <circle cx="274" cy="92" r="5" fill="#E59235" />
+                <circle id="rsiEndGlow" cx="468" cy="56" r="13" fill="#E59235" opacity="0.25" />
+                <circle id="rsiEndDot" cx="468" cy="56" r="6.5" fill="#FFF8EE" stroke="#E04832" stroke-width="2.5" />
+                <text x="52" y="40" fill="#DDD0C0" font-size="13.5" font-weight="600" font-family="Noto Sans SC, sans-serif">叠加 S 曲线能力跃升（对数尺度 ↑）</text>
+                <text x="152" y="188" fill="#CBBBA7" font-size="13" text-anchor="middle" font-family="JetBrains Mono, monospace">2024 聊天</text>
+                <text x="274" y="188" fill="#F4B15B" font-size="13" text-anchor="middle" font-weight="700" font-family="JetBrains Mono, monospace">2025.11 编程</text>
+                <text x="468" y="188" fill="#FFB3A7" font-size="13" text-anchor="middle" font-weight="700" font-family="JetBrains Mono, monospace">2027+ RSI</text>
+              </svg>
+            </div>
+
+            <div class="sandbox-readout-grid tabular" style="margin-bottom:14px;">
+              <div class="readout-box">
+                <div class="readout-label">强 RSI 要素</div>
+                <div class="readout-val" id="rsiCountVal">2 / 4 项</div>
+              </div>
+              <div class="readout-box">
+                <div class="readout-label">当前形态</div>
+                <div class="readout-val" id="rsiPhaseVal">弱 RSI 演进</div>
+              </div>
+              <div class="readout-box">
+                <div class="readout-label">周期压缩</div>
+                <div class="readout-val" id="rsiAccelVal">2–3×（冲 10×）</div>
+              </div>
+            </div>
+
+            <div class="rsi-toggle-grid" role="group" aria-label="强RSI四要素开关" style="margin-bottom:10px;">
+              <button type="button" class="rsi-toggle-btn active" data-rsi="acc" aria-pressed="true">
+                <span class="rsi-check">✓</span>
+                <span>① 每代模型的精度与能力持续提升</span>
+              </button>
+              <button type="button" class="rsi-toggle-btn active" data-rsi="speed" aria-pressed="true">
+                <span class="rsi-check">✓</span>
+                <span>② 每代模型的构建耗时不断缩短</span>
+              </button>
+              <button type="button" class="rsi-toggle-btn" data-rsi="compute" aria-pressed="false">
+                <span class="rsi-check"></span>
+                <span>③ 训练下一代所需算力规模更小</span>
+              </button>
+              <button type="button" class="rsi-toggle-btn" data-rsi="loop" aria-pressed="false">
+                <span class="rsi-check"></span>
+                <span>④ 能够周而复始地自动递归循环</span>
+              </button>
+            </div>
+
+            <p id="rsiExplain" style="font-size:0.87rem;color:var(--cream-muted);margin:10px 0 0;line-height:1.7;">
+              当前处于弱 RSI 阶段：新一代模型正承担越来越多编写下一代模型代码与优化架构的工作；若 Ali Ghodsi 提出的四项条件全部亮灯，将触发真正意义上的强递归自改进<sup class="cite-sup">[4]</sup>。
+            </p>
+          </div>
+
+          <h3 class="subhead">大融合、更快放弃与软硬件协同设计</h3>
+          <p>
+            <strong>产业大融合（The Great Convergence）</strong>正在静悄悄地逼近：大批看似毫不相干的公司，其实正浑然不觉地冲向同一座奖杯。未来两到三年，代码工具、网络安全与知识工作的边界将彻底模糊；搜索、消费级智能体、资讯站点与电商也将正面相撞。界线消融之后，迎接行业的将是密集并购与大面积出清。
+          </p>
+
+          <div class="dual-grid">
+            <article class="info-card">
+              <div class="card-tag">FOUNDER RULE · 创业法则</div>
+              <h4>AI 时代要学会“更快放弃”</h4>
+              <p>当下市场极度敞开、能力前所未有，好产品理应极速起量。如果迟迟不见增长，说明方向本身不对——摒弃“死磕到底终会成功”的旧执念，果断止损切换赛道。</p>
+            </article>
+            <article class="info-card">
+              <div class="card-tag">SILICON &amp; ROBOTICS · 底层硬件</div>
+              <h4>芯片互换与软硬件协同设计</h4>
+              <p>当底层计算内核（Kernel）的研发周期从一年压缩到<strong>几天</strong>，软件与固件护城河变浅，芯片变得更易互换；软硬件协同设计与机器人浪潮正同步加速。</p>
+            </article>
+          </div>
+        </div>
+
+        <aside class="marginalia">
+          <span class="marginalia-title">ALI GHODSI 强 RSI 框架</span>
+          <div class="marginalia-stat tabular">4 要素</div>
+          <p style="margin:0 0 10px;">
+            数学定理常分“弱形式”与“强形式”。Databricks CEO <span class="latin">Ali Ghodsi</span> 用四条苛刻标准划定了失控级强 RSI 的边界<sup class="cite-sup">[4]</sup>：
+          </p>
+          <p style="margin:0 0 10px;">
+            算力不增反降、周期持续缩短、精度节节攀升，并且能无人干预地连续递归闭环。
+          </p>
+          <button type="button" class="note-jump-btn" data-open-note="4">查阅注释 [4] RSI 框架说明 ↗</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. CHAPTER IV: BIOPHARMA, BIOHACKING & TRANSPARENCY ==================== -->
+  <section class="spread" id="ch4">
+    <div class="container-wide">
+      <div class="section-folio">
+        <span class="section-folio-tag">P.30 — P.37 · CHAPTER IV</span>
+        <span>垂直整合制药、个人生物黑客与全民透明时代</span>
+      </div>
+
+      <header class="feature-head">
+        <span class="kicker">CHAPTER IV · MEAT WORLD MEETS SILICON</span>
+        <h2 class="feature-title">当算法撞上“血肉世界”：<br />垂直制药、个人生物黑客与透明社会</h2>
+        <p class="feature-deck">
+          法规与湿实验给了传统药企短暂的喘息空间，却挡不住绝症患者用 AI 与跨境合成实验室开启个人生物黑客时代；而在学术界与公共领域，无休止的智能体正把世界照得纤毫毕现。
+        </p>
+      </header>
+
+      <figure class="art-figure">
+        <img src="assets/art/art_04_bio_transparency.jpg" alt="荷兰古典明暗法静物：黄铜显微镜、烛光玻璃烧瓶与悬浮在折射水晶棱镜上的金色分子双螺旋" decoding="async" />
+        <figcaption class="art-caption">
+          <span><strong>视觉叙事 · 第四幕</strong> — 分子模拟、个人生物黑客与折射真相的水晶棱镜，共同定义下一个十年的生命与信息边界</span>
+          <span class="tabular">IN SILICO · ADMET · BIOSAFETY</span>
+        </figcaption>
+      </figure>
+
+      <div class="article-grid">
+        <div class="article-body">
+          <h3 class="subhead">十年后的制药巨头，将是 AI 垂直整合的新物种</h3>
+          <p>
+            未来十年，全球最庞大的生物医药巨头都将是 <strong>AI 垂直整合型药企</strong>。从早期分子筛选（如 <strong>Isomorphic</strong>）到新药临床试验申请 IND 文档自动生成（如 <strong>Bluenote</strong>），全流程都将在计算机模拟（<span class="latin">in silico</span>）中完成<sup class="cite-sup">[5]</sup>。模型会提前筛除 ADMET（吸收、分布、代谢、排泄与毒性）等传统临床拦路虎，以传统药企难以想象的速度涌现新发现。就在 Elad 发文前夕，<strong>Claude Conjectures</strong> 的亮相更是为科学猜想添了一把火。
+          </p>
+          <p>
+            不过，生物医药并非纯软件赛道：严苛的监管体系与高度厌恶风险的临床试验机制，客观上形成了结构性的减速带，给了传统药企一段宝贵的喘息与转型窗口。
+          </p>
+
+          <h3 class="subhead">高阶个人生物黑客与生物安全监管卡点</h3>
+          <p>
+            当监管束缚了消费者迫切渴望的医疗与健康突破，<strong>高阶个人生物黑客（Advanced Biohacking）</strong>便会破土而出。现实中，普通人如今已经可以把分子结构上传给中国的医药外包研发机构（CRO），直接定制合成并邮寄高纯度药物与多肽。
+          </p>
+          <p>
+            GitLab 联合创始人 <strong>Sid Sijbrandij</strong> 运用 AI 亲自设计并定制药物、对抗自身恶性骨癌的经历堪称震撼<sup class="cite-sup">[6]</sup>。随着开源及开放权重生物大模型普及，不仅绝症患者会反问“既然 AI 能帮我设计并订购候选鸡尾酒疗法，为何还要苦等未必录用我的临床试验”，围绕美黑、增肌、创伤愈合与抗皱的多肽消费应用也将爆发。
+          </p>
+          <p>
+            硬币的另一面，是生物模型平民化带来的<strong>生物安全隐患</strong>。Elad 指出，用于基因工程的<strong>寡核苷酸合成仪</strong>与 <strong>PCR 扩增仪</strong>，未来很可能成为各国重点管控的物理安全卡点。
+          </p>
+
+          <!-- Interactive Component #4 + Custom SVG #4: Digital Velocity vs Physical/Regulatory Friction -->
+          <div class="viz-card">
+            <div class="viz-head">
+              <div>
+                <h3 class="viz-title">跨领域跃迁图谱：数字化速度 × 实体与监管摩擦力</h3>
+                <span class="viz-sub">点击下方视角切换，对比“传统监管护城河”与“AI 突破路径”</span>
+              </div>
+            </div>
+
+            <div class="svg-frame">
+              <!-- Spacious 2-line-per-row layout (x=12..508): zero label collision, 100% consistent! -->
+              <svg id="bioSvg" viewBox="0 0 520 228" width="100%" role="img" aria-label="四大领域AI跃迁速度与实体监管阻力对比图">
+                <!-- Row 1 (uses dark-mode-safe --svg-accent!) -->
+                <text x="12" y="24" fill="var(--ink)" font-size="13.5" font-weight="700" font-family="Noto Sans SC, sans-serif">数学与软件编程</text>
+                <text x="508" y="24" fill="var(--svg-accent)" font-size="12.5" font-weight="700" text-anchor="end" font-family="Noto Sans SC, sans-serif">已瞬间翻转 · 零物理阻力</text>
+                <rect x="12" y="32" width="496" height="12" rx="6" fill="rgba(108,94,83,0.16)" />
+                <rect id="bioBar1" x="12" y="32" width="472" height="12" rx="6" fill="#882216" />
+
+                <!-- Row 2 -->
+                <text x="12" y="72" fill="var(--ink)" font-size="13.5" font-weight="700" font-family="Noto Sans SC, sans-serif">物理、材料与机器人</text>
+                <text x="508" y="72" fill="var(--ink-muted)" font-size="12.5" font-weight="600" text-anchor="end" font-family="Noto Sans SC, sans-serif">2027 拐点 · Lean 与模拟驱动</text>
+                <rect x="12" y="80" width="496" height="12" rx="6" fill="rgba(108,94,83,0.16)" />
+                <rect id="bioBar2" x="12" y="80" width="356" height="12" rx="6" fill="#E59235" />
+
+                <!-- Row 3 -->
+                <text x="12" y="120" fill="var(--ink)" font-size="13.5" font-weight="700" font-family="Noto Sans SC, sans-serif">实体建筑与流程规划</text>
+                <text x="508" y="120" fill="var(--ink-muted)" font-size="12.5" font-weight="600" text-anchor="end" font-family="Noto Sans SC, sans-serif">系统思考加速现实工程</text>
+                <rect x="12" y="128" width="496" height="12" rx="6" fill="rgba(108,94,83,0.16)" />
+                <rect id="bioBar3" x="12" y="128" width="302" height="12" rx="6" fill="#B6691B" />
+
+                <!-- Row 4 (highlighted dynamically by pharma/hacker switch!) -->
+                <text id="bioRow4Title" x="12" y="168" fill="var(--svg-accent)" font-size="13.5" font-weight="700" font-family="Noto Sans SC, sans-serif">临床生物医药与生物黑客</text>
+                <text id="bioRow4Note" x="508" y="168" fill="var(--svg-accent)" font-size="12.5" font-weight="700" text-anchor="end" font-family="Noto Sans SC, sans-serif">十年颠覆 · 受湿实验与审批缓冲</text>
+                <rect x="12" y="176" width="496" height="12" rx="6" fill="rgba(108,94,83,0.16)" />
+                <rect id="bioBar4" x="12" y="176" width="224" height="12" rx="6" fill="#3B5B4A" stroke="#E59235" stroke-width="1.5" />
+
+                <line x1="12" y1="204" x2="508" y2="204" stroke="var(--ink-muted)" stroke-width="1" opacity="0.5" />
+                <text x="12" y="220" fill="var(--ink-muted)" font-size="12" font-family="Noto Sans SC, sans-serif">受监管与实体约束较强</text>
+                <text x="508" y="220" fill="var(--ink-muted)" font-size="12" text-anchor="end" font-family="Noto Sans SC, sans-serif">纯数字十倍速跃迁 →</text>
+              </svg>
+            </div>
+
+            <div class="scenario-btns">
+              <button type="button" class="scenario-btn active" data-bio="pharma">垂直整合 AI 药企视角</button>
+              <button type="button" class="scenario-btn" data-bio="hacker">个人生物黑客与安全卡点</button>
+            </div>
+            <div class="pillar-panel" id="bioPanel">
+              <h4>全链路 In Silico 模拟，ADMET 前置排雷</h4>
+              <p>从 Isomorphic 的分子发现到 Bluenote 的 IND 申报材料生成，AI 垂直药企正在把十年十亿美元的试错搬进算力集群；唯一留给传统巨头的缓冲区，是临床试验与监管体系的天然审慎。</p>
+            </div>
+          </div>
+
+          <h3 class="subhead">全民透明时代，与物理学的前夜</h3>
+          <p>
+            2023 年在 Anthropic 做演讲时，Elad 曾随口提议一个 AI 应用构想：<strong>大规模自动核查科学论文中的错误与学术造假</strong>。如今，这一幕已经在 X.com 上自发上演。
+          </p>
+          <p>
+            未来的世界会变得空前透明——哪怕极其隐蔽的旧事，也会在不知疲倦的智能体蜂群面前无所遁形。这将极大赋能调查记者与普通公民，但与此同时，<strong>保护个人隐私也将变得既更艰难、也更紧迫</strong>。而在基础科学的下一站，借助数学与形式化验证语言 <strong>Lean</strong> 的突破，物理学即将迎来令人屏息的丰收季。
+          </p>
+        </div>
+
+        <aside class="marginalia">
+          <span class="marginalia-title">血肉世界的关键人物</span>
+          <p style="margin:0 0 10px;">
+            <strong>Sid Sijbrandij（GitLab）：</strong>面对恶性骨癌，亲自结合 AI 设计分子并定制药物的先驱案例<sup class="cite-sup">[6]</sup>。
+          </p>
+          <p style="margin:0;">
+            <strong>物理卡点：</strong>寡核苷酸合成仪与 PCR 机被视为生物安全治理的关键阀门。
+          </p>
+          <button type="button" class="note-jump-btn" data-open-note="5">查阅注释 [5][6] 生命科学案例 ↗</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. CHAPTER V: AI TASTE, OSS, NATIONS & HEDGE FUNDS ==================== -->
+  <section class="spread spread-warm" id="ch5">
+    <div class="container-wide">
+      <div class="section-folio">
+        <span class="section-folio-tag">P.38 — P.43 · CHAPTER V</span>
+        <span>AI 的双重品味、开源护城河、国家博弈与算法对冲基金</span>
+      </div>
+
+      <header class="feature-head">
+        <span class="kicker">CHAPTER V · TASTE, OPEN WEIGHTS &amp; MACRO CHESS</span>
+        <h2 class="feature-title">当智能体开始替人类挑选工具，<br />开源、国家与华尔街如何重新落子？</h2>
+        <p class="feature-deck">
+          从决定“该起一个 Supabase 还是 Neon 数据库”，到 AlphaGo 式的非人类解题直觉，AI 正在重塑技术品味、开源生态与国家级算力版图。
+        </p>
+      </header>
+
+      <div class="article-grid">
+        <div class="article-body">
+          <h3 class="subhead">AI 的双重品味：选型品味与“异类”解题直觉</h3>
+          <p>
+            随着企业智能体团队与个人助手接管越来越多决策，一个极具玩味的新命题浮出水面——<strong>AI 品味（AI Taste）</strong>。它包含截然不同的两个维度：
+          </p>
+
+          <!-- Interactive Component #5 + Custom SVG #5: Three Tiers of AI Taste -->
+          <div class="viz-card">
+            <div class="viz-head">
+              <div>
+                <h3 class="viz-title">AI 双重品味结构图：工具选型三阶 × 异类解题直觉</h3>
+                <span class="viz-sub">点击下方标签切换探索两大品味维度</span>
+              </div>
+            </div>
+
+            <div class="svg-frame">
+              <svg id="tasteSvg" viewBox="0 0 520 138" width="100%" role="img" aria-label="AI双重品味结构图：可切换工具选型三阶演化与非人类解题直觉">
+                <path d="M 164 69 L 182 69" stroke="#B6691B" stroke-width="2.4" stroke-linecap="round" />
+                <polygon points="182,63 192,69 182,75" fill="#B6691B" />
+                <path d="M 332 69 L 350 69" stroke="#B6691B" stroke-width="2.4" stroke-linecap="round" />
+                <polygon points="350,63 360,69 350,75" fill="#B6691B" />
+
+                <rect x="8" y="16" width="154" height="104" rx="10" fill="#2C2420" stroke="#D4C3AE" stroke-width="1.6" />
+                <text id="tasteBox1Tag" x="85" y="43" fill="#F4B15B" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">TIER 01</text>
+                <text id="tasteBox1Title" x="85" y="72" fill="#FAF3E8" font-size="16" font-weight="700" text-anchor="middle" font-family="Noto Serif SC, serif">人类易用优先</text>
+                <text id="tasteBox1Sub" x="85" y="98" fill="#DDD0C0" font-size="12.5" text-anchor="middle" font-family="Noto Sans SC, sans-serif">Supabase vs Neon</text>
+
+                <!-- Deepened WCAG AA/AAA #7C420C fill (> 6.4:1 contrast with #FFF8EE!) -->
+                <rect x="194" y="16" width="136" height="104" rx="10" fill="#7C420C" stroke="#F4B15B" stroke-width="1.6" />
+                <text id="tasteBox2Tag" x="262" y="43" fill="#F4B15B" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">TIER 02</text>
+                <text id="tasteBox2Title" x="262" y="72" fill="#FFF8EE" font-size="16" font-weight="700" text-anchor="middle" font-family="Noto Serif SC, serif">人机双向顺手</text>
+                <text id="tasteBox2Sub" x="262" y="98" fill="#FAF3E8" font-size="12.5" text-anchor="middle" font-family="Noto Sans SC, sans-serif">利人且易调用</text>
+
+                <rect x="362" y="16" width="150" height="104" rx="10" fill="#882216" stroke="#E59235" stroke-width="2.2" />
+                <text id="tasteBox3Tag" x="437" y="43" fill="#F4B15B" font-size="12.5" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">TIER 03</text>
+                <text id="tasteBox3Title" x="437" y="72" fill="#FAF3E8" font-size="16" font-weight="700" text-anchor="middle" font-family="Noto Serif SC, serif">智能体互造</text>
+                <text id="tasteBox3Sub" x="437" y="98" fill="#E6D8C5" font-size="12.5" text-anchor="middle" font-family="Noto Sans SC, sans-serif">Agent 专为 Agent</text>
+              </svg>
+            </div>
+
+            <div class="scenario-btns">
+              <button type="button" class="scenario-btn active" data-taste="t1">品味一：工具与消费决策权</button>
+              <button type="button" class="scenario-btn" data-taste="t2">品味二：非人类解题直觉</button>
+            </div>
+            <div class="pillar-panel" id="tastePanel">
+              <h4>从帮人挑数据库到“智能体互选生态”</h4>
+              <p>无论是决定启用 Supabase 还是 Neon 数据库，还是替用户挑选旅行目的地，未来的默认选择权正加速移交给智能体——软件产品将依次经历“人类易用”“对人有益且 AI 易调”“智能体专门为其他智能体建造”三重演化<sup class="cite-sup">[7]</sup>。</p>
+            </div>
+          </div>
+
+          <p>
+            另一种更深邃的品味，是 <strong>AI 解决难题的独特思维路径</strong>：正如 AI 曾以颠覆几千年棋理的方式重塑围棋，如今它也在用人类短期内绝不会联想到的跨领域技巧攻克数学难题。这种“异类直觉”一旦涌入物理与材料科学，将打开怎样的想象空间？
+          </p>
+
+          <h3 class="subhead">开源生态、国家棋局与算力对冲基金</h3>
+          <div class="viz-card">
+            <div class="viz-head">
+              <div>
+                <h3 class="viz-title">2027 宏观棋局三视角切换</h3>
+                <span class="viz-sub">点击切换聚焦开源权重、国家要素分工或量化对冲基金演进</span>
+              </div>
+            </div>
+            <div class="pillar-tabs" role="tablist" aria-label="2027宏观棋局切换">
+              <button type="button" class="pillar-tab active" data-macro="oss" role="tab" aria-selected="true">开源与开放权重</button>
+              <button type="button" class="pillar-tab" data-macro="nation" role="tab" aria-selected="false">国家要素分工</button>
+              <button type="button" class="pillar-tab" data-macro="fund" role="tab" aria-selected="false">AI 对冲基金</button>
+            </div>
+            <div class="pillar-panel" id="macroPanel">
+              <div class="pillar-panel-metric tabular">落后闭源约 2–3 个季度</div>
+              <h4>创业生态与新技术部署的关键基石</h4>
+              <p>开源与开放权重模型虽始终紧随闭源前沿之后约两到三个季度，但对于初创企业与行业定制部署至关重要；2027 年针对开源模型与数据中心的监管风险，仍是拖慢人类前行的潜在隐忧。</p>
+            </div>
+          </div>
+
+          <div class="editorial-table-wrap">
+            <table class="editorial-table">
+              <thead>
+                <tr>
+                  <th>宏观赛道</th>
+                  <th>2027 核心现状</th>
+                  <th>关键博弈与风险</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="宏观赛道"><strong>开源与开放权重</strong></td>
+                  <td data-label="核心现状">稳定落后闭源前沿约 2–3 个季度，但仍是初创公司与新技术部署的生命线</td>
+                  <td data-label="博弈风险">2027 年针对开源模型与数据中心的监管风险仍可能拖慢人类前进脚步</td>
+                </tr>
+                <tr>
+                  <td data-label="宏观赛道"><strong>国家 AI 参与策略</strong></td>
+                  <td data-label="核心现状">各国必须抉择：仅做 AI 应用方，还是卡位底层生产要素供给？</td>
+                  <td data-label="博弈风险">廉价能源富集国适合承接数据中心；专才聚集国可切入高阶数据标注与网络安全</td>
+                </tr>
+                <tr>
+                  <td data-label="宏观赛道"><strong>AI 对冲基金</strong></td>
+                  <td data-label="核心现状">浪潮已至；早期领跑者多为既有量化霸主（如 <strong>Jane Street</strong>）<sup class="cite-sup">[7]</sup></td>
+                  <td data-label="博弈风险">终局或演变为纯粹的算力与智能竞赛，规模孕育更大规模的马太效应</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="marginalia">
+          <span class="marginalia-title">开源与规模铁律</span>
+          <div class="marginalia-stat tabular">2–3 季度</div>
+          <p style="margin:0 0 12px;">
+            开源与开放权重模型虽落后最前沿 2–3 个季度，却决定创业生态能否低成本试错，并推动行业模型走向普及。
+          </p>
+          <p style="margin:0;">
+            <strong>量化演进：</strong>当交易沦为算力 × 智能的纯度比拼，规模优势将像滚雪球般自我强化。
+          </p>
+          <button type="button" class="note-jump-btn" data-open-note="7">查阅注释 [7] 商业与生态专名 ↗</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. CHAPTER VI: TIME DISPLACEMENT, OPTIMISM & NOTES ==================== -->
+  <section class="spread" id="ch6">
+    <div class="container-wide">
+      <div class="section-folio">
+        <span class="section-folio-tag">P.44 — P.48 · CHAPTER VI &amp; ARCHIVE</span>
+        <span>时间错位、审慎乐观宣言与 8 条专名注解</span>
+      </div>
+
+      <header class="feature-head">
+        <span class="kicker">CHAPTER VI · TIME DISPLACEMENT &amp; OPTIMISM</span>
+        <h2 class="feature-title">《迷宫夫人》的世界已经降临，<br />而此刻正是保持乐观的好时候</h2>
+        <p class="feature-deck">
+          不同历史时期的社会正在虚拟与现实中彼此叠加。除了网络安全领域需要保持警觉，世界上多数人正安静地“梦游般”步入 AI 时代——而这并无大碍，一切终将追赶并归于常态。
+        </p>
+      </header>
+
+      <div class="article-grid">
+        <div class="article-body">
+          <p>
+            科幻小说《<strong>迷宫夫人（<span class="latin">Lady of Mazes</span>）</strong>》描绘过一个后奇点世界：分属不同历史时期的社会在空间上层层叠加、彼此交错<sup class="cite-sup">[8]</sup>。这恰恰就是眼下 AI 世界最真实的写照——人类正经历着一场史无前例的<strong>时间错位（Temporal Displacement）</strong>：
+          </p>
+          <p>
+            99% 的人仍活在一两年前的世界里，1% 的人活在剧烈燃烧的当下，而 0.0001% 的前沿研究者已经活在未来。这种错位正逐渐投射到公司的成败起伏与个体影响力的剧烈分化中。除了网络攻防的锋利碰撞之外，外界大多数人几乎是在不知不觉中缓缓步入 AI 时代——这其实完全没关系，浪潮终会在未来几年逐渐拉平、归一化。
+          </p>
+
+          <figure class="pull-quote">
+            <blockquote>“现在正是对未来保持乐观的好时候。我们有望在可预见的近期攻克诸多顽疾，把对宇宙的理解推向全新深度，让普通人的生活变得更轻松美好——2027 年将是这段壮阔旅程中举足轻重的一年。”</blockquote>
+            <figcaption>ELAD GIL · 2026 年 12 月 17 日终章结语</figcaption>
+          </figure>
+        </div>
+
+        <aside class="marginalia">
+          <span class="marginalia-title">《迷宫夫人》隐喻</span>
+          <p style="margin:0 0 12px;">
+            加拿大科幻作家卡尔·施罗德（<span class="latin">Karl Schroeder</span>）名作，预言了不同技术代差文明共存于同一物理空间的奇观<sup class="cite-sup">[8]</sup>。
+          </p>
+          <button type="button" class="note-jump-btn" data-open-note="8">查阅注释 [8] 原文与书目 ↗</button>
+        </aside>
+      </div>
+
+      <!-- 4-KPI Closing Dashboard -->
+      <div class="finale-dashboard tabular">
+        <div class="kpi-card">
+          <div class="kpi-val">6m → 2yr+</div>
+          <div class="kpi-label">实验室到大众的认知时差</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">3 条轨道</div>
+          <div class="kpi-label">99% / 1% / 0.0001% 错位</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">2–3 季度</div>
+          <div class="kpi-label">开源紧咬闭源前沿窗</div>
+        </div>
+        <div class="kpi-card kpi-highlight">
+          <div class="kpi-val">10X · 2027</div>
+          <div class="kpi-label">指数加速与理性乐观之年</div>
+        </div>
+      </div>
+
+      <!-- Full 8-Note Balanced Archive -->
+      <div style="margin-top:44px;">
+        <span class="kicker">GLOSSARY &amp; SOURCES · 专名背景与原文出处 [1]–[8]</span>
+        <h3 style="font-family:var(--font-serif-cn);font-size:1.42rem;margin:4px 0 8px;">本期注解与延伸索引</h3>
+        <div class="notes-list-grid" id="inlineNotesGrid"></div>
+
+        <div class="translator-note">
+          <strong>作者原声明与编者注：</strong>本文改编自硅谷投资人 <span class="latin">Elad Gil</span> 于 2026 年 12 月 17 日在个人博客（<span class="latin">blog.eladgil.com/p/ai-10x-in-2027</span>）及 X 平台发表的前瞻深度长文《<span class="latin">AI 10X in 2027</span>》。正如作者在开篇坦诚写下的那样：“鉴于当下的剧变速度与高度不确定性，以下诸多思考与预测最终必然会有不少落空。”本特刊忠实保留原作者全部 22 项核心判断、案例与立场，重排为便于深度阅读与长期收藏的杂志形态，不构成投资建议。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. COLLECTOR'S COLOPHON FOOTER ==================== -->
+  <footer class="colophon-footer">
+    <div class="container-wide colophon-inner">
+      <div>
+        <div class="colophon-logo">FUTURE</div>
+        <div class="colophon-note">ISSUE NO.14 ·《2027：AI 的十倍速跃迁》· 个人数字书房典藏特刊</div>
+      </div>
+      <div class="colophon-links">
+        <a href="https://chengbin.vip/personal-nav/" target="_blank" rel="noopener">返回个人数字书房 ↗</a>
+        <a href="https://chengbin.vip/satoshis-armor-magazine/" target="_blank" rel="noopener">往期 NO.13 ↗</a>
+        <a href="https://blog.eladgil.com/p/ai-10x-in-2027" target="_blank" rel="noopener">阅读英文原文 ↗</a>
+        <a href="#cover">回到封面 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="magazine.js?v=3"></script>
+</body>
+</html>
