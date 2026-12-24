@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FUTURE · ISSUE NO.16 · 中国社区卫生服务中心慢病管理实践与未来五年（2026—2031）</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314263D'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='900' fill='%23E59B48'%3EF%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body>
+
+  <!-- Opaque Progress Bar -->
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- Sticky Folio Bar -->
+  <header class="folio-bar on-dark" id="folioBar">
+    <div class="folio-left">
+      <a href="#cover" class="folio-brand">FUTURE</a>
+      <span class="folio-divider" aria-hidden="true"></span>
+      <span class="folio-section" id="folioSection">ISSUE NO.16 · 中国社区慢病管理（2026—2031）</span>
+    </div>
+    <div class="folio-actions">
+      <button type="button" class="folio-btn" id="openTocBtn" aria-controls="tocDrawer" aria-expanded="false">目录</button>
+      <button type="button" class="folio-btn" id="openCiteBtn" aria-controls="citeDrawer" aria-expanded="false">文献</button>
+      <button type="button" class="folio-btn" id="themeToggleBtn" aria-label="切换暗夜阅读模式">
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+        <span class="desktop-only">暗夜</span>
+      </button>
+      <a class="folio-btn desktop-only" href="https://chengbin.vip/personal-nav/" target="_blank" rel="noopener">书房 ↗</a>
+    </div>
+  </header>
+
+  <!-- Accessible Drawers -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <aside class="drawer-panel" id="tocDrawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="tocTitle">
+    <div class="drawer-head">
+      <h2 class="drawer-title" id="tocTitle">NO.16 典藏特刊目录</h2>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="关闭目录">×</button>
+    </div>
+    <div class="drawer-body" id="tocList"></div>
+  </aside>
+
+  <aside class="drawer-panel" id="citeDrawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="citeTitle">
+    <div class="drawer-head">
+      <h2 class="drawer-title" id="citeTitle">政策文号与循证文献档案</h2>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="关闭文献档案">×</button>
+    </div>
+    <div class="drawer-body">
+      <input type="search" id="citeSearchInput" class="cite-search" placeholder="检索文号、期刊或城市（如 医保发 / BMJ / 宝安）…" aria-label="检索文献" />
+      <div id="citeList"></div>
+    </div>
+  </aside>
+
+  <!-- ==================== 0. COVER SPREAD ==================== -->
+  <section class="cover-band" id="cover">
+    <div class="container-wide cover-grid">
+      <div>
+        <div class="cover-book">
+          <img src="assets/art/cover.jpg" alt="FUTURE 第16期封面原画：暮色下的中国社区卫生服务中心灯火与金色心跳弧线" decoding="async" />
+          <div class="cover-overlay">
+            <div>
+              <div class="cover-top-meta">
+                <span>NO.16 · 2026.12</span>
+                <span>卫生政策深度特刊</span>
+              </div>
+              <div class="cover-masthead">FUTURE</div>
+            </div>
+            <div class="cover-bottom">
+              <div class="cover-story-tag">COVER STORY · 84-PAGE REPORT</div>
+              <h2 class="cover-story-title">主动健康守门人</h2>
+              <p class="cover-story-sub">社区慢病管理实践与 2026—2031 跃迁</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="cover-kicker">HEALTHCARE POLICY &amp; PRIMARY CARE · DEEP RESEARCH</div>
+        <h1 class="cover-title">从低成本开药窗口，<br />迈向<em>主动健康守门人</em></h1>
+        <p class="cover-deck">
+          站在 2026 年年末——“十五五”规划开局之年与《医疗卫生强基工程实施方案》实施元年。本期特刊完整浓缩并重排 84 页深度研究报告，横跨十七年政策脉络、六大地方标杆、五大“低水平锁死”痛点与未来五年三阶段转型路线图。
+        </p>
+        <div class="cover-meta-line tabular">报告时间：2026 年 12 月 · 数据口径：国家卫健委 2025 统计公报 &amp; 2026 最新部委政策</div>
+        <div class="cover-cta">
+          <a href="#exec-summary" class="btn-amber">开始阅读特刊 ↓</a>
+          <button type="button" class="btn-outline-cream" id="coverCiteBtn">查阅政策与文献档案</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EXEC SUMMARY ==================== -->
+  <section class="band band-paper" id="exec-summary">
+    <div class="container-wide">
+      <span class="eyebrow">EXECUTIVE SUMMARY · 卷首语与核心仪表盘</span>
+      <h2 class="sec-title">一张全景图看懂中国社区慢病管理的临界点</h2>
+      <hr class="sec-rule" />
+
+      <div class="editorial-split">
+        <div class="prose">
+          <p class="drop-cap">这一年——二〇二五年底，全国社区卫生服务中心年诊疗量历史上首次突破 <strong>10.0 亿人次</strong>大关，基层医疗卫生机构总诊疗量达到 56.5 亿人次、占全国总量的 <strong>53.1%</strong>。与此同时，60 岁及以上老年人口攀升至 <strong>3.23 亿（23.0%）</strong>，其中超过 78% 罹患慢性病，老年潜在不适当用药（PIM）发生率高达 <strong>34.8%</strong><sup class="cite-sup">[S01][S02]</sup>。</p>
+          <p>一边是持续十七年的财政提标——基本公卫人均补助从 2009 年的 15 元涨至 2025—2026 年的 <strong>99 元/人·年</strong>，按 2025 年末 14.05 亿人口估算总规模逼近 1,390 亿元；另一边却是冰冷的流行病学“剪刀差”：全国成人高血压真实控制率仅 <strong>12.9%—16.8%</strong>，而公卫上报控制率却高达 <strong>67.7%</strong><sup class="cite-sup">[A02][A01]</sup>。</p>
+          <blockquote class="pull-quote">
+            “投入持续加码、硬件显著改善”与“人群真实控制率低位徘徊、患者仍向三级医院虹吸”——决定未来五年成败的，不是再建多少面墙，而是谁来重塑那根支付与考核的指挥棒。
+          </blockquote>
+        </div>
+        <aside class="marginalia">
+          <h4>EDITOR'S NOTE · 编者按</h4>
+          <p>本期特刊严格忠实原报告 84 页全部核心数据与 2026 年 12 月最新政策口径，并将晦涩的公文长表转化为 <strong>7 组定制数据与结构 SVG 图谱</strong> 与 <strong>5 套交互研判工具</strong>。</p>
+          <button type="button" class="margin-btn" data-open-cite>查阅权威信源与文号 ↗</button>
+        </aside>
+      </div>
+
+      <div class="kpi-grid tabular" id="heroKpiGrid"></div>
+      <div class="theses-grid" id="fourThesesGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== CH 01: POLICY & MACRO ==================== -->
+  <section class="band band-warm" id="ch-policy">
+    <div class="container-wide">
+      <span class="eyebrow">CHAPTER 01 · POLICY &amp; MACRO LANDSCAPE</span>
+      <h2 class="sec-title">政策演进十七年与宏观全景（2009—2026）</h2>
+      <p class="sec-lead">顶层设计并非线性叠加，而是经历了“制度奠基—战略升维—提质扩面—强基攻坚”四个阶段；2026 年，卫健、医保、财政、发改罕见同频共振。</p>
+      <hr class="sec-rule" />
+
+      <div class="chapter-prose">
+        <p>回望 2009 年新医改启幕，国家基本公共卫生服务从人均 15 元起步，第一次将高血压与 2 型糖尿病管理免费送到居民家门口。十七年过去，政策追问的重心已悄然换挡——不再是“有没有机构、建没建档案”，而是“管不管得住、患者留不留得下、医保支不支持”。</p>
+        <p>这一换挡在 2025 至 2026 年迎来集中落子。从国务院批复强基工程到三部门医保强基 14 条，政策第一次把真金白银指向基层：长处方松绑不再计入次均费用考核，个性化家医签约包放开收费，慢阻肺则打破十五年“两病”定式正式入列基本公卫<sup class="cite-sup">[P03][P05]</sup>。</p>
+        <button type="button" class="ch-cite-pill" data-cite="P03">查阅本章政策文号 [P03/P05] ↗</button>
+      </div>
+
+      <div class="chart-grid-2">
+        <!-- SVG 1: Public Health Per-Capita Subsidy 2009–2026 -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <h3 class="chart-title">图 1-1 · 基本公卫人均补助演进（元/人·年）</h3>
+            <span class="chart-sub tabular">2009—2026 · 2025 估算近 1,390 亿元</span>
+          </div>
+          <svg id="svgSubsidy" viewBox="0 0 520 226" width="100%" role="img" aria-label="2009至2026年国家基本公共卫生服务人均财政补助柱状图"></svg>
+          <div class="svg-tooltip" id="subsidyTooltip">悬停或点击柱体查看对应年份关键政策节点（2009—2026）。</div>
+        </div>
+
+        <!-- SVG 2: Managed Population vs Estimated Total Burden -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <h3 class="chart-title">图 1-2 · 三大慢病患病盘 vs 2025 基层在管</h3>
+            <span class="chart-sub tabular">单位：亿人（含覆盖率缺口）</span>
+          </div>
+          <svg id="svgCoverage" viewBox="0 0 520 226" width="100%" role="img" aria-label="高血压、糖尿病、慢阻肺总患病人数与2025基层在管人数对比图"></svg>
+        </div>
+      </div>
+
+      <!-- SVG 3 (NEW): 表/图 1-3 Managed Population Trend 2020–2025 -->
+      <div class="chart-card">
+        <div class="chart-head">
+          <h3 class="chart-title">图 1-3 · 2020—2025 全国基层公卫重点人群在管规模演进</h3>
+          <span class="chart-sub tabular">单位：万人（来源：表 1-3 / 2025 统计公报）</span>
+        </div>
+        <svg id="svgManaged" viewBox="0 0 520 230" width="100%" role="img" aria-label="2020至2025年65岁以上老年人、高血压、糖尿病与慢阻肺在管规模变化趋势图"></svg>
+      </div>
+
+      <h3 class="sub-heading">表 1-1 · 核心政策演进全景（可按阶段筛选）</h3>
+      <div class="tab-bar policy-filter-wrap" id="policyStageTabs" role="tablist" aria-label="政策阶段筛选"></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>年份</th><th>阶段</th><th>核心政策文件与文号</th><th>发文主体</th><th>关键突破与量化部署</th></tr>
+          </thead>
+          <tbody id="policyTableBody"></tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-heading">表 1-2 · 主要慢性病流行病学与基层覆盖剪刀差</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>疾病/危险因素</th><th>流行病学规模</th><th>死亡与负担</th><th>临床“三率”</th><th>2025 在管人数/覆盖</th></tr>
+          </thead>
+          <tbody id="diseaseTableBody"></tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-heading">表 1-4 · 2019—2025 社区卫生体系宏观指标演进</h3>
+      <div class="table-wrap">
+        <table class="data-table tabular">
+          <thead>
+            <tr><th>指标名称</th><th>2019</th><th>2021</th><th>2023</th><th>2024</th><th>2025</th><th>趋势/变化</th></tr>
+          </thead>
+          <tbody id="macroTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CH 02: FOUR FRONTLINE LOOPS ==================== -->
+  <section class="band band-paper" id="ch-loops">
+    <div class="container-wide">
+      <span class="eyebrow">CHAPTER 02 · FRONTLINE CLOSED LOOPS</span>
+      <h2 class="sec-title">一线业务四大实践闭环：从“量血压开药”到主动健康</h2>
+      <p class="sec-lead">依托全国 37,580 个社区卫生服务中心（站）与超 90% 的国家能力达标率，一线社区已初步跑通涵盖早筛早诊、多病共管、药学创新与非药物处方的四大闭环。</p>
+      <hr class="sec-rule" />
+
+      <figure class="art-spread">
+        <img src="assets/art/art_01_loops.jpg" alt="温暖晨光中的社区卫生服务中心，全科医生在青绿玻璃隔断与竹影庭院前为老年夫妇进行慢病沟通" decoding="async" />
+        <figcaption><span><strong>CHAPTER 02</strong> · 社区“诊前—诊中—诊后”一站式空间重构</span><span>特约编辑插画</span></figcaption>
+      </figure>
+
+      <div class="chapter-prose">
+        <p>过去十年，走进许多社区卫生服务中心，居民的典型记忆停留在“血压计、血糖仪、听诊器”老三件与排长队的续方窗口。而在 2023—2026 年的先行改造样本中，物理动线本身变成了最直观的医疗改革语言。</p>
+        <p>北京蓟门里的 6—8 分钟一站式自筛、江苏板桥把半天流程压进 1 小时、厦门集美通过中西医共管将多并发症老人西药从 17 种精简至 4 种——这些看似细碎的流程微创新，共同拼出了基层医疗重赢居民信任的第一张底牌<sup class="cite-sup">[B03]</sup>。</p>
+        <button type="button" class="ch-cite-pill" data-cite="B03">查阅本章地方披露 [B03] ↗</button>
+      </div>
+
+      <div class="loops-grid" id="loopsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== CH 03: SIX BENCHMARKS ==================== -->
+  <section class="band band-warm" id="ch-benchmarks">
+    <div class="container-wide">
+      <span class="eyebrow">CHAPTER 03 · SIX BENCHMARK MODELS</span>
+      <h2 class="sec-title">全国六大地方标杆深度剖析与七维矩阵</h2>
+      <p class="sec-lead">点击下方城市标签，即可切换查看不同行政层级与财政禀赋下“留住并管好慢病患者”的核心机制、医保杠杆与量化成效。</p>
+      <hr class="sec-rule" />
+
+      <div class="chapter-prose">
+        <p>没有一座城市可以照搬另一座城市的解法，但把六大标杆并置，就会看清两条分明的主线：深圳罗湖与安徽芜湖/福建三明用“医保结余留用”扭转激励方向；上海、北京与浙江则靠财政强投入、三甲号源硬下沉与省级数智底座拉升服务供给。</p>
+        <p>它们的共同教训同样直白——单靠行政发文喊口号很难留住患者，唯有“医保支付杠杆 + 药品同质扩容 + 空间与数据打通”三者同时到位，社区中心才真正具备承接稳态慢病的硬底气<sup class="cite-sup">[B01][B02]</sup>。</p>
+        <button type="button" class="ch-cite-pill" data-cite="B01">查阅京沪深政策出处 [B01/B02] ↗</button>
+      </div>
+
+      <div class="tab-bar" id="benchmarkTabs" role="tablist" aria-label="六大地方标杆切换"></div>
+      <div id="benchmarkSpotlight"></div>
+
+      <h3 class="sub-heading">表 3-1 · 六大地方标杆关键成效横向对比</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>标杆模式</th><th>核心机制标签</th><th>医保激励杠杆</th><th>代表量化成效</th><th>可复制性</th></tr>
+          </thead>
+          <tbody id="benchmarkTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CH 04: DARK SPREAD — PAIN POINTS & LOCK-IN ==================== -->
+  <section class="band band-dark" id="ch-pain">
+    <div class="container-wide">
+      <span class="eyebrow">CHAPTER 04 · STRUCTURAL PAIN POINTS</span>
+      <h2 class="sec-title" style="color:#F5F1E8;">深层痛点解剖：“低水平锁死”五大耦合循环</h2>
+      <p class="sec-lead">这五大瓶颈并非孤立存在，而是通过利益激励与行政考核链条相互锁死，形成社区慢病管理的负向闭环。</p>
+
+      <figure class="art-spread">
+        <img src="assets/art/art_02_disconnect.jpg" alt="概念编辑插画：两座深蓝石柱被绯红裂谷隔开，纸页漂浮其中，上方由金色与青绿色细丝及罗盘重新连接" decoding="async" />
+        <figcaption><span><strong>CHAPTER 04</strong> · 医防割裂与跨机构断点，唯有通过支付与数智杠杆重新桥接</span><span>特约概念插画</span></figcaption>
+      </figure>
+
+      <div class="chapter-prose">
+        <p>在临床诊室里，同一名高血压合并糖尿病的患者，医生开药用的是 HIS，公卫随访记录却躺进另一套孤立系统。“公卫人员填随访表，医生填病历”的制度割裂，使基层在面对临界或未达标血压时缺乏及时调药的闭环质控。</p>
+        <p>更令人警醒的是深圳宝安 401,853 份电子健康档案的大样本实证：即便在信息化领先的一线城市，档案一年动态使用率也仅 59.30%，超过 40.7% 处于休眠“死档”状态；而在全国基层全科医生中，83.9% 承受中高度工作压力、42.3% 怀有离职意愿<sup class="cite-sup">[A05][A08]</sup>。</p>
+        <button type="button" class="ch-cite-pill" data-cite="A08">查阅实证文献 [A05/A08] ↗</button>
+      </div>
+
+      <div class="chart-grid-2">
+        <!-- SVG 3: Scissor Gap Real Control vs Reported Control -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <h3 class="chart-title" style="color:#F5F1E8;">图 4-1 · 控制率“剪刀差”：真实流调 vs 公卫上报</h3>
+            <span class="chart-sub tabular">BMJ 2023(2004–18监测) / WHO 2023 / 2025 公报</span>
+          </div>
+          <svg id="svgScissor" viewBox="0 0 520 226" width="100%" role="img" aria-label="高血压与糖尿病真实控制率与公卫上报控制率剪刀差对比图"></svg>
+        </div>
+
+        <!-- SVG 4: Shortfall Evidence (Drugs / COPD / Workforce / Dead Files) -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <h3 class="chart-title" style="color:#F5F1E8;">图 4-2 · 核心短板：药械·倦怠·死档</h3>
+            <span class="chart-sub tabular">来源：Lancet / 彭博2022 / BMC / 宝安 n=40.19万</span>
+          </div>
+          <svg id="svgShortfall" viewBox="0 0 520 226" width="100%" role="img" aria-label="社区药械配备短板、全科职业倦怠与档案休眠率实证图"></svg>
+        </div>
+      </div>
+
+      <!-- Interactive Cycle Lock-In / Unlock Sandbox -->
+      <div class="cycle-toggle-box">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+          <div>
+            <div class="eyebrow" style="margin:0;">INTERACTIVE SANDBOX · 体制机制推演</div>
+            <h3 style="font-family:var(--font-serif-cn);margin:4px 0 0;color:#F5F1E8;" id="cycleHeading">当前视图：负向耦合「低水平锁死」循环</h3>
+          </div>
+          <button type="button" class="btn-amber" id="toggleCycleBtn" aria-pressed="false">切换至「价值健康破局」态 →</button>
+        </div>
+        <div class="pain-cards-grid" id="painCycleGrid"></div>
+        <div class="pain-detail-panel" id="painDetailPanel"></div>
+      </div>
+
+      <!-- Interactive Hospital-to-Community Reallocation Simulator -->
+      <div class="sim-box">
+        <div class="eyebrow" style="margin:0;">POLICY LEVER SIMULATOR · 基层首诊与医保控费推演（基于报告口径估算）</div>
+        <h3 style="font-family:var(--font-serif-cn);margin:4px 0 10px;color:#F5F1E8;">如果稳态慢病复诊进一步回流社区，会产生什么量级影响？</h3>
+        <label for="shiftSlider" style="font-size:0.86rem;color:#C7D0DC;">
+          设定基层诊疗占比目标：<strong class="tabular" style="color:#E59B48;font-size:1.05rem;" id="shiftPctLabel">53.1%（2025 现状）</strong>
+        </label>
+        <input type="range" id="shiftSlider" class="sim-slider" min="53.1" max="65.0" step="0.1" value="53.1" />
+        <div class="sim-metrics tabular">
+          <div class="sim-m"><div class="sim-m-lbl">估算每年回流基层诊疗量</div><div class="sim-m-val" id="simVisits">0.0 亿人次</div></div>
+          <div class="sim-m"><div class="sim-m-lbl">参考次均差额（382.1 − 150.1 元）</div><div class="sim-m-val" id="simSavings">0 亿元/年</div></div>
+          <div class="sim-m"><div class="sim-m-lbl">对标政策方向性目标（65%）</div><div class="sim-m-val" id="simGap">距目标 11.9 pct</div></div>
+        </div>
+        <p style="font-size:0.74rem;color:#9BAAC0;margin:10px 0 0;">注：按 2025 年全国总诊疗 106.5 亿人次、社区次均 150.1 元与三级医院 382.1 元静态差值（232.0 元/次）做量级演示，未计入病情重症度与检查结构差异。</p>
+      </div>
+
+      <h3 class="sub-heading">表 4-1 · 五大维度【痛点—根源—实证—破解】总览矩阵</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>痛点维度</th><th>核心问题</th><th>底层机制根源</th><th>权威实证数据</th><th>2026—2031 破解方向</th></tr>
+          </thead>
+          <tbody id="painTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CH 05: 2026-2031 TEN TRENDS ==================== -->
+  <section class="band band-paper" id="ch-trends">
+    <div class="container-wide">
+      <span class="eyebrow">CHAPTER 05 · FUTURE TRENDS (2026—2031)</span>
+      <h2 class="sec-title">未来五年十大发展趋势与“三圈层”病种扩容</h2>
+      <p class="sec-lead">重度老龄化浪潮、医疗大模型与居家 IoT、2028 长护险全覆盖与医保商保“双目录”四大历史变量同步共振，推动基层迈向价值医疗新生态。</p>
+      <hr class="sec-rule" />
+
+      <figure class="art-spread">
+        <img src="assets/art/art_03_future2031.jpg" alt="夜色中多代同堂的中国社区家庭，青绿色几何健康光环与金色生命波形将居家与社区卫生服务中心温柔连接" decoding="async" />
+        <figcaption><span><strong>CHAPTER 05</strong> · AI + 居家 IoT 原生闭环：把慢病管理从“离散时间点”推向“连续生命曲线”</span><span>特约编辑插画</span></figcaption>
+      </figure>
+
+      <div class="chapter-prose">
+        <p>未来五年是中国应对 2035 年重度老龄化冲击前的最后战略缓冲期。随着 60 岁以上人口向 3.5 亿以上攀升，单靠每季度一次门诊测血压，根本无法捕捉夜间反杓型波动或餐后隐匿高血糖。</p>
+        <p>真正改变游戏规则的，是医疗大模型、消费级/医疗级居家 IoT 与 2028 年长护险全覆盖的同时合龙：AI 接管绿黄标随访与病历质控，释放医生 50% 以上事务性工时；居家监测把社区照护半径直接延展进卧室与餐桌<sup class="cite-sup">[P06][B04]</sup>。</p>
+        <button type="button" class="ch-cite-pill" data-cite="B04">查阅AI与产业出处 [P06/B04] ↗</button>
+      </div>
+
+      <div class="chart-grid-2">
+        <!-- SVG 5: Aging Acceleration 2021–2035E -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <h3 class="chart-title">图 5-1 · 中国人口老龄化加速曲线（2021—2035E）</h3>
+            <span class="chart-sub tabular">60 岁+ / 65 岁+ 占总人口比</span>
+          </div>
+          <svg id="svgAging" viewBox="0 0 520 226" width="100%" role="img" aria-label="2021至2035年我国60岁以上与65岁以上人口占比演进图"></svg>
+        </div>
+
+        <!-- SVG 6: Three Concentric Disease Expansion Rings -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <h3 class="chart-title">图 5-2 · 社区慢病服务“三圈层”扩容图谱</h3>
+            <span class="chart-sub tabular">基础 → 代谢心肾 → 老年退行与心身</span>
+          </div>
+          <svg viewBox="0 0 520 226" width="100%" role="img" aria-label="社区慢病管理三圈层病种扩容同心圆示意图">
+            <rect x="0" y="0" width="520" height="226" rx="12" fill="none" />
+            <ellipse cx="260" cy="116" rx="248" ry="102" fill="var(--amber-soft)" stroke="var(--svg-amber)" stroke-width="1.6" stroke-dasharray="5 4" />
+            <ellipse cx="260" cy="130" rx="188" ry="72" fill="var(--teal-soft)" stroke="var(--svg-teal)" stroke-width="1.7" />
+            <ellipse cx="260" cy="144" rx="120" ry="44" fill="var(--svg-ring-core)" />
+            <text x="260" y="37" text-anchor="middle" fill="var(--ink)" font-size="12.2" font-weight="700">第三圈层 · 老年退行与心身</text>
+            <text x="260" y="53" text-anchor="middle" fill="var(--ink-soft)" font-size="11.2">AD 1,699万 · 骨松 32% · 癌症早筛</text>
+            <text x="260" y="80" text-anchor="middle" fill="var(--ink)" font-size="12.2" font-weight="700">第二圈层 · 代谢心肾扩容主力</text>
+            <text x="260" y="96" text-anchor="middle" fill="var(--ink-soft)" font-size="11.2">血脂 35.6% · 超重肥胖 70.5%(2030E) · CKD 8.2%</text>
+            <text x="260" y="139" text-anchor="middle" fill="#E8A252" font-size="12.5" font-weight="700">第一圈层 · 公卫基座</text>
+            <text x="260" y="159" text-anchor="middle" fill="#F5F1E8" font-size="11.5">高血压 · 糖尿病 · 慢阻肺</text>
+          </svg>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">表 5-1 · 十大核心发展趋势总览</h3>
+      <div class="trends-grid" id="trendsGrid"></div>
+
+      <h3 class="sub-heading">表 5-2 · 头部基层医疗大模型与慢病 AI 平台</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>实践主体</th><th>产品与底座</th><th>2024—2026 落地规模与实效</th><th>核心赋能环节</th></tr>
+          </thead>
+          <tbody id="aiTableBody"></tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-heading">表 5-3 · 考核指挥棒切换：从“台账过程”转向“健康结果”</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>评价维度</th><th>传统过程导向（“十四五”及以前）</th><th>新型结果导向（2026—2031）</th><th>核查与激励机制</th></tr>
+          </thead>
+          <tbody id="kpiShiftBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CH 06: ROADMAP & PLAYBOOKS ==================== -->
+  <section class="band band-warm" id="ch-roadmap">
+    <div class="container-wide">
+      <span class="eyebrow">CHAPTER 06 · 2026—2031 ROADMAP &amp; PLAYBOOKS</span>
+      <h2 class="sec-title">三阶段转型路线图与四类主体分层行动指南</h2>
+      <p class="sec-lead">紧扣“十五五”规划、《健康中国 2030》与 2028 长护险全覆盖三大硬节点，按时间轴与角色拆解可落地策略。</p>
+      <hr class="sec-rule" />
+
+      <div class="chapter-prose">
+        <p>宏大叙事最终必须落到谁在什么时候做什么。未来六年并不需要一蹴而就的震荡式改革，而是一场分阶段推进的制度演进：前两年筑基补短与流程整合，中间两年打通医康养与长护险支付闭环，后两年实现 AI 辅诊全覆盖与价值医疗成熟。</p>
+        <p>唯有政府与医保重塑激励、社区管理者重构团队动线、牵头医院放下流量执念、科技药械与商保成为全病程生态伙伴，这 3.76 万所社区卫生服务机构才能真正成为守护 14 亿居民健康与医保基金可持续性的中流砥柱。</p>
+      </div>
+
+      <div class="tab-bar" id="roadmapTabs" role="tablist" aria-label="三阶段路线图切换"></div>
+      <div id="roadmapPanel"></div>
+
+      <h3 class="sub-heading">面向四类核心主体的分层落地策略</h3>
+      <div class="tab-bar" id="playbookTabs" role="tablist" aria-label="四类主体策略切换"></div>
+      <div id="playbookPanel"></div>
+    </div>
+  </section>
+
+  <!-- ==================== COLOPHON ==================== -->
+  <footer class="colophon">
+    <div class="container-wide colophon-inner">
+      <div>
+        <div class="colophon-logo">FUTURE</div>
+        <div class="colophon-note">
+          ISSUE NO.16 ·《中国社区卫生服务中心慢病管理实践与未来五年（2026—2031）》· 依据 84 页深度研究报告及 2026 年 12 月最新政策口径编辑整理。数据口径与文献出处可随时通过顶部「文献」抽屉检索核验。
+        </div>
+      </div>
+      <div class="colophon-links">
+        <button type="button" class="folio-btn" style="color:#E59B48;border-color:rgba(229,155,72,0.5);" data-open-cite>查阅全部文献档案</button>
+        <a href="https://chengbin.vip/personal-nav/" target="_blank" rel="noopener">返回个人数字书房 ↗</a>
+        <a href="#cover">回到封面 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="report_data.js?v=4"></script>
+  <script src="magazine.js?v=4"></script>
+</body>
+</html>
