@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FUTURE · ISSUE NO.15 · Google 2026 年度 70 条效率与提示词年鉴</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A56DB'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='900' fill='%23F6F3EC'%3EF%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+
+  <!-- Opaque 4-Color Spectrum Reading Progress -->
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- Sticky Swiss Editorial Header -->
+  <header class="folio-bar">
+    <div class="folio-left">
+      <a href="#cover" class="folio-brand">
+        <span class="brand-dots" aria-hidden="true"><i class="dot-b"></i><i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i></span>
+        FUTURE
+      </a>
+      <span class="folio-divider" aria-hidden="true"></span>
+      <span class="folio-section" id="folioSection">ISSUE NO.15 · Google 2026 年度 70 条指南</span>
+    </div>
+    <div class="folio-actions">
+      <button type="button" class="folio-btn" id="openTocBtn" aria-controls="tocDrawer" aria-expanded="false">目录</button>
+      <button type="button" class="folio-btn" id="randomStarterBtn">抽一条</button>
+      <button type="button" class="folio-btn" id="themeToggleBtn" aria-label="切换暗夜阅读模式">
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+        <span class="desktop-only">暗夜</span>
+      </button>
+      <a class="folio-btn desktop-only" href="https://chengbin.vip/personal-nav/" target="_blank" rel="noopener">书房 ↗</a>
+    </div>
+  </header>
+
+  <!-- Accessible Slide-Over TOC Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer-panel" id="tocDrawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="tocTitle">
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="tocTitle">NO.15 八大章节目录（共 70 条）</h2>
+      <button type="button" class="drawer-close" id="closeTocBtn" aria-label="关闭目录">×</button>
+    </div>
+    <div class="drawer-body" id="tocDrawerList"></div>
+  </aside>
+
+  <!-- Random Starter Tip Modal -->
+  <div class="modal-backdrop" id="starterModal" role="dialog" aria-modal="true" aria-labelledby="starterTitle">
+    <div class="starter-modal">
+      <div class="modal-top">
+        <span class="chapter-kicker c-cobalt" id="starterMeta" style="margin:0;">TODAY'S PICK · 今日必试</span>
+        <button type="button" class="drawer-close" id="closeStarterBtn" aria-label="关闭弹窗">×</button>
+      </div>
+      <h3 class="modal-title" id="starterTitle"></h3>
+      <p class="modal-desc" id="starterDesc"></p>
+      <div id="starterPromptSlot"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" id="rerollStarterBtn">再抽一条</button>
+        <button type="button" class="btn-ghost" id="jumpStarterBtn">定位到正文 ↓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 1. BRIGHT SWISS EDITORIAL COVER ==================== -->
+  <section class="cover-stage" id="cover">
+    <div class="container-wide cover-grid">
+      <div class="cover-book-wrap">
+        <div class="cover-book">
+          <!-- Bespoke Swiss-Bauhaus Vector Cover Artwork echoing Google's translucent lens aesthetic -->
+          <svg class="cover-svg-bg" viewBox="0 0 400 533" width="100%" height="100%" aria-label="FUTURE 第15期瑞士现代几何封面艺术：半透明玻璃透镜、四色点阵与轨道曲线">
+            <defs>
+              <radialGradient id="lensBlue" cx="38%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#9BB8FF" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#1A56DB" stop-opacity="0.86" />
+              </radialGradient>
+              <radialGradient id="lensGreen" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#8FE8C5" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#137A55" stop-opacity="0.85" />
+              </radialGradient>
+              <radialGradient id="lensCoral" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#FF9F94" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#C23B2B" stop-opacity="0.85" />
+              </radialGradient>
+              <pattern id="dotGrid" x="0" y="0" width="18" height="18" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="1.2" fill="#FFFFFF" opacity="0.38" />
+              </pattern>
+            </defs>
+            <rect width="400" height="533" fill="#F8F6F1" />
+            <!-- Subtle Swiss architectural grid lines -->
+            <line x1="28" y1="0" x2="28" y2="533" stroke="#E2DCD0" stroke-width="1" />
+            <line x1="372" y1="0" x2="372" y2="533" stroke="#E2DCD0" stroke-width="1" />
+            <circle cx="200" cy="264" r="142" fill="none" stroke="#D8D0C1" stroke-width="1" stroke-dasharray="4 4" />
+            <!-- Overlapping tactile glass lenses -->
+            <circle cx="152" cy="236" r="88" fill="url(#lensBlue)" />
+            <circle cx="152" cy="236" r="88" fill="url(#dotGrid)" />
+            <circle cx="252" cy="252" r="78" fill="url(#lensCoral)" opacity="0.88" />
+            <circle cx="202" cy="306" r="72" fill="url(#lensGreen)" opacity="0.88" />
+            <!-- Saffron accent badge & geometric ring -->
+            <circle cx="272" cy="186" r="24" fill="#E39D24" />
+            <circle cx="200" cy="264" r="108" fill="none" stroke="#17191E" stroke-width="1.2" opacity="0.16" />
+            <!-- Sparkle stars (Gemini nod) -->
+            <path d="M150 206 L154 218 L166 222 L154 226 L150 238 L146 226 L134 222 L146 218 Z" fill="#FFFFFF" opacity="0.92" />
+            <path d="M250 262 L253 271 L262 274 L253 277 L250 286 L247 277 L238 274 L247 271 Z" fill="#FFFFFF" opacity="0.88" />
+            <!-- Sculptural index pill accent -->
+            <rect x="118" y="348" width="164" height="8" rx="4" fill="#17191E" opacity="0.08" />
+          </svg>
+          <div class="cover-book-overlay">
+            <div>
+              <div class="cover-top-meta">
+                <span>NO.15 · 2026.12</span>
+                <span>效率与提示词年鉴</span>
+              </div>
+              <div class="cover-masthead">FUTURE</div>
+            </div>
+            <div class="cover-bottom-block">
+              <div class="cover-story-kicker">ANNUAL FIELD GUIDE · GOOGLE</div>
+              <h2 class="cover-story-title">Google 2026 年鉴</h2>
+              <p class="cover-story-sub">70 条最实用技巧与官方提示词</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="cover-kicker">SPECIAL ALMANAC · @NEWSFROMGOOGLE · 2026.12.23</div>
+        <h1 class="cover-title">把一整年的实用智慧，<br />装进一本<span class="accent-cobalt nowrap">随时可查的手册</span></h1>
+        <p class="cover-deck">
+          2026 年 12 月 23 日，Google 官方账号汇总发布了全年最受欢迎的 70 条实用技巧与示例提示词，横跨 Gemini 4、Chrome、Search AI Mode、Ask Maps、Antigravity、Gemma 4 与 Nano Banana 3。本刊切换为明亮清新的瑞士编辑手册风格，完整译注并支持一键复制、收藏与实时检索。
+        </p>
+
+        <div class="cover-stats-row tabular">
+          <div class="cover-stat">
+            <div class="cover-stat-num">70 条</div>
+            <div class="cover-stat-lbl">全年官方技巧零漏收录</div>
+          </div>
+          <div class="cover-stat">
+            <div class="cover-stat-num">8 大章</div>
+            <div class="cover-stat-lbl">按真实使用场景重组</div>
+          </div>
+          <div class="cover-stat">
+            <div class="cover-stat-num" id="promptCountStat">23 条</div>
+            <div class="cover-stat-lbl">附官方英文一键复制</div>
+          </div>
+          <div class="cover-stat">
+            <div class="cover-stat-num">295 万</div>
+            <div class="cover-stat-lbl">原帖浏览 · 3.7万收藏</div>
+          </div>
+        </div>
+
+        <div class="cover-cta-row">
+          <a href="#explorer" class="btn-primary">开始检索全部 70 条 ↓</a>
+          <button type="button" class="btn-ghost" id="coverStarterBtn">随机抽一条试试</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. ECOSYSTEM DISTRIBUTION SVG ==================== -->
+  <section class="overview-band">
+    <div class="container-wide overview-grid">
+      <div>
+        <span class="chapter-kicker c-cobalt" style="display:block;">EDITOR'S NOTE · 为什么重排这本手册？</span>
+        <h2 style="font-family:var(--font-serif-cn);font-size:1.38rem;margin:0 0 10px;">告别冗长信息流，变成可随手翻阅的案头工具书</h2>
+        <p style="font-size:0.94rem;color:var(--ink-soft);margin:0;">
+          原帖将 70 条跨越办公、编程、装修、旅行与防诈的技巧平铺成单列长文。本期将它们重构为 <strong>8 个主题章节</strong>，为所有带示例提示词的条目配上<strong>一键复制代码框</strong>，并保留本地 <strong>★ 收藏夹</strong>，让你真正把“收藏夹吃灰”变成“每天用得上”。
+        </p>
+      </div>
+
+      <div class="viz-box">
+        <div class="viz-head">
+          <h3 class="viz-title">八大场景分布</h3>
+          <span class="viz-sub tabular nowrap">SUM = 70 TIPS</span>
+        </div>
+        <svg viewBox="0 0 520 198" width="100%" role="img" aria-label="Google 2026 年度 70 条技巧按 8 个章节分布统计条形图">
+          <!-- Exact scale: max 14 tips -> width 280px (20px/tip) -->
+          <g class="dist-bar-row" data-jump-ch="life" role="button" tabindex="0" aria-label="跳转到第05章居家生活购物健康">
+            <text x="8" y="21" fill="var(--ink)" font-size="12.5" font-weight="600" font-family="Noto Sans SC, sans-serif">05 居家生活·购物健康</text>
+            <rect x="172" y="9" width="280" height="14" rx="4" fill="#C23B2B" />
+            <text x="460" y="21" fill="var(--ink)" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">14</text>
+          </g>
+          <g class="dist-bar-row" data-jump-ch="assistant" role="button" tabindex="0" aria-label="跳转到第02章随身助理语音交互">
+            <text x="8" y="45" fill="var(--ink)" font-size="12.5" font-weight="600" font-family="Noto Sans SC, sans-serif">02 随身助理·语音交互</text>
+            <rect x="172" y="33" width="200" height="14" rx="4" fill="#1A56DB" />
+            <text x="380" y="45" fill="var(--ink)" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">10</text>
+          </g>
+          <g class="dist-bar-row" data-jump-ch="work" role="button" tabindex="0" aria-label="跳转到第01章职场效率办公自动">
+            <text x="8" y="69" fill="var(--ink)" font-size="12.5" font-weight="600" font-family="Noto Sans SC, sans-serif">01 职场效率·办公自动</text>
+            <rect x="172" y="57" width="180" height="14" rx="4" fill="#1A56DB" opacity="0.82" />
+            <text x="360" y="69" fill="var(--ink)" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">9</text>
+          </g>
+          <g class="dist-bar-row" data-jump-ch="safety" role="button" tabindex="0" aria-label="跳转到第08章隐私安全数字健康">
+            <text x="8" y="93" fill="var(--ink)" font-size="12.5" font-weight="600" font-family="Noto Sans SC, sans-serif">08 隐私安全·数字健康</text>
+            <rect x="172" y="81" width="180" height="14" rx="4" fill="#137A55" />
+            <text x="360" y="93" fill="var(--ink)" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">9</text>
+          </g>
+          <g class="dist-bar-row" data-jump-ch="travel" role="button" tabindex="0" aria-label="跳转到第06章旅行规划实时导航">
+            <text x="8" y="117" fill="var(--ink)" font-size="12.5" font-weight="600" font-family="Noto Sans SC, sans-serif">06 旅行规划·实时导航</text>
+            <rect x="172" y="105" width="160" height="14" rx="4" fill="#B57308" />
+            <text x="340" y="117" fill="var(--ink)" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">8</text>
+          </g>
+          <g class="dist-bar-row" data-jump-ch="learn" role="button" tabindex="0" aria-label="跳转到第03章深度学习语言训练">
+            <text x="8" y="141" fill="var(--ink)" font-size="12.5" font-weight="600" font-family="Noto Sans SC, sans-serif">03 深度学习·语言训练</text>
+            <rect x="172" y="129" width="140" height="14" rx="4" fill="#137A55" opacity="0.82" />
+            <text x="320" y="141" fill="var(--ink)" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">7</text>
+          </g>
+          <g class="dist-bar-row" data-jump-ch="build" role="button" tabindex="0" aria-label="跳转到第04章开发者与创造工坊">
+            <text x="8" y="165" fill="var(--ink)" font-size="12.5" font-weight="600" font-family="Noto Sans SC, sans-serif">04 开发者与创造工坊</text>
+            <rect x="172" y="153" width="140" height="14" rx="4" fill="#B57308" opacity="0.82" />
+            <text x="320" y="165" fill="var(--ink)" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">7</text>
+          </g>
+          <g class="dist-bar-row" data-jump-ch="media" role="button" tabindex="0" aria-label="跳转到第07章影像魔法视觉创作">
+            <text x="8" y="189" fill="var(--ink)" font-size="12.5" font-weight="600" font-family="Noto Sans SC, sans-serif">07 影像魔法·视觉创作</text>
+            <rect x="172" y="177" width="120" height="14" rx="4" fill="#C23B2B" opacity="0.82" />
+            <text x="300" y="189" fill="var(--ink)" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">6</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. SEARCH & CHAPTER FILTER BAR ==================== -->
+  <section class="filter-band" id="explorer">
+    <div class="container-wide">
+      <div class="filter-top">
+        <div class="search-wrap" id="searchWrap">
+          <span class="search-icon" aria-hidden="true">
+            <svg class="ui-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </span>
+          <input type="search" id="searchInput" class="search-input" placeholder="搜索 70 条技巧、产品或提示词…" aria-label="检索 70 条技巧" />
+          <button type="button" class="search-clear" id="clearSearchBtn" aria-label="清空搜索">×</button>
+        </div>
+        <div class="filter-meta tabular" id="resultCountLabel">当前显示 70 / 70 条技巧</div>
+      </div>
+
+      <div class="chip-row" id="filterChips" role="tablist" aria-label="按章节与状态筛选"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. ALL 8 CHAPTERS & 70 TIPS ==================== -->
+  <main id="chaptersRoot"></main>
+
+  <section class="empty-state" id="emptyState" hidden>
+    <h3>未找到匹配的技巧</h3>
+    <p>试试更换关键词（如 Chrome、Flights、Gemma 4），或恢复浏览全部 70 条年鉴。</p>
+    <button type="button" class="btn-primary" id="resetFilterBtn">恢复全部 70 条</button>
+  </section>
+
+  <!-- ==================== 5. COLOPHON FOOTER ==================== -->
+  <footer class="colophon-footer">
+    <div class="container-wide colophon-inner">
+      <div>
+        <div class="colophon-logo">FUTURE</div>
+        <div class="colophon-note">ISSUE NO.15 ·《Google 2026 年度 70 条效率与提示词年鉴》· 个人数字书房典藏</div>
+      </div>
+      <div class="colophon-links">
+        <a href="https://chengbin.vip/personal-nav/" target="_blank" rel="noopener">返回个人数字书房 ↗</a>
+        <a href="https://x.com/NewsFromGoogle/status/2135763894199050439" target="_blank" rel="noopener">查看 X 原帖 ↗</a>
+        <a href="#cover">回到封面 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="tips_data.js?v=3"></script>
+  <script src="magazine.js?v=3"></script>
+</body>
+</html>
